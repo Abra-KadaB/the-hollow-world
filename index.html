@@ -989,12 +989,13 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
         <div><span id="helpAtlasLabel">Atlas de Maravillas</span><b>☰ MENÚ O EL SENDERO</b></div>
         <div><span id="helpWorkshopLabel">Taller de maravillas</span><b>☰ MENÚ</b></div>
         <div><span id="helpStoryLabel">Libro de cuentos</span><b>☰ MENÚ</b></div>
+        <div><span id="helpJourneyLabel">Viaje XIII-XX: Wildkin, Sound, Wonder, Wheel, Memory Stars, Village, Workshop, Heart</span><b>👆 TOCA EL LETRERO Y LA ESTACIÓN</b></div>
         <div><span>Sin botones</span><b>SOLO TOCAR</b></div>
       </div>
       <div class="pref-row" id="menuLangRow" role="group" aria-label="Idioma"></div>
       <div class="pref-row" id="menuModeRow" role="group" aria-label="Modo de lectura"></div>
       <button class="btn-test-voice" type="button">🔊 PROBAR LA VOZ DE MORWEN</button>
-      <p class="build-tag" id="buildTag">Build 012 · La fiesta de las siete tierras · Todo touch, sin botones</p>
+      <p class="build-tag" id="buildTag">Build 020 · Wildkin, Sound, Wonder, Wheel, Memory Stars, Village, Workshop y Heart · Todo touch, sin botones</p>
     </div>
   </section>
 
@@ -1016,7 +1017,7 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
         <button class="btn" id="btnAtlasPause">ATLAS DE MARAVILLAS</button>
         <button class="btn" id="btnWorkshopPause">TALLER DE PEQUEÑAS MARAVILLAS</button>
         <button class="btn" id="btnStoryPause">LIBRO VIVO DE CUENTOS</button>
-        <button class="btn" id="btnQA">QA INTEGRAL · FASES 1 A 12</button>
+        <button class="btn" id="btnQA">QA INTEGRAL · FASES 1 A 20</button>
         <button class="btn" id="btnRestart">REINICIAR LA PLAZA</button>
         <button class="btn" id="btnToMenu">MENÚ PRINCIPAL</button>
       </div>
@@ -1346,7 +1347,7 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
   <section class="overlay" id="qa" hidden>
     <div class="card panel wide-card">
       <h2>QA INTEGRAL</h2>
-      <p class="sub" id="qaSummary">Fases 1 a 12: Hollow Days, Atlas touch y fiesta de las siete tierras. Las pruebas se ejecutan en vivo y restauran tu partida al terminar.</p>
+      <p class="sub" id="qaSummary">Fases 1 a 20: Hollow Days, Atlas touch, fiesta y el viaje XIII-XX hasta el Corazón de Hollowmere. Las pruebas se ejecutan en vivo y restauran tu partida al terminar.</p>
       <div class="qa-list" id="qaList"></div>
       <div class="creator-actions">
         <button class="btn primary" id="btnRunQA">EJECUTAR QA</button>
@@ -1417,16 +1418,16 @@ const LANG_TAG  = { es:"es-MX", en:"en-US", pt:"pt-BR", ja:"ja-JP" };
 const READ_MODES = ["listen","read","together","words"];
 
 const STRINGS = {
-es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territorios, mezcla pequeñas maravillas y lee cuentos que cambian contigo. Todos hablan: escucha, lee y aprende palabras.",
+es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territorios, mezcla pequeñas maravillas, lee cuentos y sigue el viaje XIII-XX: Wildkin, Sound, Wonder, Wheel, Memory Stars, Village, Workshop y Heart. Todo se toca.",
  enter:"ENTRAR A HOLLOWMERE", charactersBtn:"PERSONAJES · THE ART OF BECOMING", howPlay:"CÓMO JUGAR",
  loadFile:"CARGAR PARTIDA (ARCHIVO)", saveFile:"GUARDAR PARTIDA (ARCHIVO)",
  helpWalk:"Caminar", helpRun:"Correr", helpInteract:"Interactuar / hablar", helpPause:"Pausa",
  helpSit:"Sentarse / levantarse", helpCharDecor:"Personajes · Decorar", helpPlace:"Colocar lo que llevas",
  helpRepeat:"Escuchar otra vez", helpMobile:"Sin botones", touchButtons:"SOLO TOCAR",
  helpTalkMorwen:"Hablar con Morwen", helpWalkHow:"👆 TOCA EL SUELO", helpRunHow:"👆👆 TOCA DOS VECES", helpInteractHow:"👆 TOCA A LA PERSONA U OBJETO", helpTalkHow:"👆 TÓCALA A ELLA", helpSitHow:"👆 TOCA UNA SILLA O MANTÉN A MORWEN", helpMenuHow:"☰ MENÚ", helpPlaceHow:"👆 TOCA EL SUELO O UN MUEBLE", helpRepeatHow:"↻ EN EL AVISO", helpAtlasHow:"☰ MENÚ O EL SENDERO",
- buildTag:"Build 012 · Hollow Days en casa · Mundos del Atlas abiertos · Fiesta de las siete tierras · Todo touch, sin botones · ES/EN/PT/JA",
+ buildTag:"Build 020 · XIII Wildkin · XIV Sound · XV Wonder · XVI Wheel · XVII Memory Stars · XVIII Village · XIX Workshop · XX Heart · Todo touch, sin botones · ES/EN/PT/JA",
  pauseTitle:"PAUSA", resume:"CONTINUAR", characters:"PERSONAJES", decorateRoom:"DECORAR LA HABITACIÓN",
- qaBtn:"QA INTEGRAL · FASES 1 A 12", restartPlaza:"REINICIAR LA PLAZA", mainMenu:"MENÚ PRINCIPAL",
+ qaBtn:"QA INTEGRAL · FASES 1 A 20", restartPlaza:"REINICIAR LA PLAZA", mainMenu:"MENÚ PRINCIPAL",
  volume:"VOLUMEN", language:"IDIOMA", readingMode:"LECTURA", voice:"Voz", music:"Música suave",
  modeListen:"🎧 Escuchar", modeRead:"📖 Leer", modeTogether:"👀 Leer conmigo", modeWords:"🔤 Aprender palabras",
  bagSub:"Aún huele a papel nuevo y a lluvia.", back:"VOLVER",
@@ -1444,7 +1445,7 @@ es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territor
  selInfo:"Seleccionado: {name} · arrástralo para moverlo · tamaño ×{scale} · giro {rot}°",
  rotate:"Girar", size:"Tamaño",
  qaTitle:"QA INTEGRAL", runQA:"EJECUTAR QA",
- qaSub:"Fases 1 a 12. Las pruebas se ejecutan en vivo y restauran tu partida al terminar.",
+ qaSub:"Fases 1 a 20, incluido el viaje touch XIII-XX hasta el Corazón. Las pruebas se ejecutan en vivo y restauran tu partida al terminar.",
  territoryPlaza:"Plaza del Campanario", territoryRoom:"Habitación de Morwen",
  territorySubPlaza:"Hollowmere · entre la sombra y el asombro", territorySubRoom:"Hollowmere · tu rincón",
  carrying:"Llevas: {name} · toca el suelo o un mueble para colocarlo", sitBtn:"SENTARSE", runBtn:"CORRER",
@@ -1460,7 +1461,7 @@ es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territor
  openInnerDoor:"Abrir la puerta interior", closeInnerDoor:"Cerrar la puerta interior",
  lookShelf:"Mirar la estantería", lookMirror:"Mirarse al espejo", lookClock:"Mirar el reloj",
  stirCauldron:"Remover el caldero", lookOrb:"Mirar la esfera de cristal", lookTelescope:"Mirar por el telescopio",
- welcomeTitle:"HOLLOWMERE", welcomeText:"¡Hola! Soy Morwen. Toca el suelo para caminar, toca a las personas y los objetos para hablar y jugar, y tócame a mí para conversar. Toca una palabra para escucharla.",
+ welcomeTitle:"HOLLOWMERE", welcomeText:"¡Hola! Soy Morwen. Toca el suelo para caminar y toca personas, objetos y letreros XIII-XX para jugar el viaje hasta el Corazón. Tócame a mí para conversar y toca una palabra para escucharla.",
  restartText:"La plaza amanece de nuevo, tal como la encontraste.",
  mailboxTitle:"BUZÓN DE MORWEN", houseTitle:"CASA DE MORWEN",
  houseOpen:"La puerta se abre y la luz tibia de la entrada respira hacia la plaza.",
@@ -1521,16 +1522,16 @@ es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territor
  innerGarment:"PRENDA INTERIOR", innerColor:"COLOR INTERIOR", footwear:"CALZADO", shoeColor:"COLOR DEL CALZADO",
  accessories:"ACCESORIOS (COMBINABLES)", accColor:"COLOR DE ACCESORIOS", expression:"EXPRESIÓN",
  colorLabel:"Color" },
-en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mix little wonders and read stories that change with you. Everyone talks: listen, read and learn words.",
+en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mix little wonders, read stories and follow journey XIII-XX: Wildkin, Sound, Wonder, Wheel, Memory Stars, Village, Workshop and Heart. Everything is touch.",
  enter:"ENTER HOLLOWMERE", charactersBtn:"CHARACTERS · THE ART OF BECOMING", howPlay:"HOW TO PLAY",
  loadFile:"LOAD GAME (FILE)", saveFile:"SAVE GAME (FILE)",
  helpWalk:"Walk", helpRun:"Run", helpInteract:"Interact / talk", helpPause:"Pause",
  helpSit:"Sit down / stand up", helpCharDecor:"Characters · Decorate", helpPlace:"Place what you carry",
  helpRepeat:"Listen again", helpMobile:"No buttons", touchButtons:"JUST TAP",
  helpTalkMorwen:"Talk with Morwen", helpWalkHow:"👆 TAP THE GROUND", helpRunHow:"👆👆 TAP TWICE", helpInteractHow:"👆 TAP THE PERSON OR THING", helpTalkHow:"👆 TAP HER", helpSitHow:"👆 TAP A CHAIR OR HOLD MORWEN", helpMenuHow:"☰ MENU", helpPlaceHow:"👆 TAP THE FLOOR OR FURNITURE", helpRepeatHow:"↻ ON THE NOTE", helpAtlasHow:"☰ MENU OR THE PATH",
- buildTag:"Build 012 · Hollow Days at home · Atlas worlds open · Festival of the Seven Lands · All touch, no buttons · ES/EN/PT/JA",
+ buildTag:"Build 020 · XIII Wildkin · XIV Sound · XV Wonder · XVI Wheel · XVII Memory Stars · XVIII Village · XIX Workshop · XX Heart · All touch, no buttons · ES/EN/PT/JA",
  pauseTitle:"PAUSE", resume:"CONTINUE", characters:"CHARACTERS", decorateRoom:"DECORATE THE ROOM",
- qaBtn:"FULL QA · PHASES 1 TO 12", restartPlaza:"RESTART THE SQUARE", mainMenu:"MAIN MENU",
+ qaBtn:"FULL QA · PHASES 1 TO 20", restartPlaza:"RESTART THE SQUARE", mainMenu:"MAIN MENU",
  volume:"VOLUME", language:"LANGUAGE", readingMode:"READING", voice:"Voice", music:"Soft music",
  modeListen:"🎧 Listen", modeRead:"📖 Read", modeTogether:"👀 Read with me", modeWords:"🔤 Learn words",
  bagSub:"It still smells of new paper and rain.", back:"BACK",
@@ -1548,7 +1549,7 @@ en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mi
  selInfo:"Selected: {name} · drag to move it · size ×{scale} · turn {rot}°",
  rotate:"Turn", size:"Size",
  qaTitle:"FULL QA", runQA:"RUN QA",
- qaSub:"Phases 1 to 12. Tests run live and restore your game when they finish.",
+ qaSub:"Phases 1 to 20, including touch journey XIII-XX to the Heart. Tests run live and restore your game when they finish.",
  territoryPlaza:"Bell Tower Square", territoryRoom:"Morwen's Room",
  territorySubPlaza:"Hollowmere · between shadow and wonder", territorySubRoom:"Hollowmere · your corner",
  carrying:"Carrying: {name} · tap the floor or furniture to place it", sitBtn:"SIT", runBtn:"RUN",
@@ -1564,7 +1565,7 @@ en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mi
  openInnerDoor:"Open the inner door", closeInnerDoor:"Close the inner door",
  lookShelf:"Look at the bookshelf", lookMirror:"Look in the mirror", lookClock:"Look at the clock",
  stirCauldron:"Stir the cauldron", lookOrb:"Look into the crystal ball", lookTelescope:"Look through the telescope",
- welcomeTitle:"HOLLOWMERE", welcomeText:"Hi! I am Morwen. Tap the ground to walk, tap people and things to talk and play, and tap me to chat. Tap a word to hear it.",
+ welcomeTitle:"HOLLOWMERE", welcomeText:"Hi! I am Morwen. Tap the ground to walk, and tap people, things and XIII-XX signs to play the journey to the Heart. Tap me to chat and tap a word to hear it.",
  restartText:"The square wakes again, just as you found it.",
  mailboxTitle:"MORWEN'S MAILBOX", houseTitle:"MORWEN'S HOUSE",
  houseOpen:"The door opens and the warm light of the hall breathes into the square.",
@@ -1625,16 +1626,16 @@ en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mi
  innerGarment:"INNER GARMENT", innerColor:"INNER COLOR", footwear:"FOOTWEAR", shoeColor:"SHOE COLOR",
  accessories:"ACCESSORIES (COMBINABLE)", accColor:"ACCESSORY COLOR", expression:"EXPRESSION",
  colorLabel:"Color" },
-pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete territórios, misture pequenas maravilhas e leia contos que mudam com você. Todos falam: ouça, leia e aprenda palavras.",
+pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete territórios, misture pequenas maravilhas, leia contos e siga a viagem XIII-XX: Wildkin, Sound, Wonder, Wheel, Memory Stars, Village, Workshop e Heart. Tudo se toca.",
  enter:"ENTRAR EM HOLLOWMERE", charactersBtn:"PERSONAGENS · THE ART OF BECOMING", howPlay:"COMO JOGAR",
  loadFile:"CARREGAR JOGO (ARQUIVO)", saveFile:"SALVAR JOGO (ARQUIVO)",
  helpWalk:"Caminhar", helpRun:"Correr", helpInteract:"Interagir / falar", helpPause:"Pausa",
  helpSit:"Sentar / levantar", helpCharDecor:"Personagens · Decorar", helpPlace:"Colocar o que você leva",
  helpRepeat:"Ouvir de novo", helpMobile:"Sem botões", touchButtons:"SÓ TOCAR",
  helpTalkMorwen:"Falar com a Morwen", helpWalkHow:"👆 TOQUE NO CHÃO", helpRunHow:"👆👆 TOQUE DUAS VEZES", helpInteractHow:"👆 TOQUE NA PESSOA OU OBJETO", helpTalkHow:"👆 TOQUE NELA", helpSitHow:"👆 TOQUE NUMA CADEIRA OU SEGURE A MORWEN", helpMenuHow:"☰ MENU", helpPlaceHow:"👆 TOQUE NO CHÃO OU NUM MÓVEL", helpRepeatHow:"↻ NO AVISO", helpAtlasHow:"☰ MENU OU O CAMINHO",
- buildTag:"Build 012 · Hollow Days em casa · Mundos do Atlas abertos · Festa das sete terras · Tudo touch, sem botões · ES/EN/PT/JA",
+ buildTag:"Build 020 · XIII Wildkin · XIV Sound · XV Wonder · XVI Wheel · XVII Memory Stars · XVIII Village · XIX Workshop · XX Heart · Tudo touch, sem botões · ES/EN/PT/JA",
  pauseTitle:"PAUSA", resume:"CONTINUAR", characters:"PERSONAGENS", decorateRoom:"DECORAR O QUARTO",
- qaBtn:"QA COMPLETO · FASES 1 A 12", restartPlaza:"REINICIAR A PRAÇA", mainMenu:"MENU PRINCIPAL",
+ qaBtn:"QA COMPLETO · FASES 1 A 20", restartPlaza:"REINICIAR A PRAÇA", mainMenu:"MENU PRINCIPAL",
  volume:"VOLUME", language:"IDIOMA", readingMode:"LEITURA", voice:"Voz", music:"Música suave",
  modeListen:"🎧 Ouvir", modeRead:"📖 Ler", modeTogether:"👀 Ler comigo", modeWords:"🔤 Aprender palavras",
  bagSub:"Ainda cheira a papel novo e a chuva.", back:"VOLTAR",
@@ -1652,7 +1653,7 @@ pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete território
  selInfo:"Selecionado: {name} · arraste para mover · tamanho ×{scale} · giro {rot}°",
  rotate:"Girar", size:"Tamanho",
  qaTitle:"QA COMPLETO", runQA:"EXECUTAR QA",
- qaSub:"Fases 1 a 12. Os testes rodam ao vivo e restauram seu jogo ao terminar.",
+ qaSub:"Fases 1 a 20, incluindo a viagem touch XIII-XX até o Coração. Os testes rodam ao vivo e restauram seu jogo ao terminar.",
  territoryPlaza:"Praça do Campanário", territoryRoom:"Quarto da Morwen",
  territorySubPlaza:"Hollowmere · entre a sombra e o encanto", territorySubRoom:"Hollowmere · seu cantinho",
  carrying:"Levando: {name} · toque no chão ou num móvel para colocar", sitBtn:"SENTAR", runBtn:"CORRER",
@@ -1668,7 +1669,7 @@ pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete território
  openInnerDoor:"Abrir a porta interna", closeInnerDoor:"Fechar a porta interna",
  lookShelf:"Olhar a estante", lookMirror:"Olhar-se no espelho", lookClock:"Olhar o relógio",
  stirCauldron:"Mexer o caldeirão", lookOrb:"Olhar a esfera de cristal", lookTelescope:"Olhar pelo telescópio",
- welcomeTitle:"HOLLOWMERE", welcomeText:"Oi! Eu sou a Morwen. Toque no chão para caminhar, toque nas pessoas e nos objetos para falar e brincar, e toque em mim para conversar. Toque numa palavra para ouvi-la.",
+ welcomeTitle:"HOLLOWMERE", welcomeText:"Oi! Eu sou a Morwen. Toque no chão para caminhar e toque em pessoas, objetos e placas XIII-XX para jogar a viagem até o Coração. Toque em mim para conversar e numa palavra para ouvi-la.",
  restartText:"A praça acorda de novo, do jeitinho que você a encontrou.",
  mailboxTitle:"CAIXA DE CORREIO DA MORWEN", houseTitle:"CASA DA MORWEN",
  houseOpen:"A porta se abre e a luz quentinha da entrada respira para a praça.",
@@ -1729,16 +1730,16 @@ pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete território
  innerGarment:"ROUPA INTERNA", innerColor:"COR INTERNA", footwear:"CALÇADO", shoeColor:"COR DO CALÇADO",
  accessories:"ACESSÓRIOS (COMBINÁVEIS)", accColor:"COR DOS ACESSÓRIOS", expression:"EXPRESSÃO",
  colorLabel:"Cor" },
-ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚まします。七つの土地を探検し、ちいさなふしぎを混ぜ、あなたと変わる物語を読もう。みんな話します。聞いて、読んで、言葉を覚えよう。",
+ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚まします。七つの土地を探検し、ちいさなふしぎを混ぜ、物語を読んで、旅XIII〜XXを進めよう。Wildkin、Sound、Wonder、Wheel、Memory Stars、Village、Workshop、Heart。全部タップだよ。",
  enter:"ホロウミアへ入る", charactersBtn:"キャラクター · THE ART OF BECOMING", howPlay:"あそびかた",
  loadFile:"つづきを読み込む（ファイル）", saveFile:"ゲームを保存する（ファイル）",
  helpWalk:"歩く", helpRun:"走る", helpInteract:"調べる・話す", helpPause:"ポーズ",
  helpSit:"座る・立つ", helpCharDecor:"キャラクター・へや飾り", helpPlace:"持っている物を置く",
  helpRepeat:"もう一度聞く", helpMobile:"ボタンなし", touchButtons:"タップだけ",
  helpTalkMorwen:"モルウェンと話す", helpWalkHow:"👆 地面をタップ", helpRunHow:"👆👆 2回タップ", helpInteractHow:"👆 人や物をタップ", helpTalkHow:"👆 モルウェンをタップ", helpSitHow:"👆 椅子をタップ・モルウェンを長押し", helpMenuHow:"☰ メニュー", helpPlaceHow:"👆 床や家具をタップ", helpRepeatHow:"↻ お知らせの↻", helpAtlasHow:"☰ メニューか小道",
- buildTag:"Build 012 · おうちでHollow Days · 地図の世界が開いた · 七つの土地のお祭り · 全部タップ、ボタンなし · ES/EN/PT/JA",
+ buildTag:"Build 020 · XIII Wildkin · XIV Sound · XV Wonder · XVI Wheel · XVII Memory Stars · XVIII Village · XIX Workshop · XX Heart · 全部タップ、ボタンなし · ES/EN/PT/JA",
  pauseTitle:"ポーズ", resume:"つづける", characters:"キャラクター", decorateRoom:"へやを飾る",
- qaBtn:"QAチェック · フェーズ1〜12", restartPlaza:"広場をはじめから", mainMenu:"メインメニュー",
+ qaBtn:"QAチェック · フェーズ1〜20", restartPlaza:"広場をはじめから", mainMenu:"メインメニュー",
  volume:"音量", language:"ことば", readingMode:"よみかた", voice:"声", music:"やさしい音楽",
  modeListen:"🎧 聞く", modeRead:"📖 読む", modeTogether:"👀 いっしょに読む", modeWords:"🔤 言葉を覚える",
  bagSub:"新しい紙と雨のにおいがします。", back:"もどる",
@@ -1756,7 +1757,7 @@ ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚ましま�
  selInfo:"選んだ物：{name} · ドラッグで動かす · 大きさ ×{scale} · 向き {rot}°",
  rotate:"回す", size:"大きさ",
  qaTitle:"QAチェック", runQA:"QAを実行",
- qaSub:"フェーズ1〜12。テストはその場で実行され、終わるとゲームが元にもどります。",
+ qaSub:"フェーズ1〜20。心までのタッチの旅XIII〜XXも含みます。テストはその場で実行され、終わるとゲームが元にもどります。",
  territoryPlaza:"鐘楼の広場", territoryRoom:"モルウェンのへや",
  territorySubPlaza:"ホロウミア · かげとふしぎのあいだ", territorySubRoom:"ホロウミア · あなたの場所",
  carrying:"持っている物：{name} · 床や家具をタップして置こう", sitBtn:"座る", runBtn:"走る",
@@ -1772,7 +1773,7 @@ ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚ましま�
  openInnerDoor:"中のドアを開ける", closeInnerDoor:"中のドアを閉める",
  lookShelf:"本棚を見る", lookMirror:"鏡を見る", lookClock:"時計を見る",
  stirCauldron:"大鍋をかき混ぜる", lookOrb:"水晶玉を見る", lookTelescope:"望遠鏡をのぞく",
- welcomeTitle:"ホロウミア", welcomeText:"こんにちは！わたしはモルウェンです。地面をタップすると歩くよ。人や物をタップすると話したり遊んだりできるよ。わたしをタップするとお話しできるよ。言葉をタップすると聞こえるよ。",
+ welcomeTitle:"ホロウミア", welcomeText:"こんにちは！わたしはモルウェンです。地面をタップすると歩くよ。人や物やXIII〜XXの看板をタップして、心までの旅を遊ぼう。わたしをタップするとお話しできるよ。",
  restartText:"広場はまた朝を迎えました。はじめのままです。",
  mailboxTitle:"モルウェンのポスト", houseTitle:"モルウェンの家",
  houseOpen:"ドアが開いて、あたたかい光が広場へ流れます。",
@@ -5693,7 +5694,7 @@ const QAUI = {
     const fails=results.filter(r=>!r.pass).map(r=>r.name+(r.detail?" ["+r.detail+"]":""));
     $("qaSummary").textContent="Resultado: "+passed+"/"+results.length+" PASS"+
       (fails.length?" · FAIL: "+fails.join("; "):" · sin fallos")+" · "+
-      "Fases 1 a 12 (voz, idiomas, Hollow Days, Atlas touch, fiesta y Morwen te escucha), ejecutado en vivo "+
+      "Fases 1 a 20 (voz, idiomas, Hollow Days, Atlas touch, fiesta, Morwen te escucha y viaje XIII-XX Wildkin, Sound, Wonder, Wheel, Memory Stars, Village, Workshop, Heart), ejecutado en vivo "+
       "y con tu partida restaurada. Pendiente honesto: prueba táctil, de audio y "+
       "de voces del dispositivo en el A35.";
     AudioController.init(); AudioController.chime();
@@ -6109,7 +6110,7 @@ function runQA(){
       const data=SaveController.serialize();
       setLanguage("es",false); Prefs.mode="together"; applyLanguage();
       SaveController.apply(data);
-      const ok=data.version===5&&data.build==="012"&&data.prefs.lang==="pt"&&
+      const ok=data.version===6&&data.build==="020"&&data.prefs.lang==="pt"&&
                Prefs.lang==="pt"&&Prefs.mode==="words";
       setLanguage("es",false); Prefs.mode="together"; applyLanguage();
       return ok?"v5 pt/words restaurado":false; });
@@ -6189,10 +6190,10 @@ function applyLanguage(){
   set("btnStart","enter"); set("btnCreatorMenu","charactersBtn");
   set("btnHelp","howPlay"); set("btnLoadMenu","loadFile"); set("buildTag","buildTag");
   const helpKeys=["helpWalk","helpRun","helpInteract","helpTalkMorwen","helpSit",
-                  "helpCharDecor","helpPlace","helpRepeat",null,null,null,"helpMobile"];
+                  "helpCharDecor","helpPlace","helpRepeat",null,null,null,null,"helpMobile"];
   const helpHows=["helpWalkHow","helpRunHow","helpInteractHow","helpTalkHow","helpSitHow",
                   "helpMenuHow","helpPlaceHow","helpRepeatHow","helpAtlasHow",
-                  "helpMenuHow","helpMenuHow","touchButtons"];
+                  "helpMenuHow","helpMenuHow","helpInteractHow","touchButtons"];
   document.querySelectorAll("#helpList div").forEach((row,i)=>{
     const span=row.querySelector("span");
     if(span&&helpKeys[i]) span.textContent=t(helpKeys[i]);
@@ -6342,7 +6343,7 @@ function loc(o){ if(!o) return ""; return o[Prefs.lang]||o.es||""; }
 const L10N2={
 es:{ atlasBtn:"ATLAS DE MARAVILLAS", workshopBtn:"TALLER DE PEQUEÑAS MARAVILLAS",
  storyBtn:"LIBRO VIVO DE CUENTOS", atlasTitle:"EL ATLAS DE MARAVILLAS",
- atlasSub:"Siete territorios para descubrir. Toca un lugar, escucha su nombre y viaja con el ancla de piedra.",
+ atlasSub:"Siete territorios abiertos. Toca un lugar y viaja; en cada tierra te espera una estación del viaje XIII-XX hasta el Corazón.",
  travelTo:"VIAJAR AQUÍ", youAreHere:"ESTÁS AQUÍ", lockedPlace:"Lugar por descubrir",
  lockedHint:"Todavía duerme en la niebla. Descubre la maravilla del territorio anterior para abrir el camino.",
  registry:"REGISTRO DE DESCUBRIMIENTOS", discovered:"descubierto", wonderFound:"maravilla encontrada",
@@ -6393,7 +6394,7 @@ es:{ atlasBtn:"ATLAS DE MARAVILLAS", workshopBtn:"TALLER DE PEQUEÑAS MARAVILLAS
  close:"Cerrar", listen:"Escuchar" },
 en:{ atlasBtn:"ATLAS OF WONDERS", workshopBtn:"LITTLE WONDER WORKSHOP",
  storyBtn:"LIVING STORYBOOK", atlasTitle:"THE ATLAS OF WONDERS",
- atlasSub:"Seven lands to discover. Tap a place, hear its name and travel with the stone anchor.",
+ atlasSub:"Seven open lands. Tap a place and travel; each land holds a station of journey XIII-XX to the Heart.",
  travelTo:"TRAVEL HERE", youAreHere:"YOU ARE HERE", lockedPlace:"A place to discover",
  lockedHint:"It still sleeps in the fog. Find the wonder in the land before it to open the path.",
  registry:"DISCOVERY LOG", discovered:"discovered", wonderFound:"wonder found",
@@ -6444,7 +6445,7 @@ en:{ atlasBtn:"ATLAS OF WONDERS", workshopBtn:"LITTLE WONDER WORKSHOP",
  close:"Close", listen:"Listen" },
 pt:{ atlasBtn:"ATLAS DE MARAVILHAS", workshopBtn:"OFICINA DE PEQUENAS MARAVILHAS",
  storyBtn:"LIVRO VIVO DE CONTOS", atlasTitle:"O ATLAS DE MARAVILHAS",
- atlasSub:"Sete territórios para descobrir. Toque um lugar, ouça o nome dele e viaje com a âncora de pedra.",
+ atlasSub:"Sete territórios abertos. Toca num lugar e viaja; em cada terra espera uma estação da viagem XIII-XX até o Coração.",
  travelTo:"VIAJAR PARA CÁ", youAreHere:"VOCÊ ESTÁ AQUI", lockedPlace:"Lugar por descobrir",
  lockedHint:"Ainda dorme na névoa. Descubra a maravilha do território anterior para abrir o caminho.",
  registry:"REGISTRO DE DESCOBERTAS", discovered:"descoberto", wonderFound:"maravilha encontrada",
@@ -6495,7 +6496,7 @@ pt:{ atlasBtn:"ATLAS DE MARAVILHAS", workshopBtn:"OFICINA DE PEQUENAS MARAVILHAS
  close:"Fechar", listen:"Ouvir" },
 ja:{ atlasBtn:"ふしぎの地図", workshopBtn:"ちいさなふしぎの工房",
  storyBtn:"生きている絵本", atlasTitle:"ふしぎの地図",
- atlasSub:"見つける土地は七つ。場所をタップして名前を聞き、石のアンカーで旅しよう。",
+ atlasSub:"開いた土地は七つ。場所をタップして旅しよう。各土地に、心までの旅XIII〜XXの場所があります。",
  travelTo:"ここへ行く", youAreHere:"いまここ", lockedPlace:"まだ見つけていない場所",
  lockedHint:"まだ霧の中でねむっています。前の土地のふしぎを見つけると道が開きます。",
  registry:"見つけたもの", discovered:"見つけた", wonderFound:"ふしぎを見つけた",
@@ -9536,7 +9537,7 @@ runQA=function(){
         ? loc(r.recipe.name)+" + final registrado":false; });
     test(PI,"Guardado v5: atlas, taller, cuentos, lucecitas y fiesta viajan en el archivo",()=>{
       const data=SaveController.serialize();
-      const ok=data.version===5&&data.build==="012"&&data.living&&data.festival&&
+      const ok=data.version===6&&data.build==="020"&&data.living&&data.festival&&
         data.atlas.unlocked.underground&&
         data.workshop.discovered["moon-paper-boat"]&&
         data.stories.endings["singing-crystals"].end1&&
@@ -11941,7 +11942,7 @@ runQA=function(){
       const data=SaveController.serialize();
       LivingData.reset(); Festival.on=false;
       SaveController.apply(JSON.parse(JSON.stringify(data)));
-      return data.build==="012"&&data.version===5&&
+      return data.build==="020"&&data.version===6&&
         LivingData.has("lake:2")&&Festival.on
         ?"guardado v5 compatible con v1-v4":false; });
     const P12="FASE 12 · THE FESTIVAL OF THE SEVEN LANDS (BUILD 012)";
@@ -12488,6 +12489,1545 @@ runQA=function(){
 };
 
 
+/* =====================================================================
+   BUILDS 013-020 — EL VIAJE DEL CORAZÓN · Fases XIII a XX
+   Todo touch-first, como en Toca Boca: sin botones en el mundo, sin
+   letras que buscar. Cada fase vive en una tierra del Atlas y se
+   descubre por su letrero con número romano; se toca el animal, la
+   piedra, el frasco, la rueda, la estrella, el puesto, el material,
+   la mesa o el corazón, y Morwen camina hasta ahí y lo hace.
+   XIII WILDKIN (bosque) · XIV SOUND (lago) · XV WONDER (biblioteca)
+   XVI WHEEL (mercado) · XVII MEMORY STARS (castillo)
+   XVIII VILLAGE (plaza) · XIX WORKSHOP (reino subterráneo)
+   XX HEART (fuente de la plaza): siete pétalos, uno por fase, y la
+   fiesta de Hollowmere cuando el corazón se completa.
+   ===================================================================== */
+const J=(es,en,pt,ja)=>L(es,en,pt,ja);
+function jText(obj,vars){
+  let s=loc(obj);
+  if(vars) Object.keys(vars).forEach(k=>{
+    s=s.split("{"+k+"}").join(vars[k]); });
+  return s;
+}
+const JOURNEY_PHASES=[
+ {id:"wildkin",roman:"XIII",scene:"forest",color:"#9fc48a",
+  name:J("XIII · WILDKIN — Amigos del bosque","XIII · WILDKIN — Forest Friends",
+         "XIII · WILDKIN — Amigos da floresta","XIII · WILDKIN — 森の友だち"),
+  hint:J("Toca a los tres animalitos del Bosque Hueco y hazte su amiga.",
+         "Tap the three little animals in the Hollow Forest and befriend them.",
+         "Toca nos três bichinhos da Floresta Oca e faz amizade com eles.",
+         "ホロウの森の3匹をタップして友だちになろう。")},
+ {id:"sound",roman:"XIV",scene:"lake",color:"#a8c8e8",
+  name:J("XIV · SOUND — La canción del lago","XIV · SOUND — The Lake Song",
+         "XIV · SOUND — A canção do lago","XIV · SOUND — 湖の歌"),
+  hint:J("Toca las piedras del lago en el orden del letrero: ola, luna, concha, estrella.",
+         "Tap the lake stones in the sign's order: wave, moon, shell, star.",
+         "Toca nas pedras do lago na ordem da placa: onda, lua, concha, estrela.",
+         "湖の石を、看板の順にタップしてね。波、月、貝、星。")},
+ {id:"wonder",roman:"XV",scene:"library",color:"#e8d29a",
+  name:J("XV · WONDER — Frascos de asombro","XV · WONDER — Jars of Wonder",
+         "XV · WONDER — Potes de encanto","XV · WONDER — ふしぎの瓶"),
+  hint:J("Abre los cuatro frascos de luz de la Biblioteca y gana la linterna de asombro.",
+         "Open the four jars of light in the Library and earn the Wonder Lantern.",
+         "Abre os quatro potes de luz da Biblioteca e ganha a lanterna do encanto.",
+         "図書館の光の瓶を4つ開けて、ふしぎのランプをもらおう。")},
+ {id:"wheel",roman:"XVI",scene:"market",color:"#e8a0b4",
+  name:J("XVI · WHEEL — La Rueda de las Estaciones","XVI · WHEEL — The Wheel of Seasons",
+         "XVI · WHEEL — A Roda das Estações","XVI · WHEEL — 季節の輪"),
+  hint:J("Gira la rueda del Mercado y visita primavera, verano, otoño e invierno.",
+         "Spin the Market wheel and visit spring, summer, autumn and winter.",
+         "Gira a roda do Mercado e visita primavera, verão, outono e inverno.",
+         "市場の輪を回して、春、夏、秋、冬を訪ねよう。")},
+ {id:"memory",roman:"XVII",scene:"castle",color:"#c8a8e8",
+  name:J("XVII · MEMORY STARS — Estrellas de memoria","XVII · MEMORY STARS — Stars of Memory",
+         "XVII · MEMORY STARS — Estrelas da memória","XVII · MEMORY STARS — 思い出の星"),
+  hint:J("Toca las cinco estrellas del Castillo en orden y dibuja la constelación.",
+         "Tap the five Castle stars in order and draw the constellation.",
+         "Toca nas cinco estrelas do Castelo em ordem e desenha a constelação.",
+         "お城の5つの星を順にタップして、星座を描こう。")},
+ {id:"village",roman:"XVIII",scene:"plaza",color:"#f2b880",
+  name:J("XVIII · VILLAGE — Ayudar en la plaza","XVIII · VILLAGE — Helping in the Square",
+         "XVIII · VILLAGE — Ajudar na praça","XVIII · VILLAGE — 広場のお手伝い"),
+  hint:J("Ayuda en los cuatro puestos de la plaza: pan, libros, farolillos y flores.",
+         "Help at the four square stalls: bread, books, lanterns and flowers.",
+         "Ajuda nas quatro barracas da praça: pão, livros, lampiões e flores.",
+         "広場の4つのお店をお手伝いしてね。パン、本、ランプ、花。")},
+ {id:"workshop",roman:"XIX",scene:"underground",color:"#9fd8c8",
+  name:J("XIX · WORKSHOP — Taller de cristales","XIX · WORKSHOP — Crystal Workshop",
+         "XIX · WORKSHOP — Oficina de cristais","XIX · WORKSHOP — 水晶の工房"),
+  hint:J("Junta cristal, cinta y campanita, y crea en la mesa del Reino Subterráneo.",
+         "Gather crystal, ribbon and little bell, then craft at the Underground table.",
+         "Junta cristal, fita e sininho, e cria na mesa do Reino Subterrâneo.",
+         "水晶とリボンと小さい鈴を集めて、地下の王国の机で作ろう。")},
+ {id:"heart",roman:"XX",scene:"plaza",color:"#e86a8a",
+  name:J("XX · HEART — El Corazón de Hollowmere","XX · HEART — The Heart of Hollowmere",
+         "XX · HEART — O Coração de Hollowmere","XX · HEART — ホロウミアの心"),
+  hint:J("Toca el corazón de la fuente: cada fase XIII-XIX enciende un pétalo.",
+         "Tap the fountain heart: each phase XIII-XIX lights one petal.",
+         "Toca no coração da fonte: cada fase XIII-XIX acende uma pétala.",
+         "噴水の心をタップしてね。XIII〜XIXの各フェーズで花びらが光るよ。")}
+];
+const JOURNEY_BY_ID={};
+JOURNEY_PHASES.forEach(p=>JOURNEY_BY_ID[p.id]=p);
+
+const WILDKIN_DEFS=[
+ {id:"fox",x:620,note:659.25,color:"#d9824a",
+  name:J("Nilo, el zorro","Nilo the fox","Nilo, a raposa","きつねのニロ"),
+  label:J("Saludar a Nilo, el zorro","Say hello to Nilo the fox",
+          "Cumprimentar o Nilo, a raposa","きつねのニロにあいさつ"),
+  line:J("Nilo mueve la cola: «Zorro. Z-O-R-R-O. Si me tocas otra vez cuando seamos amigos, camino contigo».",
+         "Nilo wags his tail: “Fox. F-O-X. Tap me again once we are friends and I will walk with you.”",
+         "O Nilo abana a cauda: «Raposa. R-A-P-O-S-A. Toca em mim outra vez quando formos amigos e ando contigo».",
+         "ニロがしっぽを振ります。「きつね。友だちになったら、もう一度タップしてね。いっしょに歩くよ」。")},
+ {id:"owl",x:1400,note:783.99,color:"#8a6f4d",
+  name:J("Uma, la búho","Uma the owl","Uma, a coruja","ふくろうのウマ"),
+  label:J("Saludar a Uma, la búho","Say hello to Uma the owl",
+          "Cumprimentar a Uma, a coruja","ふくろうのウマにあいさつ"),
+  line:J("Uma abre los ojos de luna: «Búho. B-Ú-H-O. Yo leo las estrellas para quien camina despacio».",
+         "Uma opens her moon eyes: “Owl. O-W-L. I read the stars for those who walk slowly.”",
+         "A Uma abre os olhos de lua: «Coruja. C-O-R-U-J-A. Leio as estrelas para quem anda devagar».",
+         "ウマが月の目を開けます。「ふくろう。ゆっくり歩く人のために、星を読むよ」。")},
+ {id:"rabbit",x:1880,note:880,color:"#cbb8d8",
+  name:J("Pim, el conejo","Pim the rabbit","Pim, o coelho","うさぎのピム"),
+  label:J("Saludar a Pim, el conejo","Say hello to Pim the rabbit",
+          "Cumprimentar o Pim, o coelho","うさぎのピムにあいさつ"),
+  line:J("Pim salta en círculo: «Conejo. C-O-N-E-J-O. Mis orejas escuchan la fiesta desde lejos».",
+         "Pim hops in a circle: “Rabbit. R-A-B-B-I-T. My ears can hear the festival from far away.”",
+         "O Pim salta em círculo: «Coelho. C-O-E-L-H-O. As minhas orelhas ouvem a festa de longe».",
+         "ピムが丸く跳びます。「うさぎ。ぼくの耳は遠くのお祭りも聞こえるよ」。")}
+];
+const SOUND_DEFS=[
+ {id:"moon",x:620,note:523.25,color:"#e8d29a",
+  name:J("luna","moon","lua","月")},
+ {id:"wave",x:860,note:587.33,color:"#a8c8e8",
+  name:J("ola","wave","onda","波")},
+ {id:"star",x:1400,note:783.99,color:"#f2b880",
+  name:J("estrella","star","estrela","星")},
+ {id:"shell",x:1780,note:698.46,color:"#e8a0b4",
+  name:J("concha","shell","concha","貝")}
+];
+const SOUND_SEQ=[1,0,3,2];
+const WONDER_DEFS=[
+ {id:"dawn",x:620,note:587.33,color:"#f2b880",
+  name:J("amanecer","dawn","amanhecer","夜明け"),
+  line:J("El frasco del amanecer huele a pan tibio y a primera página.",
+         "The dawn jar smells of warm bread and first pages.",
+         "O pote do amanhecer cheira a pão morno e primeira página.",
+         "夜明けの瓶は、あたたかいパンと最初のページのにおいがします。")},
+ {id:"noon",x:860,note:659.25,color:"#e8d29a",
+  name:J("mediodía","midday","meio-dia","昼"),
+  line:J("El frasco del mediodía guarda una risa corta y mucho sol de mentira.",
+         "The midday jar keeps a short laugh and lots of pretend sunshine.",
+         "O pote do meio-dia guarda uma risada curta e muito sol de mentira.",
+         "昼の瓶には、短い笑い声と、ごっこの太陽がいっぱい入っています。")},
+ {id:"dusk",x:1400,note:783.99,color:"#e8a0b4",
+  name:J("atardecer","sunset","entardecer","夕方"),
+  line:J("El frasco del atardecer pinta las manos de rosa, sin manchar.",
+         "The sunset jar paints your hands pink, without staining.",
+         "O pote do entardecer pinta as mãos de rosa, sem manchar.",
+         "夕方の瓶は、手を汚さずにピンクに染めます。")},
+ {id:"moonlight",x:1780,note:1046.5,color:"#a8c8e8",
+  name:J("luna llena","full moon","lua cheia","満月"),
+  line:J("El frasco de luna llena alumbra bajito, como una linterna amable.",
+         "The full-moon jar glows softly, like a kind lantern.",
+         "O pote de lua cheia brilha baixinho, como uma lanterna gentil.",
+         "満月の瓶は、やさしいランプみたいに静かに光ります。")}
+];
+const SEASON_DEFS=[
+ {id:"spring",note:659.25,color:"#9fc48a",
+  name:J("primavera","spring","primavera","春"),
+  line:J("Primavera: flores rosas caen sobre el mercado y huele a lluvia nueva.",
+         "Spring: pink flowers fall over the market and it smells of new rain.",
+         "Primavera: flores rosas caem sobre o mercado e cheira a chuva nova.",
+         "春。ピンクの花が市場に降って、新しい雨のにおいがします。")},
+ {id:"summer",note:783.99,color:"#e8d29a",
+  name:J("verano","summer","verão","夏"),
+  line:J("Verano: el sol de mentira calienta los farolillos y las brujas toman té frío.",
+         "Summer: the pretend sun warms the lanterns and the witches drink cold tea.",
+         "Verão: o sol de mentira aquece os lampiões e as bruxas bebem chá frio.",
+         "夏。ごっこの太陽がランプをあたため、魔女たちは冷たいお茶を飲みます。")},
+ {id:"autumn",note:587.33,color:"#d9824a",
+  name:J("otoño","autumn","outono","秋"),
+  line:J("Otoño: hojas de cobre giran como papelitos de una carta antigua.",
+         "Autumn: copper leaves spin like little pieces of an old letter.",
+         "Outono: folhas de cobre giram como papelzinhos de uma carta antiga.",
+         "秋。銅色の葉が、古い手紙のかけらみたいに回ります。")},
+ {id:"winter",note:523.25,color:"#a8c8e8",
+  name:J("invierno","winter","inverno","冬"),
+  line:J("Invierno: nieve suave de mentira cubre la rueda y todo suena bajito.",
+         "Winter: soft pretend snow covers the wheel and everything sounds quiet.",
+         "Inverno: neve suave de mentira cobre a roda e tudo soa baixinho.",
+         "冬。やわらかいごっこの雪が輪を覆い、すべてが静かに聞こえます。")}
+];
+const MEMORY_DEFS=[
+ {id:"seed",x:600,y:-300,note:523.25,color:"#9fc48a",
+  name:J("la semilla","the seed","a semente","種"),
+  line:J("Primera memoria: una semilla de luz despertó en el Bosque Hueco.",
+         "First memory: a seed of light woke up in the Hollow Forest.",
+         "Primeira memória: uma semente de luz acordou na Floresta Oca.",
+         "最初の思い出。光の種がホロウの森で目覚めました。")},
+ {id:"page",x:850,y:-390,note:587.33,color:"#e8d29a",
+  name:J("la página","the page","a página","ページ"),
+  line:J("Segunda memoria: una página respiraba en la Biblioteca de los Susurros.",
+         "Second memory: a page was breathing in the Whispering Library.",
+         "Segunda memória: uma página respirava na Biblioteca dos Sussurros.",
+         "二つ目の思い出。ささやきの図書館でページが息をしていました。")},
+ {id:"key",x:1400,y:-430,note:659.25,color:"#c8a8e8",
+  name:J("la llave","the key","a chave","鍵"),
+  line:J("Tercera memoria: una llave sin puerta brillaba en la torre del castillo.",
+         "Third memory: a key without a door shone in the castle tower.",
+         "Terceira memória: uma chave sem porta brilhava na torre do castelo.",
+         "三つ目の思い出。お城の塔で、ドアのない鍵が光っていました。")},
+ {id:"jar",x:1750,y:-380,note:783.99,color:"#e8a0b4",
+  name:J("el frasco","the jar","o pote","瓶"),
+  line:J("Cuarta memoria: un frasco guardaba el primer rayo del mercado.",
+         "Fourth memory: a jar kept the market's first ray of light.",
+         "Quarta memória: um pote guardava o primeiro raio do mercado.",
+         "四つ目の思い出。瓶が市場の最初の光を守っていました。")},
+ {id:"pearl",x:2050,y:-300,note:880,color:"#a8c8e8",
+  name:J("la perla","the pearl","a pérola","真珠"),
+  line:J("Quinta memoria: una perla tibia esperaba en la orilla del lago. La constelación se completa.",
+         "Fifth memory: a warm pearl waited on the lake shore. The constellation is complete.",
+         "Quinta memória: uma pérola morna esperava na margem do lago. A constelação se completa.",
+         "五つ目の思い出。あたたかい真珠が湖の岸で待っていました。星座が完成しました。")}
+];
+const VILLAGE_DEFS=[
+ {id:"bakery",x:900,note:659.25,color:"#f2b880",
+  label:J("Ayudar en el puesto de pan","Help at the bread stall",
+          "Ajudar na barraca de pão","パンのお店をお手伝い"),
+  name:J("puesto de pan","bread stall","barraca de pão","パンのお店"),
+  line:J("Repartes panecillos de luna. La panadera te da las gracias con una sonrisa de harina.",
+         "You hand out moon rolls. The baker thanks you with a floury smile.",
+         "Distribuis pãezinhos de lua. A padeira agradece com um sorriso de farinha.",
+         "月のパンを配りました。パン屋さんが粉の笑顔でありがとうと言います。")},
+ {id:"books",x:1400,note:698.46,color:"#e8d29a",
+  label:J("Ayudar en el carrito de libros","Help at the book cart",
+          "Ajudar no carrinho de livros","本のカートをお手伝い"),
+  name:J("carrito de libros","book cart","carrinho de livros","本のカート"),
+  line:J("Ordenas los libros por colores y uno te susurra su primera palabra.",
+         "You sort the books by color and one whispers its first word to you.",
+         "Ordenas os livros por cores e um sussurra a sua primeira palavra.",
+         "本を色ごとに並べると、一冊が最初の言葉をささやきます。")},
+ {id:"lanterns",x:1960,note:783.99,color:"#e8a0b4",
+  label:J("Encender los farolillos de la casa","Light the house lanterns",
+          "Acender os lampiões da casa","家のランプをつける"),
+  name:J("farolillos de la casa","house lanterns","lampiões da casa","家のランプ"),
+  line:J("Enciendes los farolillos uno a uno. La casa del este parece decir gracias.",
+         "You light the lanterns one by one. The east house seems to say thank you.",
+         "Acendes os lampiões um a um. A casa do leste parece dizer obrigado.",
+         "ランプを一つずつつけました。東の家がありがとうと言っているみたいです。")},
+ {id:"flowers",x:2620,note:880,color:"#9fc48a",
+  label:J("Ayudar en el puesto de flores","Help at the flower stall",
+          "Ajudar na barraca de flores","花のお店をお手伝い"),
+  name:J("puesto de flores","flower stall","barraca de flores","花のお店"),
+  line:J("Riegas las flores de la plaza y una abeja amable te saluda sin picar.",
+         "You water the square flowers and a kind bee says hello without stinging.",
+         "Regas as flores da praça e uma abelha gentil cumprimenta sem picar.",
+         "広場の花に水をあげると、やさしい蜂が刺さずにあいさつします。")}
+];
+const MATERIAL_DEFS=[
+ {id:"crystal",x:620,note:783.99,color:"#c8a8e8",
+  name:J("cristal cantarín","singing crystal","cristal cantante","歌う水晶")},
+ {id:"ribbon",x:860,note:659.25,color:"#e8a0b4",
+  name:J("cinta rosa","pink ribbon","fita rosa","ピンクのリボン")},
+ {id:"bell",x:1400,note:1046.5,color:"#e8d29a",
+  name:J("campanita","little bell","sininho","小さい鈴")}
+];
+const CRAFT_DEFS=[
+ {id:"lantern",color:"#e8d29a",
+  name:J("linterna de cristal","crystal lantern","lanterna de cristal","水晶のランプ"),
+  line:J("Creaste una linterna de cristal que canta bajito cuando caminas.",
+         "You made a crystal lantern that sings softly when you walk.",
+         "Criaste uma lanterna de cristal que canta baixinho quando andas.",
+         "歩くと静かに歌う水晶のランプを作りました。")},
+ {id:"kite",color:"#e8a0b4",
+  name:J("cometa de cinta","ribbon kite","pipa de fita","リボンの凧"),
+  line:J("Creaste una cometa de cinta que vuela sin viento, solo con risas.",
+         "You made a ribbon kite that flies without wind, only with laughter.",
+         "Criaste uma pipa de fita que voa sem vento, só com risadas.",
+         "風なしで、笑い声だけで飛ぶリボンの凧を作りました。")},
+ {id:"musicbox",color:"#a8c8e8",
+  name:J("cajita de música","music box","caixinha de música","オルゴール"),
+  line:J("Creaste una cajita de música con la canción del lago guardada dentro.",
+         "You made a music box with the lake song kept inside.",
+         "Criaste uma caixinha de música com a canção do lago guardada dentro.",
+         "湖の歌が入ったオルゴールを作りました。")},
+ {id:"starkey",color:"#9fd8c8",
+  name:J("llave de estrella","star key","chave de estrela","星の鍵"),
+  line:J("Creaste una llave de estrella. Abre puertas amables y cierra miedos pequeños.",
+         "You made a star key. It opens kind doors and closes little fears.",
+         "Criaste uma chave de estrela. Abre portas gentis e fecha medos pequenos.",
+         "星の鍵を作りました。やさしいドアを開けて、小さい怖さを閉めます。")}
+];
+
+const HollowJourney={
+  data:null,
+  fresh(){
+    return {
+      wildkin:{met:{},companion:null},
+      sound:{step:0,done:false,plays:0},
+      wonder:{found:{}},
+      wheel:{season:-1,seen:{},spins:0,angle:0,angleFrom:0,angleTo:0,spinAt:0},
+      memory:{step:0,lit:{},done:false},
+      village:{helped:{}},
+      workshop:{materials:{},crafts:{}},
+      heart:{celebrated:false,touches:0}
+    };
+  },
+  reset(){ this.data=this.fresh(); },
+  serialize(){
+    const d=JSON.parse(JSON.stringify(this.data));
+    d.wheel.angle=d.wheel.angleTo;
+    delete d.wheel.angleFrom; delete d.wheel.angleTo; delete d.wheel.spinAt;
+    return d;
+  },
+  apply(data){
+    this.reset();
+    if(!data) return;
+    const d=this.data;
+    WILDKIN_DEFS.forEach(def=>{
+      if(data.wildkin&&data.wildkin.met&&data.wildkin.met[def.id])
+        d.wildkin.met[def.id]=true; });
+    if(data.wildkin&&WILDKIN_DEFS.some(def=>def.id===data.wildkin.companion))
+      d.wildkin.companion=data.wildkin.companion;
+    if(this.wildkinCount()===3&&!d.wildkin.companion)
+      d.wildkin.companion="fox";
+    if(data.sound){
+      d.sound.step=clamp(+data.sound.step||0,0,4);
+      d.sound.done=!!data.sound.done;
+      d.sound.plays=clamp(+data.sound.plays||0,0,9999);
+    }
+    WONDER_DEFS.forEach(def=>{
+      if(data.wonder&&data.wonder.found&&data.wonder.found[def.id])
+        d.wonder.found[def.id]=true; });
+    if(data.wheel){
+      d.wheel.season=clamp(
+        data.wheel.season===undefined?-1:+data.wheel.season,-1,3);
+      SEASON_DEFS.forEach(def=>{
+        if(data.wheel.seen&&data.wheel.seen[def.id])
+          d.wheel.seen[def.id]=true; });
+      d.wheel.spins=clamp(+data.wheel.spins||0,0,9999);
+      const a=+data.wheel.angle||0;
+      d.wheel.angle=a; d.wheel.angleFrom=a; d.wheel.angleTo=a;
+    }
+    if(data.memory){
+      d.memory.step=clamp(+data.memory.step||0,0,5);
+      MEMORY_DEFS.forEach(def=>{
+        if(data.memory.lit&&data.memory.lit[def.id])
+          d.memory.lit[def.id]=true; });
+      d.memory.done=!!data.memory.done||d.memory.step>=5;
+    }
+    VILLAGE_DEFS.forEach(def=>{
+      if(data.village&&data.village.helped&&data.village.helped[def.id])
+        d.village.helped[def.id]=true; });
+    MATERIAL_DEFS.forEach(def=>{
+      if(data.workshop&&data.workshop.materials&&
+         data.workshop.materials[def.id])
+        d.workshop.materials[def.id]=true; });
+    CRAFT_DEFS.forEach(def=>{
+      if(data.workshop&&data.workshop.crafts&&data.workshop.crafts[def.id])
+        d.workshop.crafts[def.id]=true; });
+    if(data.heart){
+      d.heart.celebrated=!!data.heart.celebrated;
+      d.heart.touches=clamp(+data.heart.touches||0,0,9999);
+    }
+  },
+  wildkinCount(){ return WILDKIN_DEFS
+    .filter(def=>this.data.wildkin.met[def.id]).length; },
+  wonderCount(){ return WONDER_DEFS
+    .filter(def=>this.data.wonder.found[def.id]).length; },
+  seasonCount(){ return SEASON_DEFS
+    .filter(def=>this.data.wheel.seen[def.id]).length; },
+  villageCount(){ return VILLAGE_DEFS
+    .filter(def=>this.data.village.helped[def.id]).length; },
+  craftCount(){ return CRAFT_DEFS
+    .filter(def=>this.data.workshop.crafts[def.id]).length; },
+  materialCount(){ return MATERIAL_DEFS
+    .filter(def=>this.data.workshop.materials[def.id]).length; },
+  currentCraft(){ return CRAFT_DEFS
+    .find(def=>!this.data.workshop.crafts[def.id])||null; },
+  done(id){
+    const d=this.data;
+    if(id==="wildkin") return this.wildkinCount()===3;
+    if(id==="sound") return !!d.sound.done;
+    if(id==="wonder") return this.wonderCount()===4;
+    if(id==="wheel") return this.seasonCount()===4;
+    if(id==="memory") return !!d.memory.done;
+    if(id==="village") return this.villageCount()===4;
+    if(id==="workshop") return this.craftCount()===4;
+    if(id==="heart") return !!d.heart.celebrated;
+    return false;
+  },
+  petals(){ return JOURNEY_PHASES.slice(0,7)
+    .filter(p=>this.done(p.id)).length; },
+  completedCount(){ return JOURNEY_PHASES
+    .filter(p=>this.done(p.id)).length; },
+  nextPhase(){ return JOURNEY_PHASES.find(p=>!this.done(p.id))||null; },
+  placeName(phase){
+    if(phase.scene==="plaza")
+      return loc(J("la Plaza del Campanario","Bell Tower Square",
+                   "a Praça do Campanário","鐘楼の広場"));
+    return loc(TERRITORIES[phase.scene].name);
+  },
+  toast(phaseId,text){
+    UIController.toast(loc(JOURNEY_BY_ID[phaseId].name).toUpperCase(),text);
+    UIController.refreshPrompt();
+  },
+  progressText(phaseId){
+    const d=this.data;
+    if(phaseId==="wildkin") return this.wildkinCount()+"/3";
+    if(phaseId==="sound") return (d.sound.done?4:d.sound.step)+"/4";
+    if(phaseId==="wonder") return this.wonderCount()+"/4";
+    if(phaseId==="wheel") return this.seasonCount()+"/4";
+    if(phaseId==="memory") return d.memory.step+"/5";
+    if(phaseId==="village") return this.villageCount()+"/4";
+    if(phaseId==="workshop") return this.craftCount()+"/4";
+    if(phaseId==="heart") return this.petals()+"/7";
+    return "";
+  },
+  /* ---------- XIII · WILDKIN ---------- */
+  wildkinAct(def){
+    const d=this.data.wildkin;
+    const isNew=!d.met[def.id];
+    d.met[def.id]=true;
+    touchNote(def.note);
+    TouchFX.burst(def.x,WORLD.ground-110,def.color,isNew?24:14);
+    let text=loc(def.line);
+    if(this.wildkinCount()===3){
+      if(!d.companion) d.companion=def.id;
+      else if(!isNew) d.companion=def.id;
+      text+=" "+jText(J(
+        "¡Ya tienes tres amigos Wildkin! {name} camina contigo. Toca a otro animalito para cambiar de compañero.",
+        "You have three Wildkin friends! {name} walks with you. Tap another animal to change companion.",
+        "Já tens três amigos Wildkin! {name} anda contigo. Toca noutro bichinho para mudar de companheiro.",
+        "Wildkinの友だちが3匹になったよ！{name}がいっしょに歩きます。別の動物をタップすると交代できるよ。"),
+        {name:loc(WILDKIN_DEFS.find(a=>a.id===d.companion).name)});
+    } else {
+      text+=" "+jText(J("Amigos Wildkin: {n} de 3.",
+        "Wildkin friends: {n} of 3.","Amigos Wildkin: {n} de 3.",
+        "Wildkinの友だち：{n}/3。"),{n:this.wildkinCount()});
+    }
+    this.toast("wildkin",text);
+  },
+  /* ---------- XIV · SOUND ---------- */
+  soundSequenceText(){
+    return SOUND_SEQ.map(i=>loc(SOUND_DEFS[i].name)).join(" → ");
+  },
+  soundAct(i){
+    const def=SOUND_DEFS[i], s=this.data.sound;
+    touchNote(def.note);
+    TouchFX.burst(def.x,WORLD.ground-120,def.color,18);
+    if(s.step>=4) s.step=0;
+    const expected=SOUND_SEQ[s.step];
+    if(i===expected){
+      s.step++;
+      if(s.step>=4){
+        s.done=true; s.plays++;
+        [587.33,523.25,698.46,783.99,1046.5].forEach((f,k)=>
+          setTimeout(()=>touchNote(f),k*140));
+        TouchFX.burst(1200,WORLD.ground-300,"#a8c8e8",34);
+        this.toast("sound",jText(J(
+          "¡La canción del lago suena completa! {seq}. Las ranas aplauden bajito con las patitas.",
+          "The lake song sounds complete! {seq}. The frogs clap softly with their little feet.",
+          "A canção do lago soa completa! {seq}. Os sapos batem palmas baixinho com as patinhas.",
+          "湖の歌が完成したよ！{seq}。かえるが小さい足で静かに拍手しています。"),
+          {seq:this.soundSequenceText()}));
+      } else {
+        this.toast("sound",jText(J(
+          "La piedra {name} canta. Vas {n} de 4. Sigue el letrero: {seq}.",
+          "The {name} stone sings. You are at {n} of 4. Follow the sign: {seq}.",
+          "A pedra {name} canta. Vais {n} de 4. Segue a placa: {seq}.",
+          "{name}の石が歌います。{n}/4。看板を見てね：{seq}。"),
+          {name:loc(def.name),n:s.step,seq:this.soundSequenceText()}));
+      }
+    } else {
+      s.step=(i===SOUND_SEQ[0])?1:0;
+      this.toast("sound",jText(J(
+        "Esa nota es bonita, pero la canción empieza otra vez. Orden del letrero: {seq}.",
+        "That note is pretty, but the song starts again. Sign order: {seq}.",
+        "Essa nota é bonita, mas a canção começa outra vez. Ordem da placa: {seq}.",
+        "きれいな音だけど、歌は最初から。看板の順番：{seq}。"),
+        {seq:this.soundSequenceText()}));
+    }
+  },
+  /* ---------- XV · WONDER ---------- */
+  wonderAct(def){
+    const isNew=!this.data.wonder.found[def.id];
+    this.data.wonder.found[def.id]=true;
+    touchNote(def.note);
+    TouchFX.burst(def.x,WORLD.ground-150,def.color,isNew?28:16);
+    let text=loc(def.line);
+    if(this.wonderCount()===4){
+      text+=" "+loc(J(
+        "¡Cuatro frascos abiertos! La linterna de asombro flota junto a Morwen.",
+        "Four jars opened! The Wonder Lantern floats beside Morwen.",
+        "Quatro potes abertos! A lanterna do encanto flutua junto à Morwen.",
+        "瓶が4つ開いたよ！ふしぎのランプがモルウェンのそばに浮かびます。"));
+      [587.33,783.99,1046.5].forEach((f,k)=>
+        setTimeout(()=>touchNote(f),k*130));
+    } else {
+      text+=" "+jText(J("Frascos de asombro: {n} de 4.",
+        "Jars of wonder: {n} of 4.","Potes de encanto: {n} de 4.",
+        "ふしぎの瓶：{n}/4。"),{n:this.wonderCount()});
+    }
+    this.toast("wonder",text);
+  },
+  /* ---------- XVI · WHEEL ---------- */
+  wheelAngle(){
+    const w=this.data.wheel;
+    if(!w.spinAt) return w.angleTo;
+    const k=clamp((performance.now()-w.spinAt)/950,0,1);
+    const ease=1-Math.pow(1-k,3);
+    return w.angleFrom+(w.angleTo-w.angleFrom)*ease;
+  },
+  wheelAct(){
+    const w=this.data.wheel;
+    const current=this.wheelAngle();
+    w.season=(w.season+1)%4;
+    const def=SEASON_DEFS[w.season];
+    const isNew=!w.seen[def.id];
+    w.seen[def.id]=true; w.spins++;
+    w.angleFrom=current;
+    w.angleTo=current+Math.PI*2+Math.PI/2;
+    w.angle=w.angleTo; w.spinAt=performance.now();
+    touchNote(def.note);
+    TouchFX.burst(1780,WORLD.ground-250,def.color,isNew?30:18);
+    let text=loc(def.line);
+    if(this.seasonCount()===4){
+      text+=" "+loc(J(
+        "¡Las cuatro estaciones visitaron el mercado! La rueda guarda un arcoíris pequeño.",
+        "All four seasons visited the market! The wheel keeps a little rainbow.",
+        "As quatro estações visitaram o mercado! A roda guarda um arco-íris pequeno.",
+        "四季ぜんぶが市場に来たよ！輪の中に小さい虹があります。"));
+    } else {
+      text+=" "+jText(J("Estaciones visitadas: {n} de 4. Gira otra vez.",
+        "Seasons visited: {n} of 4. Spin again.",
+        "Estações visitadas: {n} de 4. Gira outra vez.",
+        "訪ねた季節：{n}/4。もう一度回してね。"),
+        {n:this.seasonCount()});
+    }
+    this.toast("wheel",text);
+  },
+  /* ---------- XVII · MEMORY STARS ---------- */
+  memoryAct(i){
+    const def=MEMORY_DEFS[i], m=this.data.memory;
+    touchNote(def.note);
+    TouchFX.burst(def.x,WORLD.ground+def.y,def.color,20);
+    if(m.done||i<m.step){
+      this.toast("memory",loc(def.line));
+      return;
+    }
+    if(i===m.step){
+      m.lit[def.id]=true; m.step++;
+      if(m.step>=5){
+        m.done=true;
+        [523.25,587.33,659.25,783.99,880,1046.5].forEach((f,k)=>
+          setTimeout(()=>touchNote(f),k*120));
+        TouchFX.burst(1400,WORLD.ground-420,"#c8a8e8",36);
+      }
+      this.toast("memory",loc(def.line)+" "+jText(J(
+        "Estrellas de memoria: {n} de 5.","Memory stars: {n} of 5.",
+        "Estrelas da memória: {n} de 5.","思い出の星：{n}/5。"),
+        {n:m.step}));
+    } else {
+      const next=MEMORY_DEFS[m.step];
+      this.toast("memory",jText(J(
+        "Esa estrella espera su turno. La que brilla ahora es {name}.",
+        "That star is waiting its turn. The one shining now is {name}.",
+        "Essa estrela espera a sua vez. A que brilha agora é {name}.",
+        "その星は順番を待っています。今光っているのは{name}です。"),
+        {name:loc(next.name)}));
+    }
+  },
+  /* ---------- XVIII · VILLAGE ---------- */
+  villageAct(def){
+    const isNew=!this.data.village.helped[def.id];
+    this.data.village.helped[def.id]=true;
+    touchNote(def.note);
+    TouchFX.burst(def.x,WORLD.ground-150,def.color,isNew?26:14);
+    let text=loc(def.line);
+    if(this.villageCount()===4){
+      text+=" "+loc(J(
+        "¡La plaza entera da las gracias! Guirnaldas de corazones cuelgan sobre los puestos.",
+        "The whole square says thank you! Heart garlands hang over the stalls.",
+        "A praça inteira agradece! Grinaldas de corações pendem sobre as barracas.",
+        "広場ぜんぶがありがとうと言っています！お店の上にハートの飾りがあります。"));
+      [659.25,783.99,880,1046.5].forEach((f,k)=>
+        setTimeout(()=>touchNote(f),k*120));
+    } else {
+      text+=" "+jText(J("Puestos ayudados: {n} de 4.",
+        "Stalls helped: {n} of 4.","Barracas ajudadas: {n} de 4.",
+        "お手伝いしたお店：{n}/4。"),{n:this.villageCount()});
+    }
+    this.toast("village",text);
+  },
+  /* ---------- XIX · WORKSHOP ---------- */
+  materialAct(def){
+    touchNote(def.note);
+    TouchFX.burst(def.x,WORLD.ground-130,def.color,16);
+    const craft=this.currentCraft();
+    if(!craft){
+      this.toast("workshop",loc(J(
+        "Tu colección del taller está completa: linterna, cometa, cajita y llave de estrella.",
+        "Your workshop collection is complete: lantern, kite, music box and star key.",
+        "A tua coleção da oficina está completa: lanterna, pipa, caixinha e chave de estrela.",
+        "工房のコレクションが完成しています。ランプ、凧、オルゴール、星の鍵。")));
+      return;
+    }
+    const isNew=!this.data.workshop.materials[def.id];
+    this.data.workshop.materials[def.id]=true;
+    const missing=MATERIAL_DEFS
+      .filter(m2=>!this.data.workshop.materials[m2.id])
+      .map(m2=>loc(m2.name));
+    this.toast("workshop",jText(J(
+      "{verb} {name} para crear {craft}. {next}",
+      "You {verb} the {name} to make the {craft}. {next}",
+      "{verb} {name} para criar {craft}. {next}",
+      "{craft}を作るために{name}を{verb}。{next}"),
+      {verb:loc(isNew?J("Guardas","pick up","Guardas","拾いました")
+                      :J("Ya tienes","already have","Já tens","もう持っています")),
+       name:loc(def.name),craft:loc(craft.name),
+       next:missing.length
+         ? jText(J("Todavía falta: {list}.","Still missing: {list}.",
+                   "Ainda falta: {list}.","まだ足りないもの：{list}。"),
+                 {list:missing.join(", ")})
+         : loc(J("¡Ya tienes todo! Toca la mesa para crear.",
+                 "You have everything! Tap the table to craft.",
+                 "Já tens tudo! Toca na mesa para criar.",
+                 "ぜんぶそろったよ！机をタップして作ろう。"))}));
+  },
+  benchAct(){
+    const craft=this.currentCraft();
+    if(!craft){
+      touchNote(1046.5);
+      TouchFX.burst(1780,WORLD.ground-190,"#9fd8c8",28);
+      this.toast("workshop",loc(J(
+        "La mesa brilla con tus cuatro creaciones. El taller de cristales está completo.",
+        "The table shines with your four creations. The crystal workshop is complete.",
+        "A mesa brilha com as tuas quatro criações. A oficina de cristais está completa.",
+        "机の上で4つの作品が光っています。水晶の工房が完成しました。")));
+      return;
+    }
+    const missing=MATERIAL_DEFS
+      .filter(m2=>!this.data.workshop.materials[m2.id]);
+    if(missing.length){
+      AudioController.click();
+      this.toast("workshop",jText(J(
+        "Para crear {craft} toca primero: {list}.",
+        "To make the {craft}, tap first: {list}.",
+        "Para criar {craft}, toca primeiro: {list}.",
+        "{craft}を作るには、まずタップしてね：{list}。"),
+        {craft:loc(craft.name),
+         list:missing.map(m2=>loc(m2.name)).join(", ")}));
+      return;
+    }
+    this.data.workshop.crafts[craft.id]=true;
+    this.data.workshop.materials={};
+    [659.25,880,1046.5].forEach((f,k)=>
+      setTimeout(()=>touchNote(f),k*120));
+    TouchFX.burst(1780,WORLD.ground-190,craft.color,32);
+    let text=loc(craft.line);
+    const next=this.currentCraft();
+    text+=" "+(next
+      ? jText(J("Creaciones: {n} de 4. La próxima es {craft}: junta otra vez cristal, cinta y campanita.",
+          "Creations: {n} of 4. Next is the {craft}: gather crystal, ribbon and little bell again.",
+          "Criações: {n} de 4. A próxima é {craft}: junta outra vez cristal, fita e sininho.",
+          "作品：{n}/4。次は{craft}です。水晶とリボンと小さい鈴をもう一度集めてね。"),
+          {n:this.craftCount(),craft:loc(next.name)})
+      : loc(J("¡Cuatro creaciones! El taller de cristales está completo.",
+          "Four creations! The crystal workshop is complete.",
+          "Quatro criações! A oficina de cristais está completa.",
+          "作品が4つ！水晶の工房が完成しました。")));
+    this.toast("workshop",text);
+  },
+  /* ---------- XX · HEART ---------- */
+  heartAct(){
+    const h=this.data.heart;
+    h.touches++;
+    const petals=this.petals();
+    if(petals>=7&&!h.celebrated){
+      h.celebrated=true;
+      Festival.on=true;
+      [523.25,659.25,783.99,880,1046.5,1318.5].forEach((f,k)=>
+        setTimeout(()=>touchNote(f),k*150));
+      ["#e86a8a","#f2b880","#e8d29a","#9fc48a","#a8c8e8","#c8a8e8"]
+        .forEach((c,k)=>TouchFX.burst(1536+(k-2.5)*150,
+          WORLD.ground-360-(k%2)*70,c,30));
+      this.toast("heart",loc(J(
+        "¡El Corazón de Hollowmere late completo! Siete pétalos, siete fases y todos tus amigos en la plaza. Toca el cielo para hacer fuegos de colores.",
+        "The Heart of Hollowmere beats complete! Seven petals, seven phases and all your friends in the square. Tap the sky for colorful fireworks.",
+        "O Coração de Hollowmere bate completo! Sete pétalas, sete fases e todos os teus amigos na praça. Toca no céu para fazer fogos coloridos.",
+        "ホロウミアの心が完成して動いています！7枚の花びら、7つのフェーズ、広場に友だちみんな。空をタップすると色の花火が出るよ。")));
+      return;
+    }
+    if(h.celebrated){
+      touchNote(880);
+      TouchFX.burst(1536,WORLD.ground-330,"#e86a8a",30);
+      this.toast("heart",loc(J(
+        "El corazón late contento: Wildkin, Sound, Wonder, Wheel, Memory Stars, Village y Workshop viven en Hollowmere.",
+        "The heart beats happily: Wildkin, Sound, Wonder, Wheel, Memory Stars, Village and Workshop live in Hollowmere.",
+        "O coração bate contente: Wildkin, Sound, Wonder, Wheel, Memory Stars, Village e Workshop vivem em Hollowmere.",
+        "心がうれしく動いています。Wildkin、Sound、Wonder、Wheel、Memory Stars、Village、Workshopがホロウミアにあります。")));
+      return;
+    }
+    touchNote(659.25);
+    TouchFX.burst(1536,WORLD.ground-300,"#e86a8a",18);
+    const next=this.nextPhase();
+    this.toast("heart",jText(J(
+      "El corazón tiene {n} de 7 pétalos encendidos. Sigue con {phase} en {place}: {hint}",
+      "The heart has {n} of 7 petals lit. Continue with {phase} in {place}: {hint}",
+      "O coração tem {n} de 7 pétalas acesas. Continua com {phase} em {place}: {hint}",
+      "心の花びらは{n}/7光っています。次は{place}の{phase}です：{hint}"),
+      {n:petals,phase:loc(next.name),place:this.placeName(next),
+       hint:loc(next.hint)}));
+  },
+  /* ---------- Interacciones tocables ---------- */
+  item(id,x,label,act){
+    return {id:"journey:"+id,x,kind:"journey",radius:114,bonus:16,
+      label,act};
+  },
+  candidates(){
+    const out=[], scene=state.scene;
+    if(scene==="forest") WILDKIN_DEFS.forEach(def=>out.push(
+      this.item("wildkin:"+def.id,def.x,
+        ()=> "XIII · "+loc(def.label),()=>this.wildkinAct(def))));
+    if(scene==="lake") SOUND_DEFS.forEach((def,i)=>out.push(
+      this.item("sound:"+def.id,def.x,
+        ()=> "XIV · "+jText(J("Tocar la piedra {name} · {n}/4",
+          "Tap the {name} stone · {n}/4","Tocar na pedra {name} · {n}/4",
+          "{name}の石をタップ · {n}/4"),
+          {name:loc(def.name),n:this.data.sound.done?4:this.data.sound.step}),
+        ()=>this.soundAct(i))));
+    if(scene==="library") WONDER_DEFS.forEach(def=>out.push(
+      this.item("wonder:"+def.id,def.x,
+        ()=> "XV · "+jText(J("Abrir el frasco de {name}",
+          "Open the {name} jar","Abrir o pote de {name}",
+          "{name}の瓶を開ける"),{name:loc(def.name)}),
+        ()=>this.wonderAct(def))));
+    if(scene==="market") out.push(
+      this.item("wheel",1780,
+        ()=> "XVI · "+loc(J("Girar la Rueda de las Estaciones",
+          "Spin the Wheel of Seasons","Girar a Roda das Estações",
+          "季節の輪を回す")),
+        ()=>this.wheelAct()));
+    if(scene==="castle") MEMORY_DEFS.forEach((def,i)=>out.push(
+      this.item("memory:"+def.id,def.x,
+        ()=> "XVII · "+jText(J("Tocar la estrella de {name}",
+          "Tap the star of {name}","Tocar na estrela de {name}",
+          "{name}の星をタップ"),{name:loc(def.name)}),
+        ()=>this.memoryAct(i))));
+    if(scene==="plaza"){
+      VILLAGE_DEFS.forEach(def=>out.push(
+        this.item("village:"+def.id,def.x,
+          ()=> "XVIII · "+loc(def.label),()=>this.villageAct(def))));
+      out.push(this.item("heart",1536,
+        ()=> "XX · "+jText(J(
+          "Tocar el Corazón de Hollowmere · {n}/7 pétalos",
+          "Tap the Heart of Hollowmere · {n}/7 petals",
+          "Tocar no Coração de Hollowmere · {n}/7 pétalas",
+          "ホロウミアの心をタップ · 花びら{n}/7"),
+          {n:this.petals()}),
+        ()=>this.heartAct()));
+    }
+    if(scene==="underground"){
+      MATERIAL_DEFS.forEach(def=>out.push(
+        this.item("material:"+def.id,def.x,
+          ()=> "XIX · "+jText(J("Tocar {name}","Tap the {name}",
+            "Tocar em {name}","{name}をタップ"),{name:loc(def.name)}),
+          ()=>this.materialAct(def))));
+      out.push(this.item("bench",1780,
+        ()=> "XIX · "+loc(J("Crear en la mesa del taller",
+          "Craft at the workshop table","Criar na mesa da oficina",
+          "工房の机で作る")),
+        ()=>this.benchAct()));
+    }
+    return out;
+  },
+  /* ---------- Dibujo ---------- */
+  ring(x,color){
+    const g=WORLD.ground, now=performance.now()/1000;
+    const p=REDUCED?.6:.5+.5*Math.sin(now*3.2+x);
+    ctx.strokeStyle=color; ctx.globalAlpha=.35+.45*p; ctx.lineWidth=2.8;
+    ctx.beginPath(); ctx.ellipse(x,g+14,44+8*p,10+2*p,0,0,6.29); ctx.stroke();
+    ctx.globalAlpha=1;
+  },
+  sign(x,y,text,color){
+    ctx.save();
+    ctx.font="700 15px Cinzel, Georgia, serif"; ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    const w=ctx.measureText(text).width+26;
+    ctx.fillStyle="rgba(24,17,34,.86)";
+    rrC(ctx,x-w/2,y-15,w,30,15); ctx.fill();
+    ctx.strokeStyle=color; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle="#efe3c8"; ctx.fillText(text,x,y+1);
+    ctx.restore();
+  },
+  heartShape(x,y,s,color,alpha){
+    ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+    ctx.globalAlpha=alpha===undefined?1:alpha;
+    ctx.fillStyle=color;
+    ctx.beginPath();
+    ctx.moveTo(0,18);
+    ctx.bezierCurveTo(-34,-4,-24,-30,-8,-30);
+    ctx.bezierCurveTo(-2,-30,0,-24,0,-18);
+    ctx.bezierCurveTo(0,-24,2,-30,8,-30);
+    ctx.bezierCurveTo(24,-30,34,-4,0,18);
+    ctx.fill();
+    ctx.strokeStyle="rgba(20,14,28,.55)"; ctx.lineWidth=2.4; ctx.stroke();
+    ctx.restore(); ctx.globalAlpha=1;
+  },
+  starShape(x,y,r,color,alpha){
+    ctx.save(); ctx.translate(x,y);
+    ctx.globalAlpha=alpha===undefined?1:alpha;
+    ctx.fillStyle=color; ctx.beginPath();
+    for(let i=0;i<10;i++){
+      const a=-Math.PI/2+i*Math.PI/5, rr2=i%2?r*.45:r;
+      const px=Math.cos(a)*rr2, py=Math.sin(a)*rr2;
+      if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle="rgba(20,14,28,.5)"; ctx.lineWidth=2; ctx.stroke();
+    ctx.restore(); ctx.globalAlpha=1;
+  },
+  animal(def,x,y,scale,facing){
+    const t=state.time;
+    ctx.save(); ctx.translate(x,y);
+    ctx.scale((facing||1)*scale,scale);
+    ctx.fillStyle="rgba(10,8,18,.4)";
+    ctx.beginPath(); ctx.ellipse(0,4,42,8,0,0,6.29); ctx.fill();
+    if(def.id==="fox"){
+      const wag=REDUCED?0:Math.sin(t*4+x)*.12;
+      ctx.save(); ctx.translate(-34,-34); ctx.rotate(-.5+wag);
+      ctx.fillStyle="#b85f2e";
+      ctx.beginPath(); ctx.ellipse(-24,0,34,15,-.35,0,6.29); ctx.fill();
+      ctx.fillStyle="#efe3c8";
+      ctx.beginPath(); ctx.ellipse(-48,-8,15,10,-.35,0,6.29); ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle="#8a4a24"; ctx.lineWidth=9; ctx.lineCap="round";
+      [[-24,-24,-26,-2],[24,-24,27,-2]].forEach(l=>{
+        ctx.beginPath(); ctx.moveTo(l[0],l[1]); ctx.lineTo(l[2],l[3]); ctx.stroke(); });
+      ctx.fillStyle=def.color;
+      ctx.beginPath(); ctx.ellipse(0,-38,42,25,0,0,6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(38,-62,24,0,6.29); ctx.fill();
+      [[24,-82],[48,-84]].forEach(e=>{
+        ctx.beginPath(); ctx.moveTo(e[0]-9,e[1]+12);
+        ctx.lineTo(e[0],e[1]-14); ctx.lineTo(e[0]+11,e[1]+12);
+        ctx.closePath(); ctx.fill(); });
+      ctx.fillStyle="#efe3c8";
+      ctx.beginPath(); ctx.ellipse(52,-54,17,12,0,0,6.29); ctx.fill();
+      ctx.fillStyle="#241a26";
+      ctx.beginPath(); ctx.arc(66,-58,4.4,0,6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(42,-66,3.6,0,6.29); ctx.fill();
+    } else if(def.id==="owl"){
+      const blink=(Math.sin(t*1.3+x)>.96)?.15:1;
+      ctx.strokeStyle="#4a3628"; ctx.lineWidth=10; ctx.lineCap="round";
+      ctx.beginPath(); ctx.moveTo(-58,2); ctx.quadraticCurveTo(0,14,62,-2); ctx.stroke();
+      ctx.fillStyle="#6e5138";
+      ctx.beginPath(); ctx.ellipse(0,-48,34,46,0,0,6.29); ctx.fill();
+      ctx.fillStyle="#8a6f4d";
+      ctx.beginPath(); ctx.ellipse(-30,-46,15,34,.35,0,6.29); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(30,-46,15,34,-.35,0,6.29); ctx.fill();
+      ctx.fillStyle="#e3d3ac";
+      ctx.beginPath(); ctx.ellipse(0,-38,21,30,0,0,6.29); ctx.fill();
+      [[-14,-76],[14,-76]].forEach(e=>{
+        ctx.fillStyle="#efe3c8";
+        ctx.beginPath(); ctx.arc(e[0],e[1],15,0,6.29); ctx.fill();
+        ctx.save(); ctx.translate(e[0],e[1]); ctx.scale(1,blink);
+        ctx.fillStyle="#241a26";
+        ctx.beginPath(); ctx.arc(0,0,6.4,0,6.29); ctx.fill();
+        ctx.fillStyle="#fff";
+        ctx.beginPath(); ctx.arc(2,-2,2,0,6.29); ctx.fill();
+        ctx.restore(); });
+      ctx.fillStyle="#d9824a";
+      ctx.beginPath(); ctx.moveTo(-6,-62); ctx.lineTo(6,-62);
+      ctx.lineTo(0,-52); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle="#d9824a"; ctx.lineWidth=4;
+      [-12,12].forEach(fx=>{
+        ctx.beginPath(); ctx.moveTo(fx,-4); ctx.lineTo(fx-6,4);
+        ctx.moveTo(fx,-4); ctx.lineTo(fx+6,4); ctx.stroke(); });
+    } else {
+      const hop=REDUCED?0:Math.abs(Math.sin(t*2.6+x))*7;
+      ctx.translate(0,-hop);
+      ctx.fillStyle="#a893bd";
+      ctx.beginPath(); ctx.ellipse(-30,-16,20,10,-.5,0,6.29); ctx.fill();
+      ctx.fillStyle=def.color;
+      ctx.beginPath(); ctx.ellipse(0,-32,38,26,0,0,6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(34,-54,22,0,6.29); ctx.fill();
+      [[24,-96,.16],[42,-98,-.1]].forEach(e=>{
+        ctx.save(); ctx.translate(e[0],-70); ctx.rotate(e[2]);
+        ctx.fillStyle=def.color;
+        ctx.beginPath(); ctx.ellipse(0,-24,8,28,0,0,6.29); ctx.fill();
+        ctx.fillStyle="#e8a0b4";
+        ctx.beginPath(); ctx.ellipse(0,-24,3.6,19,0,0,6.29); ctx.fill();
+        ctx.restore(); });
+      ctx.fillStyle="#fff";
+      ctx.beginPath(); ctx.arc(-40,-42,11,0,6.29); ctx.fill();
+      ctx.fillStyle="#241a26";
+      ctx.beginPath(); ctx.arc(40,-58,3.6,0,6.29); ctx.fill();
+      ctx.fillStyle="#e86a8a";
+      ctx.beginPath(); ctx.arc(54,-50,3.4,0,6.29); ctx.fill();
+      ctx.strokeStyle="#a893bd"; ctx.lineWidth=8; ctx.lineCap="round";
+      ctx.beginPath(); ctx.moveTo(18,-18); ctx.lineTo(22,-2); ctx.stroke();
+    }
+    if(this.data.wildkin.met[def.id])
+      this.heartShape(0,-118,0.52,"#e86a8a",.95);
+    ctx.restore();
+  },
+  soundSymbol(id,x,y,s,color){
+    ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+    ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=4;
+    ctx.lineCap="round";
+    if(id==="moon"){
+      ctx.beginPath(); ctx.arc(0,0,17,0,6.29); ctx.fill();
+      ctx.fillStyle="rgba(24,17,34,.92)";
+      ctx.beginPath(); ctx.arc(8,-5,14,0,6.29); ctx.fill();
+    } else if(id==="wave"){
+      [-9,3].forEach(yy=>{
+        ctx.beginPath(); ctx.moveTo(-22,yy);
+        ctx.quadraticCurveTo(-11,yy-11,0,yy);
+        ctx.quadraticCurveTo(11,yy+11,22,yy); ctx.stroke(); });
+    } else if(id==="star"){
+      this.starShape(0,0,20,color,1);
+    } else {
+      ctx.beginPath(); ctx.arc(0,4,19,Math.PI,0); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle="rgba(20,14,28,.55)"; ctx.lineWidth=2.4;
+      [-12,0,12].forEach(xx=>{
+        ctx.beginPath(); ctx.moveTo(0,4); ctx.lineTo(xx,-13); ctx.stroke(); });
+    }
+    ctx.restore();
+  },
+  seasonIcon(id,x,y,s){
+    ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+    if(id==="spring"){
+      for(let i=0;i<6;i++){
+        const a=i/6*6.29;
+        ctx.fillStyle="#e8a0b4";
+        ctx.beginPath();
+        ctx.ellipse(Math.cos(a)*13,Math.sin(a)*13,10,6,a,0,6.29); ctx.fill(); }
+      ctx.fillStyle="#e8d29a";
+      ctx.beginPath(); ctx.arc(0,0,8,0,6.29); ctx.fill();
+    } else if(id==="summer"){
+      ctx.strokeStyle="#e8d29a"; ctx.lineWidth=4; ctx.lineCap="round";
+      for(let i=0;i<8;i++){
+        const a=i/8*6.29;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a)*15,Math.sin(a)*15);
+        ctx.lineTo(Math.cos(a)*24,Math.sin(a)*24); ctx.stroke(); }
+      ctx.fillStyle="#f2b880";
+      ctx.beginPath(); ctx.arc(0,0,13,0,6.29); ctx.fill();
+    } else if(id==="autumn"){
+      ctx.fillStyle="#d9824a";
+      ctx.beginPath(); ctx.ellipse(0,0,22,11,-.7,0,6.29); ctx.fill();
+      ctx.strokeStyle="#8a4a24"; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.moveTo(-16,12); ctx.quadraticCurveTo(0,0,17,-13); ctx.stroke();
+    } else {
+      ctx.strokeStyle="#dff2ff"; ctx.lineWidth=4; ctx.lineCap="round";
+      for(let i=0;i<6;i++){
+        const a=i/6*6.29;
+        ctx.beginPath(); ctx.moveTo(0,0);
+        ctx.lineTo(Math.cos(a)*22,Math.sin(a)*22); ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(Math.cos(a)*22,Math.sin(a)*22,3,0,6.29);
+        ctx.fillStyle="#dff2ff"; ctx.fill(); }
+    }
+    ctx.restore();
+  },
+  draw(){
+    const vw=CameraController.viewW, vh=CameraController.viewH,
+          cam=state.cam.x, g=WORLD.ground, t=state.time,
+          now=performance.now()/1000, scene=state.scene;
+    ctx.setTransform(DPR*W/vw,0,0,DPR*H/vh,0,0);
+    ctx.save(); ctx.translate(-cam,0);
+    if(scene==="forest"){
+      WILDKIN_DEFS.forEach(def=>{
+        this.ring(def.x,def.color);
+        this.animal(def,def.x,def.id==="owl"?g-118:g,1,1);
+      });
+      this.sign(1200,g-330,"XIII · WILDKIN · "+this.wildkinCount()+"/3","#9fc48a");
+    }
+    if(scene==="lake"){
+      SOUND_DEFS.forEach(def=>{
+        this.ring(def.x,def.color);
+        ctx.fillStyle="#3c4a63";
+        ctx.beginPath(); ctx.ellipse(def.x,g-34,54,38,0,0,6.29); ctx.fill();
+        ctx.fillStyle="#54677f";
+        ctx.beginPath(); ctx.ellipse(def.x-8,g-48,42,27,0,0,6.29); ctx.fill();
+        ctx.strokeStyle="rgba(20,14,28,.55)"; ctx.lineWidth=2.4; ctx.stroke();
+        this.soundSymbol(def.id,def.x,g-52,1,def.color);
+      });
+      /* letrero con el orden de la canción */
+      ctx.fillStyle="rgba(24,17,34,.88)";
+      rrC(ctx,1200-150,g-392,300,74,18); ctx.fill();
+      ctx.strokeStyle="#a8c8e8"; ctx.lineWidth=2.4; ctx.stroke();
+      ctx.fillStyle="#efe3c8";
+      ctx.font="700 15px Cinzel, Georgia, serif"; ctx.textAlign="center";
+      ctx.fillText("XIV · SOUND · "+(this.data.sound.done?4:this.data.sound.step)+"/4",
+        1200,g-366);
+      SOUND_SEQ.forEach((idx,k)=>{
+        const x=1200+(k-1.5)*62;
+        this.soundSymbol(SOUND_DEFS[idx].id,x,g-334,.72,SOUND_DEFS[idx].color);
+        if(k<3){
+          ctx.fillStyle="#efe3c8"; ctx.font="700 20px Georgia, serif";
+          ctx.fillText("›",x+31,g-328);
+        }
+        if(this.data.sound.done||k<this.data.sound.step)
+          this.starShape(x,g-306,7,"#e8d29a",1);
+      });
+    }
+    if(scene==="library"){
+      WONDER_DEFS.forEach(def=>{
+        const found=this.data.wonder.found[def.id];
+        this.ring(def.x,def.color);
+        ctx.fillStyle="#3d2c3a"; rrC(ctx,def.x-52,g-58,104,58,9); ctx.fill();
+        ctx.strokeStyle="rgba(201,164,92,.55)"; ctx.lineWidth=2; ctx.stroke();
+        if(found){
+          const gl=ctx.createRadialGradient(def.x,g-122,4,def.x,g-122,92);
+          gl.addColorStop(0,def.color+"88"); gl.addColorStop(1,def.color+"00");
+          ctx.fillStyle=gl;
+          ctx.beginPath(); ctx.arc(def.x,g-122,92,0,6.29); ctx.fill();
+        }
+        ctx.fillStyle=found?def.color:"rgba(120,130,150,.55)";
+        rrC(ctx,def.x-30,g-154,60,96,20); ctx.fill();
+        ctx.strokeStyle="rgba(239,227,200,.75)"; ctx.lineWidth=2.6; ctx.stroke();
+        ctx.fillStyle="#8a6f3c"; rrC(ctx,def.x-24,g-170,48,18,7); ctx.fill();
+        this.starShape(def.x,g-112,found?17:11,
+          found?"#fff3d6":"rgba(239,227,200,.55)",1);
+        if(found) this.heartShape(def.x+34,g-168,.42,"#e86a8a",.95);
+      });
+      this.sign(1200,g-330,"XV · WONDER · "+this.wonderCount()+"/4","#e8d29a");
+    }
+    if(scene==="market"){
+      const x=1780, cy=g-238, r=132;
+      this.ring(x,"#e8a0b4");
+      ctx.strokeStyle="#3a2430"; ctx.lineWidth=13; ctx.lineCap="round";
+      ctx.beginPath(); ctx.moveTo(x-74,g); ctx.lineTo(x,cy+30);
+      ctx.lineTo(x+74,g); ctx.stroke();
+      const angle=this.wheelAngle();
+      ctx.save(); ctx.translate(x,cy); ctx.rotate(angle);
+      SEASON_DEFS.forEach((def,i)=>{
+        ctx.fillStyle=def.color;
+        ctx.globalAlpha=this.data.wheel.seen[def.id]?.96:.58;
+        ctx.beginPath(); ctx.moveTo(0,0);
+        ctx.arc(0,0,r,-Math.PI/2+i*Math.PI/2,
+          -Math.PI/2+(i+1)*Math.PI/2);
+        ctx.closePath(); ctx.fill();
+        ctx.globalAlpha=1;
+        ctx.strokeStyle="rgba(20,14,28,.65)"; ctx.lineWidth=3; ctx.stroke();
+        const a=-Math.PI/4+i*Math.PI/2;
+        this.seasonIcon(def.id,Math.cos(a)*r*.62,Math.sin(a)*r*.62,1);
+        if(this.data.wheel.seen[def.id])
+          this.starShape(Math.cos(a)*r*.88,Math.sin(a)*r*.88,9,"#fff3d6",1);
+      });
+      ctx.restore();
+      ctx.strokeStyle="#c9a45c"; ctx.lineWidth=6;
+      ctx.beginPath(); ctx.arc(x,cy,r,0,6.29); ctx.stroke();
+      ctx.fillStyle="#7a2233";
+      ctx.beginPath(); ctx.arc(x,cy,25,0,6.29); ctx.fill();
+      ctx.strokeStyle="#e8d29a"; ctx.lineWidth=3; ctx.stroke();
+      this.heartShape(x,cy+7,.58,"#e8d29a",1);
+      ctx.fillStyle="#e8d29a";
+      ctx.beginPath(); ctx.moveTo(x-15,cy-r-24); ctx.lineTo(x+15,cy-r-24);
+      ctx.lineTo(x,cy-r+4); ctx.closePath(); ctx.fill();
+      if(this.seasonCount()===4){
+        ["#e86a8a","#f2b880","#e8d29a","#9fc48a","#a8c8e8"].forEach((c,i)=>{
+          ctx.strokeStyle=c; ctx.globalAlpha=.55; ctx.lineWidth=7;
+          ctx.beginPath(); ctx.arc(x,cy,r+24+i*11,Math.PI*1.08,Math.PI*1.92);
+          ctx.stroke(); ctx.globalAlpha=1; });
+      }
+      const season=this.data.wheel.season;
+      this.sign(x,g-430,"XVI · WHEEL · "+this.seasonCount()+"/4"+
+        (season>=0?" · "+loc(SEASON_DEFS[season].name).toUpperCase():""),
+        "#e8a0b4");
+      if(season>=0&&!REDUCED){
+        const def=SEASON_DEFS[season];
+        for(let i=0;i<26;i++){
+          const px=x-260+((i*97+t*34*(1+i%3))%520);
+          const py=g-390+((i*61+t*42)%360);
+          ctx.fillStyle=def.color; ctx.globalAlpha=.5;
+          ctx.beginPath(); ctx.ellipse(px,py,5,3,t+i,0,6.29); ctx.fill();
+          ctx.globalAlpha=1;
+        }
+      }
+    }
+    if(scene==="castle"){
+      ctx.strokeStyle="rgba(200,168,232,.4)"; ctx.lineWidth=2.4;
+      ctx.setLineDash([4,8]); ctx.beginPath();
+      MEMORY_DEFS.forEach((def,i)=>{
+        if(i===0) ctx.moveTo(def.x,g+def.y);
+        else ctx.lineTo(def.x,g+def.y); });
+      ctx.stroke(); ctx.setLineDash([]);
+      if(this.data.memory.step>1){
+        ctx.strokeStyle="rgba(232,210,154,.9)"; ctx.lineWidth=3.4;
+        ctx.beginPath();
+        MEMORY_DEFS.slice(0,this.data.memory.step).forEach((def,i)=>{
+          if(i===0) ctx.moveTo(def.x,g+def.y);
+          else ctx.lineTo(def.x,g+def.y); });
+        ctx.stroke();
+      }
+      MEMORY_DEFS.forEach((def,i)=>{
+        const lit=this.data.memory.lit[def.id];
+        const next=i===this.data.memory.step&&!this.data.memory.done;
+        const bob=REDUCED?0:Math.sin(now*2+i*1.7)*7;
+        this.ring(def.x,def.color);
+        ctx.strokeStyle="rgba(239,227,200,.35)"; ctx.lineWidth=2;
+        ctx.setLineDash([3,7]);
+        ctx.beginPath(); ctx.moveTo(def.x,g+def.y+34);
+        ctx.lineTo(def.x,g+6); ctx.stroke(); ctx.setLineDash([]);
+        if(lit||next){
+          const gl=ctx.createRadialGradient(def.x,g+def.y+bob,4,
+            def.x,g+def.y+bob,next?104:82);
+          gl.addColorStop(0,def.color+"77"); gl.addColorStop(1,def.color+"00");
+          ctx.fillStyle=gl;
+          ctx.beginPath(); ctx.arc(def.x,g+def.y+bob,next?104:82,0,6.29); ctx.fill();
+        }
+        this.starShape(def.x,g+def.y+bob,lit?34:next?31:24,
+          lit?def.color:next?"#efe3c8":"rgba(160,150,180,.65)",1);
+        if(lit) this.heartShape(def.x+34,g+def.y-28+bob,.42,"#e86a8a",.95);
+      });
+      this.sign(1200,g-520,"XVII · MEMORY STARS · "+
+        this.data.memory.step+"/5","#c8a8e8");
+    }
+    if(scene==="plaza"){
+      VILLAGE_DEFS.forEach(def=>{
+        const helped=this.data.village.helped[def.id];
+        this.ring(def.x,def.color);
+        ctx.fillStyle="#453052"; rrC(ctx,def.x-72,g-92,144,92,10); ctx.fill();
+        ctx.strokeStyle="rgba(201,164,92,.55)"; ctx.lineWidth=2.2; ctx.stroke();
+        for(let i=0;i<5;i++){
+          ctx.fillStyle=i%2?"#6d1e30":"#e3d3ac";
+          ctx.beginPath();
+          ctx.moveTo(def.x-82+i*33,g-92); ctx.lineTo(def.x-49+i*33,g-92);
+          ctx.lineTo(def.x-41+i*33,g-58); ctx.lineTo(def.x-90+i*33,g-58);
+          ctx.closePath(); ctx.fill(); }
+        if(def.id==="bakery"){
+          [-38,0,38].forEach(dx=>{
+            ctx.fillStyle="#d9a05a";
+            ctx.beginPath(); ctx.ellipse(def.x+dx,g-34,24,15,0,0,6.29); ctx.fill();
+            ctx.strokeStyle="#8a5a2b"; ctx.lineWidth=2.4;
+            ctx.beginPath(); ctx.moveTo(def.x+dx-12,g-42);
+            ctx.lineTo(def.x+dx+12,g-28); ctx.stroke(); });
+        } else if(def.id==="books"){
+          ["#7a2233","#2e4a5e","#41513a","#5d3d6e"].forEach((c,i)=>{
+            ctx.fillStyle=c;
+            rrC(ctx,def.x-48+i*26,g-52-(i%2)*8,20,42+(i%2)*8,3); ctx.fill(); });
+          ctx.strokeStyle="#241a26"; ctx.lineWidth=5;
+          [-42,42].forEach(dx=>{
+            ctx.beginPath(); ctx.arc(def.x+dx,g-4,13,0,6.29); ctx.stroke(); });
+        } else if(def.id==="lanterns"){
+          ctx.strokeStyle="#241a26"; ctx.lineWidth=6; ctx.lineCap="round";
+          ctx.beginPath(); ctx.moveTo(def.x,g); ctx.lineTo(def.x,g-176); ctx.stroke();
+          [-44,0,44].forEach((dx,i)=>{
+            const y=g-150+(i===1?-24:0);
+            if(helped){
+              const gl=ctx.createRadialGradient(def.x+dx,y,3,def.x+dx,y,58);
+              gl.addColorStop(0,"rgba(255,205,120,.65)");
+              gl.addColorStop(1,"rgba(255,170,80,0)");
+              ctx.fillStyle=gl;
+              ctx.beginPath(); ctx.arc(def.x+dx,y,58,0,6.29); ctx.fill(); }
+            ctx.fillStyle=helped?"#ffd98f":"#6e5a63";
+            ctx.beginPath(); ctx.ellipse(def.x+dx,y,15,21,0,0,6.29); ctx.fill();
+            ctx.strokeStyle="#241a26"; ctx.lineWidth=2.4; ctx.stroke(); });
+        } else {
+          [-44,-15,15,44].forEach((dx,i)=>{
+            ctx.strokeStyle="#5c8a4c"; ctx.lineWidth=4; ctx.lineCap="round";
+            ctx.beginPath(); ctx.moveTo(def.x+dx,g-8);
+            ctx.quadraticCurveTo(def.x+dx-5,g-34,def.x+dx,g-52); ctx.stroke();
+            for(let k=0;k<5;k++){
+              const a=k/5*6.29;
+              ctx.fillStyle=["#e8a0b4","#e8d29a","#c8a8e8","#f2b880"][i];
+              ctx.beginPath();
+              ctx.ellipse(def.x+dx+Math.cos(a)*10,g-58+Math.sin(a)*10,
+                8,5,a,0,6.29); ctx.fill(); }
+            ctx.fillStyle="#fff3d6";
+            ctx.beginPath(); ctx.arc(def.x+dx,g-58,5,0,6.29); ctx.fill(); });
+        }
+        if(helped) this.heartShape(def.x,g-128,.62,"#e86a8a",.96);
+      });
+      this.sign(900,g-196,"XVIII · VILLAGE · "+this.villageCount()+"/4","#f2b880");
+      if(this.villageCount()===4){
+        ctx.strokeStyle="rgba(239,227,200,.65)"; ctx.lineWidth=2.4;
+        ctx.beginPath(); ctx.moveTo(820,g-230);
+        ctx.quadraticCurveTo(1780,g-120,2700,g-230); ctx.stroke();
+        for(let i=1;i<24;i++){
+          const k=i/24;
+          const x=(1-k)*(1-k)*820+2*(1-k)*k*1780+k*k*2700;
+          const y=(1-k)*(1-k)*(g-230)+2*(1-k)*k*(g-120)+k*k*(g-230);
+          this.heartShape(x,y+16,.42,
+            ["#e86a8a","#f2b880","#9fc48a","#a8c8e8"][i%4],.95);
+        }
+      }
+      /* XX · corazón sobre la fuente */
+      const hx=1536, hy=g-238+(REDUCED?0:Math.sin(now*2.2)*7);
+      const petals=this.petals();
+      this.ring(hx,"#e86a8a");
+      if(this.data.heart.celebrated){
+        ["#e86a8a","#f2b880","#e8d29a","#9fc48a","#a8c8e8","#c8a8e8"]
+          .forEach((c,i)=>{
+            ctx.strokeStyle=c; ctx.globalAlpha=.5; ctx.lineWidth=8;
+            ctx.beginPath(); ctx.arc(hx,g-120,300+i*15,Math.PI*1.05,Math.PI*1.95);
+            ctx.stroke(); ctx.globalAlpha=1; });
+      }
+      const gl=ctx.createRadialGradient(hx,hy,6,hx,hy,150);
+      gl.addColorStop(0,"rgba(232,106,138,"+(.28+petals*.05)+")");
+      gl.addColorStop(1,"rgba(232,106,138,0)");
+      ctx.fillStyle=gl;
+      ctx.beginPath(); ctx.arc(hx,hy,150,0,6.29); ctx.fill();
+      JOURNEY_PHASES.slice(0,7).forEach((phase,i)=>{
+        const a=-Math.PI/2+i/7*6.29;
+        const px=hx+Math.cos(a)*82, py=hy+Math.sin(a)*82;
+        this.heartShape(px,py,.58,phase.color,
+          this.done(phase.id)?1:.28);
+      });
+      const pulse=1+(REDUCED?0:Math.sin(now*3.2)*.05);
+      this.heartShape(hx,hy,1.55*pulse,
+        this.data.heart.celebrated?"#e86a8a":"#b84a68",1);
+      this.starShape(hx-18,hy-24,10,"#fff3d6",.95);
+      this.sign(hx,g-386,"XX · HEART · "+petals+"/7","#e86a8a");
+    }
+    if(scene==="underground"){
+      MATERIAL_DEFS.forEach(def=>{
+        const got=this.data.workshop.materials[def.id];
+        this.ring(def.x,def.color);
+        ctx.fillStyle="#33253d"; rrC(ctx,def.x-52,g-62,104,62,10); ctx.fill();
+        ctx.strokeStyle="rgba(201,164,92,.55)"; ctx.lineWidth=2.2; ctx.stroke();
+        if(got){
+          const gl=ctx.createRadialGradient(def.x,g-116,4,def.x,g-116,82);
+          gl.addColorStop(0,def.color+"77"); gl.addColorStop(1,def.color+"00");
+          ctx.fillStyle=gl;
+          ctx.beginPath(); ctx.arc(def.x,g-116,82,0,6.29); ctx.fill(); }
+        if(def.id==="crystal"){
+          ctx.fillStyle=got?def.color:"rgba(160,140,190,.65)";
+          ctx.beginPath(); ctx.moveTo(def.x-26,g-62);
+          ctx.lineTo(def.x,g-150); ctx.lineTo(def.x+26,g-62);
+          ctx.closePath(); ctx.fill();
+          ctx.strokeStyle="rgba(20,14,28,.6)"; ctx.lineWidth=2.4; ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(def.x,g-150); ctx.lineTo(def.x,g-62); ctx.stroke();
+        } else if(def.id==="ribbon"){
+          ctx.strokeStyle=got?def.color:"rgba(190,140,160,.65)";
+          ctx.lineWidth=13; ctx.lineCap="round";
+          ctx.beginPath(); ctx.moveTo(def.x-42,g-82);
+          ctx.quadraticCurveTo(def.x,g-150,def.x+42,g-82); ctx.stroke();
+          ctx.fillStyle=got?def.color:"rgba(190,140,160,.65)";
+          ctx.beginPath(); ctx.ellipse(def.x-34,g-112,28,16,-.6,0,6.29); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(def.x+34,g-112,28,16,.6,0,6.29); ctx.fill();
+          ctx.beginPath(); ctx.arc(def.x,g-112,11,0,6.29); ctx.fill();
+        } else {
+          const bg=ctx.createLinearGradient(def.x-30,g-150,def.x+30,g-70);
+          bg.addColorStop(0,got?"#d9b96e":"#8d8496");
+          bg.addColorStop(1,got?"#8a6f3c":"#5d5069");
+          ctx.fillStyle=bg;
+          ctx.beginPath(); ctx.moveTo(def.x-14,g-142);
+          ctx.quadraticCurveTo(def.x-38,g-104,def.x-44,g-76);
+          ctx.lineTo(def.x+44,g-76);
+          ctx.quadraticCurveTo(def.x+38,g-104,def.x+14,g-142);
+          ctx.closePath(); ctx.fill();
+          ctx.strokeStyle="rgba(20,14,28,.6)"; ctx.lineWidth=2.4; ctx.stroke();
+          ctx.fillStyle="#5d4722";
+          ctx.beginPath(); ctx.arc(def.x,g-66,9,0,6.29); ctx.fill();
+        }
+        if(got) this.starShape(def.x+40,g-154,10,"#fff3d6",1);
+      });
+      /* mesa del taller con la colección */
+      const bx=1780;
+      this.ring(bx,"#9fd8c8");
+      ctx.fillStyle="#4a3440"; rrC(ctx,bx-118,g-96,236,96,12); ctx.fill();
+      ctx.fillStyle="#5d4258"; rrC(ctx,bx-132,g-112,264,22,9); ctx.fill();
+      ctx.strokeStyle="rgba(201,164,92,.65)"; ctx.lineWidth=2.4; ctx.stroke();
+      ctx.fillStyle="#33253d"; rrC(ctx,bx-96,g-238,192,104,12); ctx.fill();
+      ctx.strokeStyle="rgba(159,216,200,.65)"; ctx.stroke();
+      CRAFT_DEFS.forEach((def,i)=>{
+        const made=this.data.workshop.crafts[def.id];
+        const x=bx+(i-1.5)*44, y=g-184;
+        ctx.globalAlpha=made?1:.3;
+        if(def.id==="lantern"){
+          ctx.fillStyle=def.color; rrC(ctx,x-15,y-24,30,48,12); ctx.fill();
+          this.starShape(x,y,10,"#fff3d6",1);
+        } else if(def.id==="kite"){
+          ctx.fillStyle=def.color;
+          ctx.beginPath(); ctx.moveTo(x,y-28); ctx.lineTo(x+22,y);
+          ctx.lineTo(x,y+28); ctx.lineTo(x-22,y); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle=def.color; ctx.lineWidth=3;
+          ctx.beginPath(); ctx.moveTo(x,y+28);
+          ctx.quadraticCurveTo(x+14,y+44,x-4,y+58); ctx.stroke();
+        } else if(def.id==="musicbox"){
+          ctx.fillStyle="#5d3d6e"; rrC(ctx,x-24,y-8,48,34,7); ctx.fill();
+          ctx.fillStyle=def.color; rrC(ctx,x-24,y-24,48,18,7); ctx.fill();
+          ctx.fillStyle="#e8d29a";
+          ctx.beginPath(); ctx.arc(x,y+9,6,0,6.29); ctx.fill();
+        } else {
+          ctx.strokeStyle=def.color; ctx.lineWidth=6;
+          ctx.beginPath(); ctx.arc(x-8,y-8,13,0,6.29); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x+2,y+2); ctx.lineTo(x+24,y+24);
+          ctx.moveTo(x+15,y+15); ctx.lineTo(x+25,y+8); ctx.stroke();
+          this.starShape(x-8,y-8,8,"#fff3d6",1);
+        }
+        ctx.globalAlpha=1;
+      });
+      const craft=this.currentCraft();
+      this.sign(bx,g-282,"XIX · WORKSHOP · "+this.craftCount()+"/4"+
+        (craft?" · "+loc(craft.name).toUpperCase():""),"#9fd8c8");
+    }
+    /* recompensas que acompañan a Morwen */
+    const m=state.morwen;
+    if(this.done("wildkin")&&this.data.wildkin.companion&&
+       state.mode!=="menu"){
+      const def=WILDKIN_DEFS.find(a=>a.id===this.data.wildkin.companion);
+      if(def) this.animal(def,m.x+m.facing*104,g+16,.68,m.facing);
+    }
+    if(this.done("wonder")&&state.mode!=="menu"){
+      const lx=m.x-m.facing*88;
+      const ly=g-196+(REDUCED?0:Math.sin(now*2.4)*8);
+      const gl=ctx.createRadialGradient(lx,ly,4,lx,ly,86);
+      gl.addColorStop(0,"rgba(255,214,140,.55)");
+      gl.addColorStop(1,"rgba(255,190,100,0)");
+      ctx.fillStyle=gl;
+      ctx.beginPath(); ctx.arc(lx,ly,86,0,6.29); ctx.fill();
+      ctx.fillStyle="#e8d29a"; rrC(ctx,lx-17,ly-24,34,48,14); ctx.fill();
+      ctx.strokeStyle="#8a6f3c"; ctx.lineWidth=2.6; ctx.stroke();
+      this.starShape(lx,ly,11,"#fff3d6",1);
+    }
+    if(this.data.heart.celebrated&&state.mode!=="menu")
+      this.heartShape(m.x,g-262+(REDUCED?0:Math.sin(now*2.8)*6),
+        .58,"#e86a8a",.95);
+    ctx.restore();
+  }
+};
+HollowJourney.reset();
+
+/* Touch: las estaciones XIII-XX se tocan como todo el mundo */
+const _prevNearestJourney=InteractionController.nearest.bind(InteractionController);
+InteractionController.nearest=function(){
+  const base=_prevNearestJourney();
+  if(state.morwen.lying) return base;
+  const cand=HollowJourney.candidates()
+    .filter(it=>Math.abs(it.x-state.morwen.x)<(it.radius||114));
+  if(!cand.length) return base;
+  cand.sort((a,b)=>Math.abs(a.x-state.morwen.x)-Math.abs(b.x-state.morwen.x));
+  const best=cand[0];
+  if(!base) return best;
+  return Math.abs(best.x-state.morwen.x)<=Math.abs(base.x-state.morwen.x)+10
+    ?best:base;
+};
+const _prevDrawJourney=WorldRenderer.draw.bind(WorldRenderer);
+WorldRenderer.draw=function(){
+  _prevDrawJourney();
+  HollowJourney.draw();
+};
+
+/* Atlas: progreso del viaje XIII-XX en el mapa y el registro */
+const _prevAtlasRenderJourney=AtlasUI.render.bind(AtlasUI);
+AtlasUI.render=function(){
+  _prevAtlasRenderJourney();
+  $("atlasProgress").textContent+=" · ♥ "+HollowJourney.completedCount()+"/8";
+  const reg=$("registryList");
+  const marks={hollowmere:["village","heart"],forest:["wildkin"],
+    library:["wonder"],castle:["memory"],market:["wheel"],
+    lake:["sound"],underground:["workshop"]};
+  TERR_ORDER.forEach((id,i)=>{
+    const el=reg.children[i];
+    if(el&&marks[id]) el.textContent+=" · "+marks[id].map(pid=>
+      JOURNEY_BY_ID[pid].roman+(HollowJourney.done(pid)?" ✓":"")).join(" · ");
+  });
+};
+
+/* Ayuda: el viaje XIII-XX también se explica tocando */
+const _prevApplyLanguageJourney=applyLanguage;
+applyLanguage=function(){
+  _prevApplyLanguageJourney();
+  const el=$("helpJourneyLabel");
+  if(el){
+    el.textContent=loc(J(
+    "Viaje XIII-XX: Wildkin, Sound, Wonder, Wheel, Memory Stars, Village, Workshop, Heart",
+    "Journey XIII-XX: Wildkin, Sound, Wonder, Wheel, Memory Stars, Village, Workshop, Heart",
+    "Viagem XIII-XX: Wildkin, Sound, Wonder, Wheel, Memory Stars, Village, Workshop, Heart",
+    "旅XIII〜XX：Wildkin、Sound、Wonder、Wheel、Memory Stars、Village、Workshop、Heart"));
+    const how=el.closest("div")&&el.closest("div").querySelector("b");
+    if(how) how.textContent=loc(J(
+      "👆 TOCA EL LETRERO Y LA ESTACIÓN","👆 TAP THE SIGN AND THE STATION",
+      "👆 TOCA NA PLACA E NA ESTAÇÃO","👆 看板と場所をタップ"));
+  }
+};
+applyLanguage();
+
+/* Guardado v6: el viaje XIII-XX viaja en el archivo; v1-v5 cargan */
+const _prevSerializeJourney=SaveController.serialize.bind(SaveController);
+const _prevApplyJourney=SaveController.apply.bind(SaveController);
+SaveController.serialize=function(){
+  const data=_prevSerializeJourney();
+  data.build="020"; data.version=6;
+  data.journey=HollowJourney.serialize();
+  return data;
+};
+SaveController.apply=function(data){
+  _prevApplyJourney(data);
+  HollowJourney.apply(data.journey);
+  UIController.refreshPrompt();
+};
+
+/* QA táctil de las Fases XIII a XX sobre la QA integral */
+const _prevRunQAJourney=runQA;
+runQA=function(){
+  const R=_prevRunQAJourney();
+  const R2=[];
+  const test=(phase,name,fn)=>{ try{ const d=fn();
+      R2.push({phase,name,pass:d!==false,
+        detail:typeof d==="string"?d:""}); }
+    catch(err){ R2.push({phase,name,pass:false,
+      detail:String(err&&err.message||err)}); } };
+  const m=state.morwen;
+  const saved={mode:state.mode,scene:state.scene,x:m.x,facing:m.facing,
+    journey:HollowJourney.serialize(),festival:Festival.on,
+    walk:state.walkTarget,pending:state.pendingInteract};
+  const go=(scene,x)=>{
+    state.scene=scene; UIController.setMode("playing"); standUp();
+    m.x=x; m.vx=0; CameraController.snap(); };
+  const tapStation=(scene,x)=>{
+    go(scene,x-220);
+    TouchWorld.lastTap={time:0,wx:0};
+    TouchWorld.tap(x,WORLD.ground-80);
+    for(let i=0;i<260&&(state.pendingInteract||state.walkTarget!==null);i++)
+      CharacterController.update(.05);
+    Voice.stop();
+  };
+  try{
+    HollowJourney.reset(); Festival.on=false;
+    const P13="FASE XIII · WILDKIN (BUILD 013)";
+    test(P13,"Tocar a Nilo camina hasta él y lo hace amigo (touch, sin botones)",()=>{
+      tapStation("forest",WILDKIN_DEFS[0].x);
+      return HollowJourney.data.wildkin.met.fox&&
+        Math.abs(m.x-WILDKIN_DEFS[0].x)<90
+        ?"Morwen caminó hasta el zorro tocado":false; });
+    test(P13,"Uma y Pim completan los tres Wildkin y un compañero sigue a Morwen",()=>{
+      tapStation("forest",WILDKIN_DEFS[1].x);
+      tapStation("forest",WILDKIN_DEFS[2].x);
+      WorldRenderer.draw();
+      return HollowJourney.done("wildkin")&&
+        !!HollowJourney.data.wildkin.companion
+        ?"zorro, búho y conejo amigos; compañero visible":false; });
+    const P14="FASE XIV · SOUND (BUILD 014)";
+    test(P14,"Piedras del lago: nota equivocada reinicia y el orden del letrero completa la canción",()=>{
+      go("lake",620);
+      HollowJourney.soundAct(2); Voice.stop();
+      const reset=HollowJourney.data.sound.step===0;
+      SOUND_SEQ.forEach(i=>{ HollowJourney.soundAct(i); Voice.stop(); });
+      return reset&&HollowJourney.done("sound")&&
+        HollowJourney.data.sound.plays===1
+        ?"ola → luna → concha → estrella":false; });
+    const P15="FASE XV · WONDER (BUILD 015)";
+    test(P15,"Cuatro frascos de luz abiertos y linterna de asombro junto a Morwen",()=>{
+      WONDER_DEFS.forEach(def=>tapStation("library",def.x));
+      WorldRenderer.draw();
+      return HollowJourney.done("wonder")&&HollowJourney.wonderCount()===4
+        ?"amanecer, mediodía, atardecer y luna llena":false; });
+    const P16="FASE XVI · WHEEL (BUILD 016)";
+    test(P16,"La rueda gira tocándola y visita las cuatro estaciones",()=>{
+      for(let i=0;i<4;i++) tapStation("market",1780);
+      WorldRenderer.draw();
+      return HollowJourney.done("wheel")&&
+        HollowJourney.data.wheel.spins===4&&
+        HollowJourney.data.wheel.season===3
+        ?"primavera, verano, otoño e invierno":false; });
+    const P17="FASE XVII · MEMORY STARS (BUILD 017)";
+    test(P17,"Estrella fuera de orden espera; las cinco en orden dibujan la constelación",()=>{
+      go("castle",850);
+      HollowJourney.memoryAct(1); Voice.stop();
+      const waits=HollowJourney.data.memory.step===0;
+      MEMORY_DEFS.forEach((def,i)=>tapStation("castle",def.x));
+      WorldRenderer.draw();
+      return waits&&HollowJourney.done("memory")&&
+        HollowJourney.data.memory.step===5
+        ?"semilla, página, llave, frasco y perla":false; });
+    const P18="FASE XVIII · VILLAGE (BUILD 018)";
+    test(P18,"Ayudar tocando los cuatro puestos de la plaza",()=>{
+      VILLAGE_DEFS.forEach(def=>tapStation("plaza",def.x));
+      WorldRenderer.draw();
+      return HollowJourney.done("village")&&
+        HollowJourney.villageCount()===4
+        ?"pan, libros, farolillos y flores":false; });
+    const P19="FASE XIX · WORKSHOP (BUILD 019)";
+    test(P19,"Mesa sin materiales avisa; juntar cristal, cinta y campanita crea",()=>{
+      go("underground",1780);
+      HollowJourney.benchAct(); Voice.stop();
+      const warned=HollowJourney.craftCount()===0;
+      MATERIAL_DEFS.forEach(def=>tapStation("underground",def.x));
+      tapStation("underground",1780);
+      return warned&&HollowJourney.craftCount()===1&&
+        HollowJourney.materialCount()===0
+        ?"primera creación en la mesa de cristales":false; });
+    test(P19,"Cuatro creaciones completan el taller tocando materiales y mesa",()=>{
+      for(let c=0;c<3;c++){
+        MATERIAL_DEFS.forEach(def=>tapStation("underground",def.x));
+        tapStation("underground",1780);
+      }
+      WorldRenderer.draw();
+      return HollowJourney.done("workshop")&&
+        HollowJourney.craftCount()===4
+        ?"linterna, cometa, cajita y llave de estrella":false; });
+    const P20="FASE XX · HEART (BUILD 020)";
+    test(P20,"Siete pétalos encendidos: tocar el corazón celebra con la fiesta",()=>{
+      const petals=HollowJourney.petals();
+      tapStation("plaza",1536);
+      WorldRenderer.draw();
+      return petals===7&&HollowJourney.done("heart")&&Festival.on&&
+        HollowJourney.completedCount()===8
+        ?"XIII-XIX completas y corazón celebrado":false; });
+    test(P20,"Corazón incompleto guía a la siguiente fase sin bloquear",()=>{
+      const complete=HollowJourney.serialize();
+      HollowJourney.reset(); Festival.on=false;
+      go("plaza",1536);
+      HollowJourney.heartAct(); Voice.stop();
+      const guided=!HollowJourney.done("heart")&&
+        HollowJourney.nextPhase().id==="wildkin"&&
+        $("toastText").textContent.includes("0");
+      HollowJourney.apply(complete); Festival.on=true;
+      return guided?"0/7 pétalos y pista hacia XIII Wildkin":false; });
+    const PQA="QA TOUCH · FASES XIII-XX";
+    test(PQA,"Sin botones en el mundo ni letra F en las estaciones XIII-XX",()=>{
+      const noBtns=!$("touch")&&!$("btnLeft")&&!$("btnRight")&&
+        !$("btnAction")&&!$("btnSit")&&!$("btnRun")&&!$("btnTalkFloat");
+      const labels=[];
+      ["forest","lake","library","market","castle","plaza","underground"]
+        .forEach(scene=>{ state.scene=scene;
+          HollowJourney.candidates().forEach(it=>labels.push(it.label())); });
+      return noBtns&&labels.length===26&&
+        labels.every(s=>!/Pulsa F|Press F|Aperte F|botón|button/i.test(s))
+        ?labels.length+" estaciones tocables con letrero romano":false; });
+    test(PQA,"Nombres y pistas XIII-XX en ES, EN, PT y JA",()=>{
+      return JOURNEY_PHASES.length===8&&JOURNEY_PHASES.every(p=>
+        LANGS.every(l=>p.name[l]&&p.hint[l]))
+        ?"Wildkin, Sound, Wonder, Wheel, Memory Stars, Village, Workshop, Heart":false; });
+    test(PQA,"Viaje XIII-XX viaja en el archivo de partida v6",()=>{
+      const data=SaveController.serialize();
+      const journey=JSON.parse(JSON.stringify(data.journey));
+      HollowJourney.reset();
+      SaveController.apply(JSON.parse(JSON.stringify(data)));
+      return data.build==="020"&&data.version===6&&
+        HollowJourney.completedCount()===8&&
+        journey.heart.celebrated&&journey.wildkin.companion
+        ?"guardado v6 compatible con v1-v5":false; });
+    test(PQA,"Dibujo touch de cada tierra XIII-XX sin errores",()=>{
+      ["forest","lake","library","market","castle","plaza","underground","room"]
+        .forEach(scene=>{ go(scene,1200); WorldRenderer.draw(); });
+      return "bosque, lago, biblioteca, mercado, castillo, plaza, reino y habitación";
+    });
+  } finally {
+    Voice.stop();
+    HollowJourney.apply(saved.journey);
+    Festival.on=saved.festival;
+    state.scene=saved.scene; m.x=saved.x; m.facing=saved.facing; m.vx=0;
+    standUp();
+    state.walkTarget=saved.walk; state.pendingInteract=saved.pending;
+    state.pendingPlace=null; state.pendingSit=false; Input.touchRun=false;
+    CameraController.snap();
+    $("toast").classList.remove("show");
+    UIController.setMode(["menu","playing","paused","qa","bag"].includes(saved.mode)
+      ?saved.mode:"playing");
+    updateTerritory(); updateCarryChip();
+  }
+  return R.concat(R2);
+};
+
+
 /* Superficie de QA (no visible): permite verificar estado e interacciones */
 window.__HW = { state, WORLD, ROOM, InteractionController, SaveController, UIController,
   Characters, CreatorUI, WorldData, BuilderUI, CATALOG, NPCS, NPCController, DialogueUI,
@@ -12499,6 +14039,8 @@ window.__HW = { state, WORLD, ROOM, InteractionController, SaveController, UICon
   Storybook, StoryData, STORIES, TerritoryDialogue, tt, loc, HudMenu,
   MorwenBrain, TalkUI, testVoice, AudioController,
   TouchWorld, TouchFX, LIVING_SPOTS, LivingData, Festival, livingSpotItem, HollowDays,
+  HollowJourney, JOURNEY_PHASES, WILDKIN_DEFS, SOUND_DEFS, SOUND_SEQ, WONDER_DEFS,
+  SEASON_DEFS, MEMORY_DEFS, VILLAGE_DEFS, MATERIAL_DEFS, CRAFT_DEFS,
   setClock(h){ state.clockMin=h*60; updateTerritory(); },
   teleport(x){ const B=sceneBounds(); state.morwen.x=clamp(x,B.minX,B.maxX); CameraController.snap(); },
   interact(){ InteractionController.trigger(); } };
