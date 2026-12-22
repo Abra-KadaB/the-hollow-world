@@ -692,6 +692,31 @@
     #btnTalkMic{width:68px;height:68px;min-height:68px}
     .talk-bubble{min-height:80px}
   }
+  /* ---------- Reparación 009.1 · interacción táctil y voces ---------- */
+  [hidden]{display:none!important}
+  .overlay{z-index:50}
+  /* Controles táctiles siempre que el aparato sea táctil, sin depender
+     de que la detección inicial haya acertado */
+  @media (pointer:coarse){ body.playing #touch{display:flex} }
+  body.playing.dialogue #touch,body.playing.builder #touch,
+  body.talk #touch{display:none}
+  #touch,#prompt,#hudMenuWrap{-webkit-touch-callout:none;user-select:none;
+    -webkit-user-select:none}
+  #touch .tbtn,#btnTalkFloat{touch-action:none}
+  /* El aviso de interacción se toca y actúa, no solo se mira */
+  #prompt{visibility:hidden}
+  #prompt.show{visibility:visible;pointer-events:auto;cursor:pointer}
+  #prompt:active{background:rgba(122,34,51,.9)}
+  /* El aviso de lectura deja pasar los toques salvo palabras y botones */
+  #toast{pointer-events:none}
+  #toast .w,#toast .voice-btn{pointer-events:auto}
+  #carryChip{pointer-events:none}
+  .btn-test-voice{width:min(340px,88vw);margin:12px auto 0;display:block;
+    padding:12px 20px;border-radius:999px;border:1px solid var(--gold);
+    background:rgba(122,34,51,.85);color:var(--ivory);font-family:Cinzel,serif;
+    font-weight:700;letter-spacing:.1em;font-size:14px}
+  .btn-test-voice:active{transform:scale(.98)}
+  body.ja .btn-test-voice{font-family:inherit;letter-spacing:.03em}
 </style>
 </head>
 <body>
@@ -922,6 +947,7 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
       </div>
       <div class="pref-row" id="menuLangRow" role="group" aria-label="Idioma"></div>
       <div class="pref-row" id="menuModeRow" role="group" aria-label="Modo de lectura"></div>
+      <button class="btn-test-voice" type="button">🔊 PROBAR LA VOZ DE MORWEN</button>
       <p class="build-tag" id="buildTag">Build 009 · Morwen te escucha</p>
     </div>
   </section>
@@ -955,6 +981,7 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
       <div class="pref-row" id="pauseLangRow" role="group" aria-label="Idioma"></div>
       <div class="pref-row" id="pauseModeRow" role="group" aria-label="Modo de lectura"></div>
       <div class="pref-row"><button class="pref-chip" id="btnVoiceToggle" aria-pressed="true">🔊 Voz</button></div>
+      <button class="btn-test-voice" type="button">🔊 PROBAR LA VOZ DE MORWEN</button>
       <div class="controls-list">
         <div><span>Caminar / correr</span><b>A·D / SHIFT</b></div>
         <div><span>Interactuar</span><b>E</b></div>
@@ -1357,7 +1384,7 @@ es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territor
  helpWalk:"Caminar", helpRun:"Correr", helpInteract:"Interactuar / hablar", helpPause:"Pausa",
  helpSit:"Sentarse / levantarse", helpCharDecor:"Personajes · Decorar", helpPlace:"Colocar lo que llevas",
  helpRepeat:"Escuchar otra vez", helpMobile:"En móvil", touchButtons:"BOTONES TÁCTILES",
- buildTag:"Build 009 · Morwen te escucha · Atlas, Taller y Cuentos · ES/EN/PT/JA",
+ buildTag:"Build 009.1 · Voz e interacción reparadas · Morwen te escucha · Atlas, Taller y Cuentos · ES/EN/PT/JA",
  pauseTitle:"PAUSA", resume:"CONTINUAR", characters:"PERSONAJES", decorateRoom:"DECORAR LA HABITACIÓN",
  qaBtn:"QA INTEGRAL · FASES 1 A 9", restartPlaza:"REINICIAR LA PLAZA", mainMenu:"MENÚ PRINCIPAL",
  volume:"VOLUMEN", language:"IDIOMA", readingMode:"LECTURA", voice:"Voz",
@@ -1460,7 +1487,7 @@ en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mi
  helpWalk:"Walk", helpRun:"Run", helpInteract:"Interact / talk", helpPause:"Pause",
  helpSit:"Sit down / stand up", helpCharDecor:"Characters · Decorate", helpPlace:"Place what you carry",
  helpRepeat:"Listen again", helpMobile:"On mobile", touchButtons:"TOUCH BUTTONS",
- buildTag:"Build 009 · Morwen Listens · Atlas, Workshop and Storybook · ES/EN/PT/JA",
+ buildTag:"Build 009.1 · Voice and touch repaired · Morwen Listens · Atlas, Workshop and Storybook · ES/EN/PT/JA",
  pauseTitle:"PAUSE", resume:"CONTINUE", characters:"CHARACTERS", decorateRoom:"DECORATE THE ROOM",
  qaBtn:"FULL QA · PHASES 1 TO 9", restartPlaza:"RESTART THE SQUARE", mainMenu:"MAIN MENU",
  volume:"VOLUME", language:"LANGUAGE", readingMode:"READING", voice:"Voice",
@@ -1563,7 +1590,7 @@ pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete território
  helpWalk:"Caminhar", helpRun:"Correr", helpInteract:"Interagir / falar", helpPause:"Pausa",
  helpSit:"Sentar / levantar", helpCharDecor:"Personagens · Decorar", helpPlace:"Colocar o que você leva",
  helpRepeat:"Ouvir de novo", helpMobile:"No celular", touchButtons:"BOTÕES DE TOQUE",
- buildTag:"Build 009 · Morwen Ouve-te · Atlas, Oficina e Livro Vivo · ES/EN/PT/JA",
+ buildTag:"Build 009.1 · Voz e toque reparados · Morwen Ouve-te · Atlas, Oficina e Livro Vivo · ES/EN/PT/JA",
  pauseTitle:"PAUSA", resume:"CONTINUAR", characters:"PERSONAGENS", decorateRoom:"DECORAR O QUARTO",
  qaBtn:"QA COMPLETO · FASES 1 A 9", restartPlaza:"REINICIAR A PRAÇA", mainMenu:"MENU PRINCIPAL",
  volume:"VOLUME", language:"IDIOMA", readingMode:"LEITURA", voice:"Voz",
@@ -1666,7 +1693,7 @@ ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚ましま�
  helpWalk:"歩く", helpRun:"走る", helpInteract:"調べる・話す", helpPause:"ポーズ",
  helpSit:"座る・立つ", helpCharDecor:"キャラクター・へや飾り", helpPlace:"持っている物を置く",
  helpRepeat:"もう一度聞く", helpMobile:"スマホでは", touchButtons:"タッチボタン",
- buildTag:"Build 009 · モルウェンが聞くよ · 地図、工房、絵本 · ES/EN/PT/JA",
+ buildTag:"Build 009.1 · 声とタッチを修理 · モルウェンが聞くよ · 地図、工房、絵本 · ES/EN/PT/JA",
  pauseTitle:"ポーズ", resume:"つづける", characters:"キャラクター", decorateRoom:"へやを飾る",
  qaBtn:"QAチェック · フェーズ1〜9", restartPlaza:"広場をはじめから", mainMenu:"メインメニュー",
  volume:"音量", language:"ことば", readingMode:"よみかた", voice:"声",
@@ -2123,7 +2150,62 @@ function clearHighlight(el){ if(el) el.querySelectorAll(".w.on").forEach(s=>s.cl
 const Voice={
   synth:(typeof window!=="undefined"&&window.speechSynthesis)||null,
   voices:[], queue:[], current:null, last:null, paused:false, token:0,
+  unlocked:false, nativeSpeaking:false, _utt:null, _suppressNativeEndUntil:0,
+  /* Puente nativo del APK (v1.2): preferente sobre la voz web, porque
+     el WebView de Android no trae reconocimiento y su TTS es frágil. */
+  native(){
+    try{
+      const n=(typeof window!=="undefined")?window.HollowNative:null;
+      return (n&&typeof n.speak==="function")?n:null;
+    }catch(e){ return null; }
+  },
+  nativeTTS(){
+    const n=this.native();
+    if(!n) return null;
+    try{
+      if(typeof n.ttsAvailable==="function"){
+        const a=n.ttsAvailable();
+        if(a===false||a===0||a==="false") return null;
+      }
+    }catch(e){ return null; }
+    return n;
+  },
+  canSpeak(){
+    return !!(Prefs.voice&&!state.muted&&(this.nativeTTS()||
+      (this.synth&&typeof SpeechSynthesisUtterance!=="undefined")));
+  },
+  /* Desbloqueo de audio en el primer toque: Android exige gesto del
+     usuario para la primera voz y para el AudioContext. */
+  unlock(){
+    if(this.unlocked) return;
+    this.unlocked=true;
+    try{ AudioController.init(); }catch(e){}
+    if(this.nativeTTS()) return;
+    if(this.synth&&!this.current&&typeof SpeechSynthesisUtterance!=="undefined"){
+      try{
+        const u=new SpeechSynthesisUtterance(" ");
+        u.volume=0; u.rate=2; this._utt=u;
+        if(this.synth.resume) this.synth.resume();
+        this.synth.speak(u);
+      }catch(e){}
+    }
+  },
   init(){
+    /* Callbacks de boca del puente nativo */
+    window.__hollowSpeakStart=()=>{
+      const item=this.current;
+      if(item&&item.native){ item.startedAt=performance.now(); item.nativeStarted=true; }
+    };
+    window.__hollowSpeakEnd=()=>{
+      const item=this.current;
+      this.nativeSpeaking=false;
+      if(!item||!item.native) return;
+      if(Date.now()<this._suppressNativeEndUntil) return;
+      /* un End demasiado temprano es de la frase anterior cancelada */
+      const elapsed=performance.now()-item.startedAt;
+      if(elapsed<Math.min(900,item.dur*350)) return;
+      this._finish(item);
+    };
     if(!this.synth) return;
     const load=()=>{ try{ this.voices=this.synth.getVoices()||[]; }catch(e){ this.voices=[]; } };
     load();
@@ -2180,29 +2262,93 @@ const Voice={
     if(!opts.wordOnly) this.last=item;
     const start=()=>{
       if(opts.queue&&this.current){ this.queue.push(item); return; }
+      /* Android mata la frase nueva si speak() va pegado al cancel()
+         de la anterior: solo se cancela si algo sonaba, y entonces
+         se espera un respiro antes de hablar. */
+      const wasSpeaking=!!this.current||this.nativeSpeaking||
+        !!(this.synth&&(this.synth.speaking||this.synth.pending));
       this.stop(true);
-      this._start(item);
+      if(wasSpeaking){
+        this.current=item; item.startedAt=performance.now();
+        const tk=this.token;
+        setTimeout(()=>{ if(tk===this.token&&this.current===item) this._start(item); },110);
+      } else this._start(item);
     };
     if(opts.delay){ const tk=++this.token; setTimeout(()=>{ if(tk===this.token) start(); },opts.delay); }
     else start();
   },
+  _chunks(text){
+    /* Frases cortas: el TTS de Android corta o se duerme en textos largos */
+    const parts=String(text).match(/[^.!?…。！？]+[.!?…。！？]*/g)||[text];
+    const out=[]; let cur="";
+    parts.forEach(p=>{
+      p=p.trim(); if(!p) return;
+      if(cur&&(cur+" "+p).length>170){ out.push(cur); cur=p; }
+      else cur=cur?cur+" "+p:p;
+      while(cur.length>220){ out.push(cur.slice(0,220)); cur=cur.slice(220); }
+    });
+    if(cur) out.push(cur);
+    return out.length?out:[text];
+  },
   _start(item){
     this.current=item; this.paused=false; item.startedAt=performance.now();
-    const canSpeak=Prefs.voice&&!state.muted&&this.synth&&typeof SpeechSynthesisUtterance!=="undefined";
+    const voiceOn=Prefs.voice&&!state.muted;
+    /* 1) Voz nativa del APK */
+    const native=voiceOn?this.nativeTTS():null;
+    if(native){
+      try{
+        const r=native.speak(item.text,LANG_TAG[item.lang],
+          clamp(item.profile.pitch,.5,2),clamp(item.rate,.5,2));
+        if(r!==false){
+          item.native=true; item.audible=true; this.nativeSpeaking=true;
+          item.fallback=setTimeout(()=>this._finish(item),
+            Math.max(item.dur*1.7+3,item.dur+3.5)*1000);
+          return;
+        }
+      }catch(e){ /* cae a la voz web */ }
+    }
+    /* 2) Voz web del dispositivo */
+    const canSpeak=voiceOn&&this.synth&&typeof SpeechSynthesisUtterance!=="undefined";
     item.audible=!!canSpeak;
     if(canSpeak){
       try{
-        const u=new SpeechSynthesisUtterance(item.text);
-        u.lang=LANG_TAG[item.lang]; u.pitch=item.profile.pitch; u.rate=item.rate;
-        u.volume=clamp(state.volume,0,1);
-        const v=this.pickVoice(item.lang,item.profile.female);
-        if(v) u.voice=v;
-        u.onboundary=e=>{ if(typeof e.charIndex==="number") item.boundaryChar=e.charIndex; };
-        u.onend=()=>this._finish(item);
-        u.onerror=()=>this._finish(item);
-        this.synth.speak(u);
+        if(!this.voices.length){
+          try{ this.voices=this.synth.getVoices()||[]; }catch(e){}
+        }
+        const chunks=this._chunks(item.text);
+        let idx=0;
+        const speakNext=()=>{
+          if(this.current!==item) return;
+          if(idx>=chunks.length){ this._finish(item); return; }
+          const u=new SpeechSynthesisUtterance(chunks[idx]);
+          const v=this.pickVoice(item.lang,item.profile.female);
+          u.lang=v&&v.lang?v.lang:LANG_TAG[item.lang];
+          if(v) u.voice=v;
+          u.pitch=clamp(item.profile.pitch,.5,2);
+          u.rate=clamp(item.rate,.5,2);
+          u.volume=clamp(Math.max(state.volume,.55),0,1);
+          u.onboundary=e=>{ if(typeof e.charIndex==="number") item.boundaryChar=e.charIndex; };
+          u.onend=()=>{ idx++; speakNext(); };
+          u.onerror=e=>{
+            if(this.current!==item) return;
+            if(e&&(e.error==="interrupted"||e.error==="canceled")) return;
+            idx++; speakNext();
+          };
+          /* referencia viva: sin ella Android recoge la frase y calla */
+          this._utt=u;
+          try{ if(this.synth.resume) this.synth.resume(); }catch(e){}
+          this.synth.speak(u);
+        };
+        speakNext();
         /* respaldo: algunos dispositivos no disparan onend */
-        item.fallback=setTimeout(()=>this._finish(item),(item.dur+2.5)*1000);
+        item.fallback=setTimeout(()=>this._finish(item),
+          Math.max(item.dur*1.7+3,item.dur+3.5)*1000);
+        /* Chrome Android pausa solo tras ~15 s: despertarlo mientras habla */
+        item.resumeTimer=setInterval(()=>{
+          if(this.current===item&&!this.paused&&this.synth){
+            try{ if(this.synth.paused) this.synth.resume(); }catch(e){}
+          }
+        },4000);
         return;
       }catch(e){ item.audible=false; }
     }
@@ -2213,6 +2359,8 @@ const Voice={
   _finish(item){
     if(this.current!==item) return;
     clearTimeout(item.fallback);
+    if(item.resumeTimer) clearInterval(item.resumeTimer);
+    if(item.native) this.nativeSpeaking=false;
     clearHighlight(item.el);
     this.current=null; this.paused=false;
     const next=this.queue.shift();
@@ -2221,12 +2369,44 @@ const Voice={
   stop(clearQueue){
     this.token++;
     if(clearQueue!==false) this.queue=[];
-    if(this.current){ clearTimeout(this.current.fallback); clearHighlight(this.current.el); }
+    const wasNative=this.nativeSpeaking||!!(this.current&&this.current.native);
+    if(this.current){
+      clearTimeout(this.current.fallback);
+      if(this.current.resumeTimer) clearInterval(this.current.resumeTimer);
+      clearHighlight(this.current.el);
+    }
     this.current=null; this.paused=false;
-    if(this.synth){ try{ this.synth.cancel(); }catch(e){} }
+    if(wasNative){
+      this.nativeSpeaking=false;
+      this._suppressNativeEndUntil=Date.now()+450;
+      const n=this.native();
+      if(n&&typeof n.stop==="function"){ try{ n.stop(); }catch(e){} }
+    }
+    if(this.synth&&(this.synth.speaking||this.synth.pending)){
+      try{ this.synth.cancel(); }catch(e){}
+    }
   },
   pauseToggle(){
     if(!this.current){ this.repeat(); return; }
+    if(this.current.native){
+      /* el puente nativo no pausa: se detiene y al tocar otra vez
+         Morwen repite la frase desde el principio */
+      if(this.paused){
+        const item=this.current;
+        this.paused=false; this.current=null;
+        this.say(item.speakerId,item.text,{el:item.el,wordOnly:item.wordOnly});
+      }
+      else{
+        const item=this.current;
+        this.paused=true;
+        clearTimeout(item.fallback);
+        this.nativeSpeaking=false;
+        this._suppressNativeEndUntil=Date.now()+450;
+        const n=this.native();
+        if(n&&typeof n.stop==="function"){ try{ n.stop(); }catch(e){} }
+      }
+      return;
+    }
     if(this.synth&&this.current.audible){
       try{
         if(this.paused){ this.synth.resume(); this.paused=false;
@@ -3400,12 +3580,26 @@ function wireUI(){
     if(state.mode!=="playing") return;
     const r=canvas.getBoundingClientRect();
     const wx=(e.clientX-r.left)/r.width*CameraController.viewW+state.cam.x;
+    const m=state.morwen, B=sceneBounds();
+    /* ¿Qué tocó exactamente? Se pregunta al sistema de interacción
+       como si Morwen estuviera en el punto tocado, sin moverla. */
+    let tapped=null;
+    if(!m.lying&&!m.sitting){
+      const savedX=m.x;
+      m.x=clamp(wx,B.minX,B.maxX);
+      try{ tapped=InteractionController.nearest(); }catch(err){ tapped=null; }
+      m.x=savedX;
+      if(tapped&&(["place","stand","wake"].includes(tapped.kind)||
+         Math.abs(tapped.x-wx)>160)) tapped=null;
+    }
     const item=InteractionController.nearest();
-    if(item&&Math.abs(item.x-state.morwen.x)<=(item.radius||98)&&
-       Math.abs(wx-item.x)<120){ InteractionController.trigger(); return; }
-    if(Math.abs(wx-state.morwen.x)<64&&item){ InteractionController.trigger(); return; }
-    const B=sceneBounds();
-    state.walkTarget=clamp(wx,B.minX,B.maxX);
+    if(item&&tapped&&item.id===tapped.id){ InteractionController.trigger(); return; }
+    if(Math.abs(wx-m.x)<64&&item){ InteractionController.trigger(); return; }
+    /* Tocar un objeto/personaje lejano: camina hasta ahí y al llegar
+       interactúa sola. Antes llegaba y no pasaba nada. */
+    state.walkTarget=clamp(tapped?tapped.x:wx,B.minX,B.maxX);
+    state.pendingInteract=tapped
+      ?{ id:tapped.id, x:tapped.x, until:performance.now()+14000 } : null;
   });
 }
 
@@ -10256,6 +10450,45 @@ const TalkUI={
     return (typeof window!=="undefined"&&
       (window.SpeechRecognition||window.webkitSpeechRecognition))||null;
   },
+  /* Micrófono nativo del APK: el WebView no trae SpeechRecognition,
+     así que sin puente la voz del niño nunca se escuchaba. */
+  nativeListen(){
+    try{
+      const n=(typeof window!=="undefined")?window.HollowNative:null;
+      return (n&&typeof n.startListening==="function")?n:null;
+    }catch(e){ return null; }
+  },
+  hasMic(){ return !!(this.nativeListen()||this.speechCtor()); },
+  nativeResult(text){
+    this.listening=false; this.nativeListening=false;
+    if(!this.micEnabled||state.mode!=="talk"){ this.refresh(); return; }
+    const clean=String(text||"").trim();
+    this.refresh();
+    if(clean) this.ask(clean,"voice");
+    else $("talkStatus").textContent=talkT("errNoSpeech");
+  },
+  nativePartial(text){
+    if(!this.micEnabled||state.mode!=="talk") return;
+    const clean=String(text||"").trim();
+    if(clean) $("talkHeard").textContent=talkT("heard")+clean;
+  },
+  nativeError(msg){
+    this.listening=false; this.nativeListening=false;
+    if(state.mode!=="talk") return;
+    const m=String(msg||"").toLowerCase();
+    if(/permission|denied|not-allowed|permiso|audio/.test(m))
+      $("talkStatus").textContent=talkT("errDenied");
+    else if(/no-speech|no speech|timeout|sin voz/.test(m))
+      $("talkStatus").textContent=talkT("errNoSpeech");
+    else $("talkStatus").textContent=talkT("errGeneric");
+    this.refresh();
+  },
+  nativeListeningState(on){
+    if(!this.micEnabled||state.mode!=="talk") return;
+    this.listening=!!on;
+    if(on) $("talkStatus").textContent=talkT("statusListen");
+    this.refresh();
+  },
   open(from){
     this.returnMode=["playing","menu","paused","qa"].includes(from)?from:
       (state.mode==="menu"?"menu":state.mode==="paused"?"paused":"playing");
@@ -10293,7 +10526,7 @@ const TalkUI={
     $("btnTalkFloat").title=talkT("floatLabel")+" (H)";
     const pauseBtn=$("btnTalkPause");
     if(pauseBtn) pauseBtn.textContent=talkT("floatLabel").toUpperCase();
-    const hasSR=!!this.speechCtor();
+    const hasSR=this.hasMic();
     const gate=$("talkGate"), micBtn=$("btnTalkMic");
     if(!hasSR){
       gate.hidden=false;
@@ -10375,7 +10608,7 @@ const TalkUI={
     clearTimeout(this.confirmTimer);
   },
   adultTap(){
-    if(this.micEnabled||!this.speechCtor()) return;
+    if(this.micEnabled||!this.hasMic()) return;
     if(!this.confirmArmed){
       this.confirmArmed=true;
       this.refresh();
@@ -10402,8 +10635,29 @@ const TalkUI={
     this.startListening();
   },
   startListening(){
+    if(!this.micEnabled) return false;
+    /* 1) Reconocimiento nativo del APK */
+    const native=this.nativeListen();
+    if(native){
+      Voice.stop();
+      this.listening=true; this.nativeListening=true;
+      $("talkHeard").textContent="";
+      $("talkStatus").textContent=talkT("statusListen");
+      this.refresh();
+      try{
+        const r=native.startListening(LANG_TAG[Prefs.lang]);
+        if(r===false) throw new Error("native-listen-false");
+        return true;
+      }catch(e){
+        this.listening=false; this.nativeListening=false;
+        $("talkStatus").textContent=talkT("errGeneric");
+        this.refresh();
+        return false;
+      }
+    }
+    /* 2) Reconocimiento web (navegador) */
     const Ctor=this.speechCtor();
-    if(!Ctor||!this.micEnabled) return false;
+    if(!Ctor) return false;
     Voice.stop();
     let rec;
     try{ rec=new Ctor(); }catch(e){ return false; }
@@ -10461,6 +10715,13 @@ const TalkUI={
     }
   },
   stopListening(){
+    if(this.nativeListening){
+      this.nativeListening=false;
+      const n=this.nativeListen();
+      if(n&&typeof n.stopListening==="function"){
+        try{ n.stopListening(); }catch(e){}
+      }
+    }
     if(this.rec){
       const rec=this.rec; this.rec=null; this.listening=false;
       try{ rec.onresult=null; rec.onerror=null; rec.onend=null; rec.abort(); }catch(e){}
@@ -10519,6 +10780,11 @@ const TalkUI={
     this.raf=requestAnimationFrame(frame);
   },
   wire(){
+    /* Callbacks del puente nativo del APK */
+    window.__hollowVoiceResult=text=>this.nativeResult(text);
+    window.__hollowVoicePartial=text=>this.nativePartial(text);
+    window.__hollowVoiceError=msg=>this.nativeError(msg);
+    window.__hollowListening=on=>this.nativeListeningState(on);
     $("btnTalk").addEventListener("click",()=>this.open("playing"));
     $("btnTalkFloat").addEventListener("click",()=>{
       if(state.mode==="playing") this.open("playing");
@@ -10727,6 +10993,174 @@ Voice.init();
 applyLanguage();
 updateTerritory();
 
+/* =====================================================================
+   REPARACIÓN 009.1 — «No me deja interactuar, no se escucha mi voz
+   y no se escuchan las voces de los personajes»
+   Causas: el WebView del APK no trae SpeechRecognition (micrófono
+   nativo preferente), cancel()+speak() pegados silenciaban el TTS de
+   Android, el audio no se desbloqueaba con el primer toque, el aviso
+   de interacción no se podía tocar y tocar un objeto lejano solo
+   caminaba sin actuar al llegar.
+   ===================================================================== */
+const TEST_VOICE={
+  es:{ label:"🔊 PROBAR LA VOZ DE MORWEN",
+       text:"¡Hola! Soy Morwen. ¿Me escuchas? Vamos a leer juntas en Hollowmere.",
+       noVoice:"Este aparato no tiene voz aquí. Puedes leer las palabras y tocarlas." },
+  en:{ label:"🔊 TEST MORWEN'S VOICE",
+       text:"Hello! I am Morwen. Can you hear me? Let's read together in Hollowmere.",
+       noVoice:"This device has no voice here. You can still read and tap the words." },
+  pt:{ label:"🔊 TESTAR A VOZ DA MORWEN",
+       text:"Olá! Eu sou a Morwen. Consegues ouvir-me? Vamos ler juntas em Hollowmere.",
+       noVoice:"Este aparelho não tem voz aqui. Podes ler e tocar nas palavras." },
+  ja:{ label:"🔊 モルウェンの声をきく",
+       text:"こんにちは！モルウェンだよ。聞こえる？ホロウミアでいっしょに読もうね。",
+       noVoice:"この機械では声が出ないよ。言葉を読んでタップしてね。" }
+};
+function testVoice(){
+  Voice.unlock();
+  try{ AudioController.init(); }catch(e){}
+  Prefs.voice=true;
+  if(state.muted){
+    AudioController.setMuted(false);
+    $("btnAudio").setAttribute("aria-pressed","false");
+  }
+  if(state.volume<.7){
+    AudioController.setVolume(.85);
+    $("vol").value=85;
+  }
+  try{ renderPrefRows(); }catch(e){}
+  const tv=TEST_VOICE[Prefs.lang]||TEST_VOICE.es;
+  if(!Voice.nativeTTS()&&!Voice.synth){
+    UIController.toast(t("welcomeTitle"),tv.noVoice,{silent:true});
+    return false;
+  }
+  UIController.toast(t("welcomeTitle"),tv.text);
+  return true;
+}
+function refreshTestVoiceLabels(){
+  const tv=TEST_VOICE[Prefs.lang]||TEST_VOICE.es;
+  document.querySelectorAll(".btn-test-voice")
+    .forEach(b=>{ b.textContent=tv.label; });
+}
+document.querySelectorAll(".btn-test-voice")
+  .forEach(b=>b.addEventListener("click",testVoice));
+refreshTestVoiceLabels();
+const _origApplyLanguageRepair=applyLanguage;
+applyLanguage=function(){
+  _origApplyLanguageRepair();
+  refreshTestVoiceLabels();
+};
+
+/* Primer toque: desbloquea audio/voz y marca el aparato como táctil */
+document.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="touch"||e.pointerType==="pen")
+    document.body.classList.add("touch");
+  Voice.unlock();
+  try{ AudioController.init(); }catch(err){}
+},{capture:true});
+document.addEventListener("keydown",()=>Voice.unlock(),{capture:true});
+document.addEventListener("contextmenu",e=>{
+  if(e.target&&e.target.closest&&e.target.closest("#touch,#prompt,canvas"))
+    e.preventDefault();
+});
+
+/* El aviso de interacción se toca y actúa */
+$("prompt").addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  if(state.mode==="playing") InteractionController.trigger();
+});
+/* Respaldo click para acción/sentarse si pointerdown se pierde,
+   sin disparar dos veces cuando ambos llegan */
+let _lastActionTap=0,_lastSitTap=0;
+$("btnAction").addEventListener("pointerdown",()=>{ _lastActionTap=Date.now(); },true);
+$("btnAction").addEventListener("click",()=>{
+  if(Date.now()-_lastActionTap<600) return;
+  InteractionController.trigger();
+});
+$("btnSit").addEventListener("pointerdown",()=>{ _lastSitTap=Date.now(); },true);
+$("btnSit").addEventListener("click",()=>{
+  if(Date.now()-_lastSitTap<600) return;
+  toggleSit();
+});
+
+/* Al llegar al objeto tocado, interactúa sola */
+const _origCharUpdateRepair=CharacterController.update.bind(CharacterController);
+CharacterController.update=function(dt){
+  if(Input.left||Input.right) state.pendingInteract=null;
+  _origCharUpdateRepair(dt);
+  const p=state.pendingInteract;
+  if(!p) return;
+  if(state.mode!=="playing"||performance.now()>p.until){
+    state.pendingInteract=null; return;
+  }
+  if(state.walkTarget===null||state.walkTarget===undefined){
+    state.pendingInteract=null;
+    const item=InteractionController.nearest();
+    if(item&&item.id===p.id) InteractionController.trigger();
+  }
+};
+
+/* QA de la reparación sobre la QA integral */
+const _origRunQARepair=runQA;
+runQA=function(){
+  const R=_origRunQARepair();
+  const R2=[]; const PR="REPARACIÓN 009.1 · VOZ E INTERACCIÓN";
+  const test=(name,fn)=>{ try{ const d=fn();
+      R2.push({phase:PR,name,pass:d!==false,
+        detail:typeof d==="string"?d:""}); }
+    catch(err){ R2.push({phase:PR,name,pass:false,
+      detail:String(err&&err.message||err)}); } };
+  test("Voz de personajes: nativa del APK preferente, web de respaldo",()=>{
+    if(Voice.nativeTTS()) return "TTS nativo del APK";
+    if(Voice.synth) return "TTS web del dispositivo";
+    return "sin TTS en este aparato: boca y resaltado siguen"; });
+  test("Micrófono: nativo o web, preguntas tocables de respaldo",()=>{
+    if(TalkUI.nativeListen()) return "reconocimiento nativo del APK";
+    if(TalkUI.speechCtor()) return "reconocimiento web";
+    return "sin micrófono aquí: tocar preguntas o escribir"; });
+  test("Botón audible de probar la voz en menú y pausa",()=>{
+    const n=document.querySelectorAll(".btn-test-voice").length;
+    return n>=2?n+" botones de prueba de voz":false; });
+  test("Aviso de interacción tocable; lectura sin bloquear toques",()=>{
+    const p=$("prompt");
+    p.classList.add("show");
+    const pe=getComputedStyle(p).pointerEvents;
+    p.classList.remove("show");
+    const toastPE=getComputedStyle($("toast")).pointerEvents;
+    return pe==="auto"&&toastPE==="none"
+      ?"prompt tocable · toast deja pasar":false; });
+  test("Tocar un objeto lejano: camina y actúa al llegar",()=>{
+    const saved={ mode:state.mode, scene:state.scene, x:state.morwen.x,
+      mail:state.mailbox.index, walk:state.walkTarget,
+      pending:state.pendingInteract };
+    try{
+      state.scene="plaza"; UIController.setMode("playing");
+      standUp();
+      state.morwen.x=430; state.morwen.vx=0;
+      state.walkTarget=628;
+      state.pendingInteract={ id:"buzon", x:628,
+        until:performance.now()+14000 };
+      for(let i=0;i<90&&state.pendingInteract;i++)
+        CharacterController.update(.05);
+      const acted=state.mailbox.index!==saved.mail||
+        $("toastTitle").textContent===t("mailboxTitle");
+      return acted&&Math.abs(state.morwen.x-628)<30
+        ?"llegó al buzón y lo leyó sola":false;
+    } finally {
+      state.morwen.x=saved.x; state.morwen.vx=0;
+      state.mailbox.index=saved.mail;
+      state.walkTarget=saved.walk; state.pendingInteract=saved.pending;
+      state.scene=saved.scene;
+      UIController.setMode(saved.mode);
+      Voice.stop();
+    } });
+  test("Overlays sin tapar los controles de juego",()=>{
+    const z=getComputedStyle($("menu")).zIndex;
+    return z==="50"&&!!$("btnAction")&&!!$("btnLeft")
+      ?"overlay z50, bajo prompt y aviso":false; });
+  return R.concat(R2);
+};
+
 /* Superficie de QA (no visible): permite verificar estado e interacciones */
 window.__HW = { state, WORLD, ROOM, InteractionController, SaveController, UIController,
   Characters, CreatorUI, WorldData, BuilderUI, CATALOG, NPCS, NPCController, DialogueUI,
@@ -10736,7 +11170,7 @@ window.__HW = { state, WORLD, ROOM, InteractionController, SaveController, UICon
   AtlasUI, AtlasData, TravelAnchor, TERRITORIES, TERR_ORDER, TERR_NPCS,
   Workshop, WorkshopData, INGREDIENTS, RECIPES, FAMILIES,
   Storybook, StoryData, STORIES, TerritoryDialogue, tt, loc, HudMenu,
-  MorwenBrain, TalkUI,
+  MorwenBrain, TalkUI, testVoice,
   setClock(h){ state.clockMin=h*60; updateTerritory(); },
   teleport(x){ const B=sceneBounds(); state.morwen.x=clamp(x,B.minX,B.maxX); CameraController.snap(); },
   interact(){ InteractionController.trigger(); } };
