@@ -754,6 +754,28 @@
     .talk-question svg{width:36px;height:36px}
   }
 
+  /* ---------- BUILDS 010-012 · Todo touch, sin botones en el mundo ----------
+     Como en Toca Boca: se toca el suelo, los objetos, las personas y a
+     Morwen. No hay flechas, ni E, ni S, ni correr, ni «Hablar» flotante,
+     ni ninguna letra que buscar. Solo queda el menú ☰ de la esquina. */
+  #touch{display:none!important}
+  #prompt{bottom:calc(20px + var(--sab));font-size:17px;padding:7px 17px 7px 9px}
+  #prompt .key{width:32px;height:32px;font-size:17px;background:rgba(239,227,200,.14);
+    border:1px solid rgba(201,164,92,.55)}
+  #carryChip{top:calc(60px + var(--sat))}
+  .tap-ripple{position:fixed;z-index:65;width:18px;height:18px;margin:-9px 0 0 -9px;
+    border-radius:50%;border:2px solid rgba(232,210,154,.95);pointer-events:none;
+    box-shadow:0 0 0 2px rgba(122,34,51,.35),0 0 18px rgba(232,210,154,.55);
+    animation:tapRipple .62s ease-out forwards}
+  .tap-ripple::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;
+    color:#e8d29a;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  @keyframes tapRipple{0%{transform:scale(.45);opacity:1}
+    70%{opacity:.95}100%{transform:scale(2.6);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.tap-ripple{animation-duration:.01s}}
+  @media (max-width:720px){
+    #prompt{bottom:calc(18px + var(--sab))}
+  }
+
 </style>
 </head>
 <body>
@@ -888,22 +910,22 @@
         <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <div id="hudBtns" role="menu" hidden>
-        <button class="icon-btn" id="btnTalk" role="menuitem" aria-label="Hablar con Morwen" title="Hablar con Morwen (H)">
+        <button class="icon-btn" id="btnTalk" role="menuitem" aria-label="Hablar con Morwen" title="Hablar con Morwen">
           <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/><path d="M8 8h8M8 11.5h5"/></svg><span class="hud-label">Hablar con Morwen</span>
         </button>
-        <button class="icon-btn" id="btnAtlas" role="menuitem" aria-label="Atlas de Maravillas" title="Atlas (M)">
+        <button class="icon-btn" id="btnAtlas" role="menuitem" aria-label="Atlas de Maravillas" title="Atlas de Maravillas">
           <svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span class="hud-label">Atlas de Maravillas</span>
         </button>
-        <button class="icon-btn" id="btnWorkshop" role="menuitem" aria-label="Taller de Pequeñas Maravillas" title="Taller (T)">
+        <button class="icon-btn" id="btnWorkshop" role="menuitem" aria-label="Taller de Pequeñas Maravillas" title="Taller de Pequeñas Maravillas">
           <svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5.5 9A2.4 2.4 0 0 0 7.6 21h8.8a2.4 2.4 0 0 0 2.1-3L13 9V3"/><path d="M8 15h8"/></svg><span class="hud-label">Taller de Pequeñas Maravillas</span>
         </button>
-        <button class="icon-btn" id="btnStorybook" role="menuitem" aria-label="Libro Vivo de Cuentos" title="Cuentos (P)">
+        <button class="icon-btn" id="btnStorybook" role="menuitem" aria-label="Libro Vivo de Cuentos" title="Libro Vivo de Cuentos">
           <svg viewBox="0 0 24 24"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1zM5 19a1 1 0 0 1 1-1h13M9 8h6"/></svg><span class="hud-label">Libro Vivo de Cuentos</span>
         </button>
-        <button class="icon-btn" id="btnCreator" role="menuitem" aria-label="Crear y elegir personajes" title="Personajes (C)">
+        <button class="icon-btn" id="btnCreator" role="menuitem" aria-label="Crear y elegir personajes" title="Personajes">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.6 3.8-5.4 7-5.4s5.8 1.8 7 5.4"/></svg><span class="hud-label">Crear y elegir personajes</span>
         </button>
-        <button class="icon-btn" id="btnBuilder" role="menuitem" aria-label="Decorar la habitación de Morwen" title="Decorar habitación (B)">
+        <button class="icon-btn" id="btnBuilder" role="menuitem" aria-label="Decorar la habitación de Morwen" title="Decorar la habitación">
           <svg viewBox="0 0 24 24"><path d="M4 20h16M6 20v-7l6-5 6 5v7"/><path d="M10 20v-4h4v4"/></svg><span class="hud-label">Decorar la habitación de Morwen</span>
         </button>
         <button class="icon-btn" id="btnBag" role="menuitem" aria-label="Mochila de Morwen" title="Mochila">
@@ -918,7 +940,7 @@
         <button class="icon-btn" id="btnFullscreen" role="menuitem" aria-label="Pantalla completa" title="Pantalla completa">
           <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="hud-label">Pantalla completa</span>
         </button>
-        <button class="icon-btn" id="btnPause" role="menuitem" aria-label="Pausa" title="Pausa (Esc)">
+        <button class="icon-btn" id="btnPause" role="menuitem" aria-label="Pausa" title="Pausa">
           <svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg><span class="hud-label">Pausa</span>
         </button>
       </div>
@@ -927,26 +949,13 @@
 
   <div id="toast" role="status" aria-live="polite"><h2 id="toastTitle"></h2><p id="toastText"></p>
     <div class="toast-tools">
-      <button class="voice-btn" id="btnToastRepeat" aria-label="Escuchar otra vez" title="Escuchar otra vez (R)">↻ 🔊</button>
+      <button class="voice-btn" id="btnToastRepeat" aria-label="Escuchar otra vez" title="Escuchar otra vez">↻ 🔊</button>
       <button class="voice-btn" id="btnToastPause" aria-label="Pausar o seguir la voz" title="Pausar / seguir la voz">⏸</button>
     </div>
   </div>
-  <div id="prompt"><span class="key">E</span><span id="promptText"></span></div>
+  <div id="prompt" aria-hidden="true"><span class="key" aria-hidden="true">👆</span><span id="promptText"></span></div>
 
-  <div id="touch" aria-label="Controles táctiles">
-    <div class="pad">
-      <button class="tbtn" id="btnLeft" aria-label="Caminar a la izquierda">◀</button>
-      <button class="tbtn" id="btnRight" aria-label="Caminar a la derecha">▶</button>
-    </div>
-    <div class="pad" style="align-items:flex-end">
-      <button id="btnTalkFloat" aria-label="Hablar con Morwen" title="Hablar con Morwen (H)">
-        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/><path d="M8 8h8M8 11.5h5"/></svg><span id="talkFloatLabel">Hablar con Morwen</span>
-      </button>
-      <button class="tbtn" id="btnSit" aria-label="Sentarse o levantarse" title="Sentarse / levantarse (S)">S</button>
-      <button class="tbtn" id="btnRun" aria-label="Correr" aria-pressed="false" title="Correr">»</button>
-      <button class="tbtn" id="btnAction" aria-label="Interactuar">E</button>
-    </div>
-  </div>
+  <!-- Sin botones en el mundo: todo se toca directamente (Build 010) -->
 
   <!-- Menú principal -->
   <section class="overlay" id="menu">
@@ -969,23 +978,23 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
         <button class="btn" id="btnLoadMenu">CARGAR PARTIDA (ARCHIVO)</button>
       </div>
       <div class="controls-list" id="helpList" hidden>
-        <div><span>Caminar</span><b>A / D · ◀ ▶</b></div>
-        <div><span>Correr</span><b>SHIFT</b></div>
-        <div><span>Interactuar</span><b>E</b></div>
-        <div><span>Pausa</span><b>ESC</b></div>
-        <div><span>Sentarse / levantarse</span><b>S</b></div>
-        <div><span>Personajes · Decorar</span><b>C · B</b></div>
-        <div><span>Colocar lo que llevas</span><b>F</b></div>
-        <div><span>Escuchar otra vez</span><b>R</b></div>
-        <div><span id="helpAtlasLabel">Atlas de Maravillas</span><b>M</b></div>
-        <div><span id="helpWorkshopLabel">Taller de maravillas</span><b>T</b></div>
-        <div><span id="helpStoryLabel">Libro de cuentos</span><b>P</b></div>
-        <div><span>En móvil</span><b>BOTONES TÁCTILES</b></div>
+        <div><span>Caminar</span><b>👆 TOCA EL SUELO</b></div>
+        <div><span>Correr</span><b>👆👆 TOCA DOS VECES</b></div>
+        <div><span>Hablar / usar algo</span><b>👆 TOCA A LA PERSONA U OBJETO</b></div>
+        <div><span>Hablar con Morwen</span><b>👆 TÓCALA A ELLA</b></div>
+        <div><span>Sentarse / levantarse</span><b>👆 TOCA UNA SILLA O MANTÉN A MORWEN</b></div>
+        <div><span>Personajes · Decorar</span><b>☰ MENÚ</b></div>
+        <div><span>Colocar lo que llevas</span><b>👆 TOCA EL SUELO O UN MUEBLE</b></div>
+        <div><span>Escuchar otra vez</span><b>↻ EN EL AVISO</b></div>
+        <div><span id="helpAtlasLabel">Atlas de Maravillas</span><b>☰ MENÚ O EL SENDERO</b></div>
+        <div><span id="helpWorkshopLabel">Taller de maravillas</span><b>☰ MENÚ</b></div>
+        <div><span id="helpStoryLabel">Libro de cuentos</span><b>☰ MENÚ</b></div>
+        <div><span>Sin botones</span><b>SOLO TOCAR</b></div>
       </div>
       <div class="pref-row" id="menuLangRow" role="group" aria-label="Idioma"></div>
       <div class="pref-row" id="menuModeRow" role="group" aria-label="Modo de lectura"></div>
       <button class="btn-test-voice" type="button">🔊 PROBAR LA VOZ DE MORWEN</button>
-      <p class="build-tag" id="buildTag">Build 009 · Morwen te escucha</p>
+      <p class="build-tag" id="buildTag">Build 012 · La fiesta de las siete tierras · Todo touch, sin botones</p>
     </div>
   </section>
 
@@ -1007,7 +1016,7 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
         <button class="btn" id="btnAtlasPause">ATLAS DE MARAVILLAS</button>
         <button class="btn" id="btnWorkshopPause">TALLER DE PEQUEÑAS MARAVILLAS</button>
         <button class="btn" id="btnStoryPause">LIBRO VIVO DE CUENTOS</button>
-        <button class="btn" id="btnQA">QA INTEGRAL · FASES 1 A 9</button>
+        <button class="btn" id="btnQA">QA INTEGRAL · FASES 1 A 12</button>
         <button class="btn" id="btnRestart">REINICIAR LA PLAZA</button>
         <button class="btn" id="btnToMenu">MENÚ PRINCIPAL</button>
       </div>
@@ -1020,9 +1029,9 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
       <div class="pref-row"><button class="pref-chip" id="btnVoiceToggle" aria-pressed="true">🔊 Voz</button><button class="pref-chip" id="btnMusicToggle" aria-pressed="true">🎵 Música suave</button></div>
       <button class="btn-test-voice" type="button">🔊 PROBAR LA VOZ DE MORWEN</button>
       <div class="controls-list">
-        <div><span>Caminar / correr</span><b>A·D / SHIFT</b></div>
-        <div><span>Interactuar</span><b>E</b></div>
-        <div><span>Salir de pausa</span><b>ESC</b></div>
+        <div><span>Caminar</span><b>👆 TOCA EL SUELO</b></div>
+        <div><span>Hablar / usar algo</span><b>👆 TOCA A LA PERSONA U OBJETO</b></div>
+        <div><span>Hablar con Morwen</span><b>👆 TÓCALA A ELLA</b></div>
       </div>
     </div>
   </section>
@@ -1103,7 +1112,7 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
         <button class="chip" id="btnRedo">↪ Rehacer</button>
         <button class="chip" id="btnSaveRoom">Guardar habitación</button>
         <button class="chip" id="btnLoadRoom">Recuperar</button>
-        <button class="chip" id="btnExitBuilder">Terminar (B)</button>
+        <button class="chip" id="btnExitBuilder">Terminar</button>
       </div>
     </div>
     <div class="tabs" id="catalogTabs" style="margin:10px 0 0"></div>
@@ -1126,7 +1135,7 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
     <p id="dlgText"></p>
     <div class="dlg-choices" id="dlgChoices"></div>
     <div class="dlg-tools">
-      <button class="voice-btn" id="btnDlgRepeat" aria-label="Escuchar otra vez" title="Escuchar otra vez (R)">↻ 🔊</button>
+      <button class="voice-btn" id="btnDlgRepeat" aria-label="Escuchar otra vez" title="Escuchar otra vez">↻ 🔊</button>
       <button class="voice-btn" id="btnDlgPause" aria-label="Pausar o seguir la voz" title="Pausar / seguir la voz">⏸</button>
       <button class="voice-btn" id="btnDlgMode" aria-label="Modo de lectura"></button>
       <span class="spacer"></span>
@@ -1337,7 +1346,7 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
   <section class="overlay" id="qa" hidden>
     <div class="card panel wide-card">
       <h2>QA INTEGRAL</h2>
-      <p class="sub" id="qaSummary">Fases 1 a 9 + HUD mínimo y pantalla completa. Las pruebas se ejecutan en vivo y restauran tu partida al terminar.</p>
+      <p class="sub" id="qaSummary">Fases 1 a 12: Hollow Days, Atlas touch y fiesta de las siete tierras. Las pruebas se ejecutan en vivo y restauran tu partida al terminar.</p>
       <div class="qa-list" id="qaList"></div>
       <div class="creator-actions">
         <button class="btn primary" id="btnRunQA">EJECUTAR QA</button>
@@ -1413,10 +1422,11 @@ es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territor
  loadFile:"CARGAR PARTIDA (ARCHIVO)", saveFile:"GUARDAR PARTIDA (ARCHIVO)",
  helpWalk:"Caminar", helpRun:"Correr", helpInteract:"Interactuar / hablar", helpPause:"Pausa",
  helpSit:"Sentarse / levantarse", helpCharDecor:"Personajes · Decorar", helpPlace:"Colocar lo que llevas",
- helpRepeat:"Escuchar otra vez", helpMobile:"En móvil", touchButtons:"BOTONES TÁCTILES",
- buildTag:"Build 009.2 · Sin ruido · Música suave · Hablar con Morwen fácil · ES/EN/PT/JA",
+ helpRepeat:"Escuchar otra vez", helpMobile:"Sin botones", touchButtons:"SOLO TOCAR",
+ helpTalkMorwen:"Hablar con Morwen", helpWalkHow:"👆 TOCA EL SUELO", helpRunHow:"👆👆 TOCA DOS VECES", helpInteractHow:"👆 TOCA A LA PERSONA U OBJETO", helpTalkHow:"👆 TÓCALA A ELLA", helpSitHow:"👆 TOCA UNA SILLA O MANTÉN A MORWEN", helpMenuHow:"☰ MENÚ", helpPlaceHow:"👆 TOCA EL SUELO O UN MUEBLE", helpRepeatHow:"↻ EN EL AVISO", helpAtlasHow:"☰ MENÚ O EL SENDERO",
+ buildTag:"Build 012 · Hollow Days en casa · Mundos del Atlas abiertos · Fiesta de las siete tierras · Todo touch, sin botones · ES/EN/PT/JA",
  pauseTitle:"PAUSA", resume:"CONTINUAR", characters:"PERSONAJES", decorateRoom:"DECORAR LA HABITACIÓN",
- qaBtn:"QA INTEGRAL · FASES 1 A 9", restartPlaza:"REINICIAR LA PLAZA", mainMenu:"MENÚ PRINCIPAL",
+ qaBtn:"QA INTEGRAL · FASES 1 A 12", restartPlaza:"REINICIAR LA PLAZA", mainMenu:"MENÚ PRINCIPAL",
  volume:"VOLUMEN", language:"IDIOMA", readingMode:"LECTURA", voice:"Voz", music:"Música suave",
  modeListen:"🎧 Escuchar", modeRead:"📖 Leer", modeTogether:"👀 Leer conmigo", modeWords:"🔤 Aprender palabras",
  bagSub:"Aún huele a papel nuevo y a lluvia.", back:"VOLVER",
@@ -1429,15 +1439,15 @@ es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territor
  animIdle:"Reposo", animWalk:"Caminar", animRun:"Correr", animInteract:"Interactuar", animSit:"Sentarse", animVoice:"🔊 Voz",
  activeChar:"personaje activo", original:"original", previewHello:"¡Hola! Soy {name}. ¿Jugamos en Hollowmere?",
  builderTitle:"THE ART OF CREATION · HABITACIÓN DE MORWEN", undo:"↩ Deshacer", redo:"↪ Rehacer",
- saveRoom:"Guardar habitación", recover:"Recuperar", finish:"Terminar (B)",
+ saveRoom:"Guardar habitación", recover:"Recuperar", finish:"Terminar",
  selNone:"Toca un objeto del catálogo para colocarlo; arrastra los objetos de la habitación para moverlos.",
  selInfo:"Seleccionado: {name} · arrástralo para moverlo · tamaño ×{scale} · giro {rot}°",
  rotate:"Girar", size:"Tamaño",
  qaTitle:"QA INTEGRAL", runQA:"EJECUTAR QA",
- qaSub:"Fases 1 a 9. Las pruebas se ejecutan en vivo y restauran tu partida al terminar.",
+ qaSub:"Fases 1 a 12. Las pruebas se ejecutan en vivo y restauran tu partida al terminar.",
  territoryPlaza:"Plaza del Campanario", territoryRoom:"Habitación de Morwen",
  territorySubPlaza:"Hollowmere · entre la sombra y el asombro", territorySubRoom:"Hollowmere · tu rincón",
- carrying:"Llevas: {name} · F para colocarlo", sitBtn:"SENTARSE", runBtn:"CORRER",
+ carrying:"Llevas: {name} · toca el suelo o un mueble para colocarlo", sitBtn:"SENTARSE", runBtn:"CORRER",
  relation:"Relación", points:"puntos", signToPlaza:"A LA PLAZA",
  readMailbox:"Leer el buzón", openHouse:"Abrir la puerta de casa", enterHouse:"Entrar a la casa de Morwen",
  libraryDoor:"Puerta de la biblioteca", ringBell:"Tocar la campana",
@@ -1450,7 +1460,7 @@ es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territor
  openInnerDoor:"Abrir la puerta interior", closeInnerDoor:"Cerrar la puerta interior",
  lookShelf:"Mirar la estantería", lookMirror:"Mirarse al espejo", lookClock:"Mirar el reloj",
  stirCauldron:"Remover el caldero", lookOrb:"Mirar la esfera de cristal", lookTelescope:"Mirar por el telescopio",
- welcomeTitle:"HOLLOWMERE", welcomeText:"¡Hola! Soy Morwen. Camina con A y D, corre con Shift y habla con E. Toca una palabra para escucharla.",
+ welcomeTitle:"HOLLOWMERE", welcomeText:"¡Hola! Soy Morwen. Toca el suelo para caminar, toca a las personas y los objetos para hablar y jugar, y tócame a mí para conversar. Toca una palabra para escucharla.",
  restartText:"La plaza amanece de nuevo, tal como la encontraste.",
  mailboxTitle:"BUZÓN DE MORWEN", houseTitle:"CASA DE MORWEN",
  houseOpen:"La puerta se abre y la luz tibia de la entrada respira hacia la plaza.",
@@ -1461,14 +1471,14 @@ es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territor
  bellAgain:"La campana vuelve a cantar sobre los tejados. ({n} veces)",
  lampTitle:"FAROLA", lampOnText:"La llama despierta y la niebla retrocede un paso.",
  lampOffText:"La farola se duerme. La luna se queda de guardia.",
- roomText:"Tu rincón en Hollowmere. Pulsa B para decorarla y E en los objetos para usarlos: la silla para sentarte y la cama para dormir.",
+ roomText:"Hollow Days en casa: toca la cocina para cocinar, el closet para vestirte, el cuenco del gato para cuidarlo y la mesa de té para invitar a un amigo. La silla es para sentarte y la cama para dormir.",
  plazaText:"La puerta se cierra tras de ti. Hollowmere te espera.",
  placedTitle:"COLOCADO", placedSurface:"«{name}» queda sobre el mueble, en su sitio exacto.",
  placedFloor:"«{name}» queda en su sitio.",
- pickedTitle:"RECOGIDO", pickedText:"Llevas «{name}». Pulsa F para colocarlo donde quieras.",
- sitText:"Me siento aquí, justo en el cojín. Pulsa S o E para levantarme.",
- groundSitText:"Un respiro en Hollowmere. Pulsa S para levantarte.",
- restTitle:"A DORMIR", restText:"Me acuesto en mi cama, con la cabeza en la almohada. Duermo una hora de Hollowmere. Ahora es {time}. Pulsa E o S para despertar.",
+ pickedTitle:"RECOGIDO", pickedText:"Llevas «{name}». Toca el suelo o un mueble y lo coloco justo ahí.",
+ sitText:"Me siento aquí, justo en el cojín. Tócame para levantarme.",
+ groundSitText:"Un respiro en Hollowmere. Tócame para levantarme.",
+ restTitle:"A DORMIR", restText:"Me acuesto en mi cama, con la cabeza en la almohada. Duermo una hora de Hollowmere. Ahora es {time}. Tócame para despertarme.",
  wakeText:"¡Ya desperté! Dormir bien también es una aventura.",
  standText:"Me levanto. ¡A seguir explorando!",
  chestTitle:"COFRE", chestOpen:"Dentro: monedas de luna, una carta sin enviar y olor a cedro.",
@@ -1493,7 +1503,7 @@ es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territor
  loadedTitle:"PARTIDA CARGADA", loadedText:"Hollowmere te reconoce. ¡Bienvenida de vuelta!",
  invalidTitle:"ARCHIVO NO VÁLIDO", invalidText:"Ese archivo no es una partida de THE HOLLOW WORLD. La plaza sigue como estaba.",
  plazaProtectedTitle:"LA PLAZA ESTÁ PROTEGIDA",
- plazaProtectedText:"Hollowmere no se redecorá: entra a la casa de Morwen y decora su habitación con B.",
+ plazaProtectedText:"Hollowmere no se redecorá: entra a la casa de Morwen y decora su habitación desde el menú de la esquina.",
  roomSavedTitle:"HABITACIÓN GUARDADA", roomSavedText:"La distribución quedó guardada en esta sesión y viaja en tu archivo de partida.",
  noSaveTitle:"SIN GUARDADO", noSaveText:"Aún no guardas una distribución de la habitación.",
  roomRecoveredTitle:"HABITACIÓN RECUPERADA", roomRecoveredText:"La habitación volvió a tu distribución guardada.",
@@ -1501,8 +1511,8 @@ es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territor
  dupCharTitle:"PERSONAJE DUPLICADO", dupCharText:"«{name}» es editable; el original queda intacto.",
  delCharTitle:"PERSONAJE ELIMINADO", delCharText:"«{name}» se despide de Hollowmere.",
  activeCharTitle:"PERSONAJE ACTIVO", activeCharText:"Ahora habitas Hollowmere como «{name}».",
- bagTitle:"MOCHILA DE {name}", bagCarrying:"Llevas «{name}» en las manos. Pulsa F en la habitación para colocarlo.",
- bagEmpty:"Está vacía por ahora. En la habitación puedes recoger objetos pequeños con E y colocarlos con F.",
+ bagTitle:"MOCHILA DE {name}", bagCarrying:"Llevas «{name}» en las manos. En la habitación, toca el suelo o un mueble para colocarlo.",
+ bagEmpty:"Está vacía por ahora. En la habitación toca un objeto pequeño para recogerlo y toca el suelo o un mueble para colocarlo.",
  pauseSub:"Hollowmere respira contigo, {name} · {phase} {time}",
  langHello:"¡Hola! Ahora hablamos español. Toca una palabra para escucharla.",
  repeatLabel:"Escuchar otra vez", pauseVoiceLabel:"Pausar o seguir la voz",
@@ -1516,10 +1526,11 @@ en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mi
  loadFile:"LOAD GAME (FILE)", saveFile:"SAVE GAME (FILE)",
  helpWalk:"Walk", helpRun:"Run", helpInteract:"Interact / talk", helpPause:"Pause",
  helpSit:"Sit down / stand up", helpCharDecor:"Characters · Decorate", helpPlace:"Place what you carry",
- helpRepeat:"Listen again", helpMobile:"On mobile", touchButtons:"TOUCH BUTTONS",
- buildTag:"Build 009.2 · No noise · Soft music · Easy Talk with Morwen · ES/EN/PT/JA",
+ helpRepeat:"Listen again", helpMobile:"No buttons", touchButtons:"JUST TAP",
+ helpTalkMorwen:"Talk with Morwen", helpWalkHow:"👆 TAP THE GROUND", helpRunHow:"👆👆 TAP TWICE", helpInteractHow:"👆 TAP THE PERSON OR THING", helpTalkHow:"👆 TAP HER", helpSitHow:"👆 TAP A CHAIR OR HOLD MORWEN", helpMenuHow:"☰ MENU", helpPlaceHow:"👆 TAP THE FLOOR OR FURNITURE", helpRepeatHow:"↻ ON THE NOTE", helpAtlasHow:"☰ MENU OR THE PATH",
+ buildTag:"Build 012 · Hollow Days at home · Atlas worlds open · Festival of the Seven Lands · All touch, no buttons · ES/EN/PT/JA",
  pauseTitle:"PAUSE", resume:"CONTINUE", characters:"CHARACTERS", decorateRoom:"DECORATE THE ROOM",
- qaBtn:"FULL QA · PHASES 1 TO 9", restartPlaza:"RESTART THE SQUARE", mainMenu:"MAIN MENU",
+ qaBtn:"FULL QA · PHASES 1 TO 12", restartPlaza:"RESTART THE SQUARE", mainMenu:"MAIN MENU",
  volume:"VOLUME", language:"LANGUAGE", readingMode:"READING", voice:"Voice", music:"Soft music",
  modeListen:"🎧 Listen", modeRead:"📖 Read", modeTogether:"👀 Read with me", modeWords:"🔤 Learn words",
  bagSub:"It still smells of new paper and rain.", back:"BACK",
@@ -1532,15 +1543,15 @@ en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mi
  animIdle:"Idle", animWalk:"Walk", animRun:"Run", animInteract:"Interact", animSit:"Sit", animVoice:"🔊 Voice",
  activeChar:"active character", original:"original", previewHello:"Hi! I am {name}. Shall we play in Hollowmere?",
  builderTitle:"THE ART OF CREATION · MORWEN'S ROOM", undo:"↩ Undo", redo:"↪ Redo",
- saveRoom:"Save room", recover:"Restore", finish:"Done (B)",
+ saveRoom:"Save room", recover:"Restore", finish:"Done",
  selNone:"Tap an object in the catalog to place it; drag room objects to move them.",
  selInfo:"Selected: {name} · drag to move it · size ×{scale} · turn {rot}°",
  rotate:"Turn", size:"Size",
  qaTitle:"FULL QA", runQA:"RUN QA",
- qaSub:"Phases 1 to 9. Tests run live and restore your game when they finish.",
+ qaSub:"Phases 1 to 12. Tests run live and restore your game when they finish.",
  territoryPlaza:"Bell Tower Square", territoryRoom:"Morwen's Room",
  territorySubPlaza:"Hollowmere · between shadow and wonder", territorySubRoom:"Hollowmere · your corner",
- carrying:"Carrying: {name} · F to place it", sitBtn:"SIT", runBtn:"RUN",
+ carrying:"Carrying: {name} · tap the floor or furniture to place it", sitBtn:"SIT", runBtn:"RUN",
  relation:"Bond", points:"points", signToPlaza:"TO THE SQUARE",
  readMailbox:"Read the mailbox", openHouse:"Open the house door", enterHouse:"Enter Morwen's house",
  libraryDoor:"Library door", ringBell:"Ring the bell",
@@ -1553,7 +1564,7 @@ en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mi
  openInnerDoor:"Open the inner door", closeInnerDoor:"Close the inner door",
  lookShelf:"Look at the bookshelf", lookMirror:"Look in the mirror", lookClock:"Look at the clock",
  stirCauldron:"Stir the cauldron", lookOrb:"Look into the crystal ball", lookTelescope:"Look through the telescope",
- welcomeTitle:"HOLLOWMERE", welcomeText:"Hi! I am Morwen. Walk with A and D, run with Shift and talk with E. Tap a word to hear it.",
+ welcomeTitle:"HOLLOWMERE", welcomeText:"Hi! I am Morwen. Tap the ground to walk, tap people and things to talk and play, and tap me to chat. Tap a word to hear it.",
  restartText:"The square wakes again, just as you found it.",
  mailboxTitle:"MORWEN'S MAILBOX", houseTitle:"MORWEN'S HOUSE",
  houseOpen:"The door opens and the warm light of the hall breathes into the square.",
@@ -1564,14 +1575,14 @@ en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mi
  bellAgain:"The bell sings over the rooftops again. ({n} times)",
  lampTitle:"LAMP", lampOnText:"The flame wakes and the fog steps back.",
  lampOffText:"The lamp falls asleep. The moon stays on guard.",
- roomText:"Your corner of Hollowmere. Press B to decorate it and E on objects to use them: the chair to sit, the bed to sleep.",
+ roomText:"Hollow Days at home: tap the kitchen to cook, the closet to dress up, the cat bowl to care for him and the tea table to invite a friend. The chair is for sitting and the bed for sleeping.",
  plazaText:"The door closes behind you. Hollowmere is waiting.",
  placedTitle:"PLACED", placedSurface:"“{name}” sits on the furniture, right in its place.",
  placedFloor:"“{name}” is in its place.",
- pickedTitle:"PICKED UP", pickedText:"You carry “{name}”. Press F to place it wherever you like.",
- sitText:"I sit right on the cushion. Press S or E to stand up.",
- groundSitText:"A little rest in Hollowmere. Press S to stand up.",
- restTitle:"TIME TO SLEEP", restText:"I lie on my bed, head on the pillow. I sleep one Hollowmere hour. It is now {time}. Press E or S to wake up.",
+ pickedTitle:"PICKED UP", pickedText:"You carry “{name}”. Tap the floor or a piece of furniture and I will put it right there.",
+ sitText:"I sit right on the cushion. Tap me to stand up.",
+ groundSitText:"A little rest in Hollowmere. Tap me to stand up.",
+ restTitle:"TIME TO SLEEP", restText:"I lie on my bed, head on the pillow. I sleep one Hollowmere hour. It is now {time}. Tap me to wake me up.",
  wakeText:"I am awake! Sleeping well is an adventure too.",
  standText:"I stand up. Let's keep exploring!",
  chestTitle:"CHEST", chestOpen:"Inside: moon coins, an unsent letter and the smell of cedar.",
@@ -1596,7 +1607,7 @@ en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mi
  loadedTitle:"GAME LOADED", loadedText:"Hollowmere knows you. Welcome back!",
  invalidTitle:"INVALID FILE", invalidText:"That file is not a THE HOLLOW WORLD game. The square stays as it was.",
  plazaProtectedTitle:"THE SQUARE IS PROTECTED",
- plazaProtectedText:"Hollowmere cannot be redecorated: enter Morwen's house and decorate her room with B.",
+ plazaProtectedText:"Hollowmere cannot be redecorated: enter Morwen's house and decorate her room from the corner menu.",
  roomSavedTitle:"ROOM SAVED", roomSavedText:"The layout is saved in this session and travels in your game file.",
  noSaveTitle:"NO SAVE YET", noSaveText:"You have not saved a room layout yet.",
  roomRecoveredTitle:"ROOM RESTORED", roomRecoveredText:"The room is back to your saved layout.",
@@ -1604,8 +1615,8 @@ en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mi
  dupCharTitle:"CHARACTER DUPLICATED", dupCharText:"“{name}” can be edited; the original stays untouched.",
  delCharTitle:"CHARACTER DELETED", delCharText:"“{name}” says goodbye to Hollowmere.",
  activeCharTitle:"ACTIVE CHARACTER", activeCharText:"Now you live in Hollowmere as “{name}”.",
- bagTitle:"{name}'S BACKPACK", bagCarrying:"You carry “{name}” in your hands. Press F in the room to place it.",
- bagEmpty:"It is empty for now. In the room you can pick up small objects with E and place them with F.",
+ bagTitle:"{name}'S BACKPACK", bagCarrying:"You carry “{name}” in your hands. In the room, tap the floor or furniture to place it.",
+ bagEmpty:"It is empty for now. In the room, tap a small thing to pick it up and tap the floor or furniture to place it.",
  pauseSub:"Hollowmere breathes with you, {name} · {phase} {time}",
  langHello:"Hi! Now we speak English. Tap a word to hear it.",
  repeatLabel:"Listen again", pauseVoiceLabel:"Pause or resume the voice",
@@ -1619,10 +1630,11 @@ pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete território
  loadFile:"CARREGAR JOGO (ARQUIVO)", saveFile:"SALVAR JOGO (ARQUIVO)",
  helpWalk:"Caminhar", helpRun:"Correr", helpInteract:"Interagir / falar", helpPause:"Pausa",
  helpSit:"Sentar / levantar", helpCharDecor:"Personagens · Decorar", helpPlace:"Colocar o que você leva",
- helpRepeat:"Ouvir de novo", helpMobile:"No celular", touchButtons:"BOTÕES DE TOQUE",
- buildTag:"Build 009.2 · Sem ruído · Música suave · Falar com a Morwen fácil · ES/EN/PT/JA",
+ helpRepeat:"Ouvir de novo", helpMobile:"Sem botões", touchButtons:"SÓ TOCAR",
+ helpTalkMorwen:"Falar com a Morwen", helpWalkHow:"👆 TOQUE NO CHÃO", helpRunHow:"👆👆 TOQUE DUAS VEZES", helpInteractHow:"👆 TOQUE NA PESSOA OU OBJETO", helpTalkHow:"👆 TOQUE NELA", helpSitHow:"👆 TOQUE NUMA CADEIRA OU SEGURE A MORWEN", helpMenuHow:"☰ MENU", helpPlaceHow:"👆 TOQUE NO CHÃO OU NUM MÓVEL", helpRepeatHow:"↻ NO AVISO", helpAtlasHow:"☰ MENU OU O CAMINHO",
+ buildTag:"Build 012 · Hollow Days em casa · Mundos do Atlas abertos · Festa das sete terras · Tudo touch, sem botões · ES/EN/PT/JA",
  pauseTitle:"PAUSA", resume:"CONTINUAR", characters:"PERSONAGENS", decorateRoom:"DECORAR O QUARTO",
- qaBtn:"QA COMPLETO · FASES 1 A 9", restartPlaza:"REINICIAR A PRAÇA", mainMenu:"MENU PRINCIPAL",
+ qaBtn:"QA COMPLETO · FASES 1 A 12", restartPlaza:"REINICIAR A PRAÇA", mainMenu:"MENU PRINCIPAL",
  volume:"VOLUME", language:"IDIOMA", readingMode:"LEITURA", voice:"Voz", music:"Música suave",
  modeListen:"🎧 Ouvir", modeRead:"📖 Ler", modeTogether:"👀 Ler comigo", modeWords:"🔤 Aprender palavras",
  bagSub:"Ainda cheira a papel novo e a chuva.", back:"VOLTAR",
@@ -1635,15 +1647,15 @@ pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete território
  animIdle:"Parado", animWalk:"Caminhar", animRun:"Correr", animInteract:"Interagir", animSit:"Sentar", animVoice:"🔊 Voz",
  activeChar:"personagem ativo", original:"original", previewHello:"Oi! Eu sou {name}. Vamos brincar em Hollowmere?",
  builderTitle:"THE ART OF CREATION · QUARTO DA MORWEN", undo:"↩ Desfazer", redo:"↪ Refazer",
- saveRoom:"Salvar quarto", recover:"Recuperar", finish:"Terminar (B)",
+ saveRoom:"Salvar quarto", recover:"Recuperar", finish:"Terminar",
  selNone:"Toque num objeto do catálogo para colocá-lo; arraste os objetos do quarto para movê-los.",
  selInfo:"Selecionado: {name} · arraste para mover · tamanho ×{scale} · giro {rot}°",
  rotate:"Girar", size:"Tamanho",
  qaTitle:"QA COMPLETO", runQA:"EXECUTAR QA",
- qaSub:"Fases 1 a 9. Os testes rodam ao vivo e restauram seu jogo ao terminar.",
+ qaSub:"Fases 1 a 12. Os testes rodam ao vivo e restauram seu jogo ao terminar.",
  territoryPlaza:"Praça do Campanário", territoryRoom:"Quarto da Morwen",
  territorySubPlaza:"Hollowmere · entre a sombra e o encanto", territorySubRoom:"Hollowmere · seu cantinho",
- carrying:"Levando: {name} · F para colocar", sitBtn:"SENTAR", runBtn:"CORRER",
+ carrying:"Levando: {name} · toque no chão ou num móvel para colocar", sitBtn:"SENTAR", runBtn:"CORRER",
  relation:"Relação", points:"pontos", signToPlaza:"PARA A PRAÇA",
  readMailbox:"Ler a caixa de correio", openHouse:"Abrir a porta da casa", enterHouse:"Entrar na casa da Morwen",
  libraryDoor:"Porta da biblioteca", ringBell:"Tocar o sino",
@@ -1656,7 +1668,7 @@ pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete território
  openInnerDoor:"Abrir a porta interna", closeInnerDoor:"Fechar a porta interna",
  lookShelf:"Olhar a estante", lookMirror:"Olhar-se no espelho", lookClock:"Olhar o relógio",
  stirCauldron:"Mexer o caldeirão", lookOrb:"Olhar a esfera de cristal", lookTelescope:"Olhar pelo telescópio",
- welcomeTitle:"HOLLOWMERE", welcomeText:"Oi! Eu sou a Morwen. Caminhe com A e D, corra com Shift e fale com E. Toque numa palavra para ouvi-la.",
+ welcomeTitle:"HOLLOWMERE", welcomeText:"Oi! Eu sou a Morwen. Toque no chão para caminhar, toque nas pessoas e nos objetos para falar e brincar, e toque em mim para conversar. Toque numa palavra para ouvi-la.",
  restartText:"A praça acorda de novo, do jeitinho que você a encontrou.",
  mailboxTitle:"CAIXA DE CORREIO DA MORWEN", houseTitle:"CASA DA MORWEN",
  houseOpen:"A porta se abre e a luz quentinha da entrada respira para a praça.",
@@ -1667,14 +1679,14 @@ pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete território
  bellAgain:"O sino canta sobre os telhados de novo. ({n} vezes)",
  lampTitle:"LAMPIÃO", lampOnText:"A chama acorda e a névoa recua um passo.",
  lampOffText:"O lampião dorme. A lua fica de guarda.",
- roomText:"Seu cantinho em Hollowmere. Aperte B para decorar e E nos objetos para usá-los: a cadeira para sentar e a cama para dormir.",
+ roomText:"Hollow Days em casa: toca na cozinha para cozinhar, no closet para te vestires, na tigela do gato para cuidar dele e na mesa de chá para convidar um amigo. A cadeira é para sentar e a cama para dormir.",
  plazaText:"A porta se fecha atrás de você. Hollowmere espera por você.",
  placedTitle:"COLOCADO", placedSurface:"«{name}» fica sobre o móvel, no lugar certinho.",
  placedFloor:"«{name}» fica no seu lugar.",
- pickedTitle:"PEGUEI", pickedText:"Você leva «{name}». Aperte F para colocar onde quiser.",
- sitText:"Sento aqui, bem no meio da almofada. Aperte S ou E para eu levantar.",
- groundSitText:"Um descanso em Hollowmere. Aperte S para levantar.",
- restTitle:"HORA DE DORMIR", restText:"Deito na minha cama, com a cabeça no travesseiro. Durmo uma hora de Hollowmere. Agora são {time}. Aperte E ou S para acordar.",
+ pickedTitle:"PEGUEI", pickedText:"Você leva «{name}». Toque no chão ou num móvel e eu coloco bem ali.",
+ sitText:"Sento aqui, bem no meio da almofada. Toque em mim para eu levantar.",
+ groundSitText:"Um descanso em Hollowmere. Toque em mim para eu levantar.",
+ restTitle:"HORA DE DORMIR", restText:"Deito na minha cama, com a cabeça no travesseiro. Durmo uma hora de Hollowmere. Agora são {time}. Toque em mim para me acordar.",
  wakeText:"Acordei! Dormir bem também é uma aventura.",
  standText:"Levanto. Vamos continuar explorando!",
  chestTitle:"BAÚ", chestOpen:"Dentro: moedas da lua, uma carta não enviada e cheiro de cedro.",
@@ -1699,7 +1711,7 @@ pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete território
  loadedTitle:"JOGO CARREGADO", loadedText:"Hollowmere reconhece você. Bem-vindo de volta!",
  invalidTitle:"ARQUIVO INVÁLIDO", invalidText:"Esse arquivo não é um jogo de THE HOLLOW WORLD. A praça continua como estava.",
  plazaProtectedTitle:"A PRAÇA ESTÁ PROTEGIDA",
- plazaProtectedText:"Hollowmere não se redecora: entre na casa da Morwen e decore o quarto dela com B.",
+ plazaProtectedText:"Hollowmere não se redecora: entre na casa da Morwen e decore o quarto dela pelo menu do canto.",
  roomSavedTitle:"QUARTO SALVO", roomSavedText:"A disposição ficou salva nesta sessão e viaja no seu arquivo de jogo.",
  noSaveTitle:"SEM SALVAMENTO", noSaveText:"Você ainda não salvou uma disposição do quarto.",
  roomRecoveredTitle:"QUARTO RECUPERADO", roomRecoveredText:"O quarto voltou à sua disposição salva.",
@@ -1707,8 +1719,8 @@ pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete território
  dupCharTitle:"PERSONAGEM DUPLICADO", dupCharText:"«{name}» é editável; o original fica intacto.",
  delCharTitle:"PERSONAGEM EXCLUÍDO", delCharText:"«{name}» se despede de Hollowmere.",
  activeCharTitle:"PERSONAGEM ATIVO", activeCharText:"Agora você mora em Hollowmere como «{name}».",
- bagTitle:"MOCHILA DE {name}", bagCarrying:"Você leva «{name}» nas mãos. Aperte F no quarto para colocar.",
- bagEmpty:"Está vazia por enquanto. No quarto, pegue objetos pequenos com E e coloque com F.",
+ bagTitle:"MOCHILA DE {name}", bagCarrying:"Você leva «{name}» nas mãos. No quarto, toque no chão ou num móvel para colocar.",
+ bagEmpty:"Está vazia por enquanto. No quarto, toque num objeto pequeno para pegar e toque no chão ou num móvel para colocar.",
  pauseSub:"Hollowmere respira com você, {name} · {phase} {time}",
  langHello:"Oi! Agora falamos português. Toque numa palavra para ouvi-la.",
  repeatLabel:"Ouvir de novo", pauseVoiceLabel:"Pausar ou continuar a voz",
@@ -1722,10 +1734,11 @@ ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚ましま�
  loadFile:"つづきを読み込む（ファイル）", saveFile:"ゲームを保存する（ファイル）",
  helpWalk:"歩く", helpRun:"走る", helpInteract:"調べる・話す", helpPause:"ポーズ",
  helpSit:"座る・立つ", helpCharDecor:"キャラクター・へや飾り", helpPlace:"持っている物を置く",
- helpRepeat:"もう一度聞く", helpMobile:"スマホでは", touchButtons:"タッチボタン",
- buildTag:"Build 009.2 · ノイズなし · やさしい音楽 · モルウェンと簡単にお話 · ES/EN/PT/JA",
+ helpRepeat:"もう一度聞く", helpMobile:"ボタンなし", touchButtons:"タップだけ",
+ helpTalkMorwen:"モルウェンと話す", helpWalkHow:"👆 地面をタップ", helpRunHow:"👆👆 2回タップ", helpInteractHow:"👆 人や物をタップ", helpTalkHow:"👆 モルウェンをタップ", helpSitHow:"👆 椅子をタップ・モルウェンを長押し", helpMenuHow:"☰ メニュー", helpPlaceHow:"👆 床や家具をタップ", helpRepeatHow:"↻ お知らせの↻", helpAtlasHow:"☰ メニューか小道",
+ buildTag:"Build 012 · おうちでHollow Days · 地図の世界が開いた · 七つの土地のお祭り · 全部タップ、ボタンなし · ES/EN/PT/JA",
  pauseTitle:"ポーズ", resume:"つづける", characters:"キャラクター", decorateRoom:"へやを飾る",
- qaBtn:"QAチェック · フェーズ1〜9", restartPlaza:"広場をはじめから", mainMenu:"メインメニュー",
+ qaBtn:"QAチェック · フェーズ1〜12", restartPlaza:"広場をはじめから", mainMenu:"メインメニュー",
  volume:"音量", language:"ことば", readingMode:"よみかた", voice:"声", music:"やさしい音楽",
  modeListen:"🎧 聞く", modeRead:"📖 読む", modeTogether:"👀 いっしょに読む", modeWords:"🔤 言葉を覚える",
  bagSub:"新しい紙と雨のにおいがします。", back:"もどる",
@@ -1738,15 +1751,15 @@ ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚ましま�
  animIdle:"待つ", animWalk:"歩く", animRun:"走る", animInteract:"調べる", animSit:"座る", animVoice:"🔊 声",
  activeChar:"使っているキャラクター", original:"オリジナル", previewHello:"こんにちは！わたしは{name}です。ホロウミアであそぼう？",
  builderTitle:"THE ART OF CREATION · モルウェンのへや", undo:"↩ もどす", redo:"↪ やり直す",
- saveRoom:"へやを保存", recover:"読み込む", finish:"おわり（B）",
+ saveRoom:"へやを保存", recover:"読み込む", finish:"おわり",
  selNone:"カタログの物をタップして置きましょう。へやの物はドラッグで動かせます。",
  selInfo:"選んだ物：{name} · ドラッグで動かす · 大きさ ×{scale} · 向き {rot}°",
  rotate:"回す", size:"大きさ",
  qaTitle:"QAチェック", runQA:"QAを実行",
- qaSub:"フェーズ1〜9。テストはその場で実行され、終わるとゲームが元にもどります。",
+ qaSub:"フェーズ1〜12。テストはその場で実行され、終わるとゲームが元にもどります。",
  territoryPlaza:"鐘楼の広場", territoryRoom:"モルウェンのへや",
  territorySubPlaza:"ホロウミア · かげとふしぎのあいだ", territorySubRoom:"ホロウミア · あなたの場所",
- carrying:"持っている物：{name} · Fで置く", sitBtn:"座る", runBtn:"走る",
+ carrying:"持っている物：{name} · 床や家具をタップして置こう", sitBtn:"座る", runBtn:"走る",
  relation:"なかよし度", points:"ポイント", signToPlaza:"広場へ",
  readMailbox:"ポストを読む", openHouse:"家のドアを開ける", enterHouse:"モルウェンの家に入る",
  libraryDoor:"図書館のドア", ringBell:"鐘を鳴らす",
@@ -1759,7 +1772,7 @@ ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚ましま�
  openInnerDoor:"中のドアを開ける", closeInnerDoor:"中のドアを閉める",
  lookShelf:"本棚を見る", lookMirror:"鏡を見る", lookClock:"時計を見る",
  stirCauldron:"大鍋をかき混ぜる", lookOrb:"水晶玉を見る", lookTelescope:"望遠鏡をのぞく",
- welcomeTitle:"ホロウミア", welcomeText:"こんにちは！わたしはモルウェンです。AとDで歩いて、Shiftで走って、Eで話そう。言葉をタップすると聞こえるよ。",
+ welcomeTitle:"ホロウミア", welcomeText:"こんにちは！わたしはモルウェンです。地面をタップすると歩くよ。人や物をタップすると話したり遊んだりできるよ。わたしをタップするとお話しできるよ。言葉をタップすると聞こえるよ。",
  restartText:"広場はまた朝を迎えました。はじめのままです。",
  mailboxTitle:"モルウェンのポスト", houseTitle:"モルウェンの家",
  houseOpen:"ドアが開いて、あたたかい光が広場へ流れます。",
@@ -1770,14 +1783,14 @@ ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚ましま�
  bellAgain:"鐘はまた屋根の上で歌います。（{n}回目）",
  lampTitle:"ランプ", lampOnText:"火が目を覚まし、霧が一歩下がります。",
  lampOffText:"ランプは眠ります。月が見張りをします。",
- roomText:"ホロウミアのあなたの場所です。Bで飾って、Eで物を使おう。椅子に座ったり、ベッドで眠ったりできるよ。",
+ roomText:"おうちでHollow Days。台所をタップして料理、クローゼットをタップして着替え、ねこのお皿をタップしてお世話、お茶のテーブルをタップして友だちを招こう。椅子は座る場所、ベッドは寝る場所だよ。",
  plazaText:"ドアは後ろで閉まります。ホロウミアが待っています。",
  placedTitle:"置きました", placedSurface:"「{name}」は家具の上の、ぴったりの場所にあります。",
  placedFloor:"「{name}」はその場所にあります。",
- pickedTitle:"持ちました", pickedText:"「{name}」を持っています。Fで好きな場所に置けるよ。",
- sitText:"クッションの真ん中に座ります。SかEで立つよ。",
- groundSitText:"ホロウミアでひと休み。Sで立とう。",
- restTitle:"おやすみなさい", restText:"ベッドに横になって、頭は枕の上です。ホロウミアの1時間眠ります。今は{time}です。EかSで起きるよ。",
+ pickedTitle:"持ちました", pickedText:"「{name}」を持っています。床や家具をタップすると、そこに置くよ。",
+ sitText:"クッションの真ん中に座ります。わたしをタップすると立つよ。",
+ groundSitText:"ホロウミアでひと休み。わたしをタップすると立つよ。",
+ restTitle:"おやすみなさい", restText:"ベッドに横になって、頭は枕の上です。ホロウミアの1時間眠ります。今は{time}です。わたしをタップすると起きるよ。",
  wakeText:"起きました！よく眠ることも冒険です。",
  standText:"立ちました。探検をつづけよう！",
  chestTitle:"箱", chestOpen:"中には、月のコインと、出していない手紙と、杉の香り。",
@@ -1802,7 +1815,7 @@ ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚ましま�
  loadedTitle:"読み込みました", loadedText:"ホロウミアはあなたを覚えています。おかえりなさい！",
  invalidTitle:"ファイルが違います", invalidText:"そのファイルはTHE HOLLOW WORLDのゲームではありません。広場はそのままです。",
  plazaProtectedTitle:"広場は守られています",
- plazaProtectedText:"ホロウミアの広場は飾り直せません。モルウェンの家に入って、Bでへやを飾ってね。",
+ plazaProtectedText:"ホロウミアの広場は飾り直せません。モルウェンの家に入って、角のメニューからへやを飾ってね。",
  roomSavedTitle:"へやを保存しました", roomSavedText:"配置はこのセッションに保存され、ゲームファイルにも入ります。",
  noSaveTitle:"まだ保存がありません", noSaveText:"へやの配置はまだ保存されていません。",
  roomRecoveredTitle:"へやを読み込みました", roomRecoveredText:"へやは保存した配置にもどりました。",
@@ -1810,8 +1823,8 @@ ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚ましま�
  dupCharTitle:"キャラクターをコピーしました", dupCharText:"「{name}」は編集できます。元のキャラクターはそのままです。",
  delCharTitle:"キャラクターを消しました", delCharText:"「{name}」はホロウミアにさようならを言います。",
  activeCharTitle:"使うキャラクター", activeCharText:"今は「{name}」としてホロウミアに住んでいます。",
- bagTitle:"{name}のリュック", bagCarrying:"「{name}」を手に持っています。へやでFを押すと置けます。",
- bagEmpty:"今は空っぽです。へやで小さい物をEで持って、Fで置けるよ。",
+ bagTitle:"{name}のリュック", bagCarrying:"「{name}」を手に持っています。へやで床や家具をタップすると置けます。",
+ bagEmpty:"今は空っぽです。へやで小さい物をタップして持って、床や家具をタップして置けるよ。",
  pauseSub:"ホロウミアは{name}といっしょに息をします · {phase} {time}",
  langHello:"こんにちは！今から日本語で話します。言葉をタップすると聞こえるよ。",
  repeatLabel:"もう一度聞く", pauseVoiceLabel:"声を止める・つづける",
@@ -2703,20 +2716,8 @@ function bindInput(){
   addEventListener("keydown",e=>{ if(!e.repeat) key(e,true); else if(["a","d","arrowleft","arrowright"].includes(e.key.toLowerCase())) e.preventDefault(); });
   addEventListener("keyup",e=>key(e,false));
   addEventListener("blur",()=>{ Input.left=Input.right=Input.run=false; });
-  const hold=(id,prop)=>{
-    const el=$(id);
-    const on=e=>{ e.preventDefault(); Input[prop]=true; el.classList.add("on"); };
-    const off=e=>{ e.preventDefault(); Input[prop]=false; el.classList.remove("on"); };
-    el.addEventListener("pointerdown",on);
-    ["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,off));
-  };
-  hold("btnLeft","left"); hold("btnRight","right");
-  $("btnRun").addEventListener("click",()=>{
-    Input.touchRun=!Input.touchRun;
-    $("btnRun").setAttribute("aria-pressed",String(Input.touchRun));
-    $("btnRun").classList.toggle("on",Input.touchRun);
-  });
-  $("btnAction").addEventListener("pointerdown",e=>{ e.preventDefault(); InteractionController.trigger(); });
+  /* Build 010: sin botones en el mundo. Caminar, correr, hablar, usar y
+     sentarse se hace tocando el escenario (TouchWorld, al final). */
   if(matchMedia("(pointer:coarse)").matches || "ontouchstart" in window)
     document.body.classList.add("touch");
 }
@@ -3661,31 +3662,11 @@ function wireUI(){
       UIController.toast(t("loadedTitle"),t("loadedText"));
     }).catch(()=>UIController.toast(t("invalidTitle"),t("invalidText")));
   });
-  canvas.addEventListener("pointerdown",e=>{
-    if(state.mode!=="playing") return;
-    const r=canvas.getBoundingClientRect();
-    const wx=(e.clientX-r.left)/r.width*CameraController.viewW+state.cam.x;
-    const m=state.morwen, B=sceneBounds();
-    /* ¿Qué tocó exactamente? Se pregunta al sistema de interacción
-       como si Morwen estuviera en el punto tocado, sin moverla. */
-    let tapped=null;
-    if(!m.lying&&!m.sitting){
-      const savedX=m.x;
-      m.x=clamp(wx,B.minX,B.maxX);
-      try{ tapped=InteractionController.nearest(); }catch(err){ tapped=null; }
-      m.x=savedX;
-      if(tapped&&(["place","stand","wake"].includes(tapped.kind)||
-         Math.abs(tapped.x-wx)>160)) tapped=null;
-    }
-    const item=InteractionController.nearest();
-    if(item&&tapped&&item.id===tapped.id){ InteractionController.trigger(); return; }
-    if(Math.abs(wx-m.x)<64&&item){ InteractionController.trigger(); return; }
-    /* Tocar un objeto/personaje lejano: camina hasta ahí y al llegar
-       interactúa sola. Antes llegaba y no pasaba nada. */
-    state.walkTarget=clamp(tapped?tapped.x:wx,B.minX,B.maxX);
-    state.pendingInteract=tapped
-      ?{ id:tapped.id, x:tapped.x, until:performance.now()+14000 } : null;
-  });
+  /* Build 010: todo el escenario se toca (ver TouchWorld al final) */
+  canvas.addEventListener("pointerdown",e=>TouchWorld.down(e));
+  canvas.addEventListener("pointermove",e=>TouchWorld.move(e));
+  canvas.addEventListener("pointerup",e=>TouchWorld.up(e));
+  canvas.addEventListener("pointercancel",e=>TouchWorld.cancel(e));
 }
 
 resize(); bindInput(); wireUI();
@@ -5298,10 +5279,10 @@ function exitRoom(){
   AudioController.creak(false);
   UIController.toast(t("territoryPlaza"),t("plazaText"));
 }
-function placeCarried(){
+function placeCarried(atX){
   if(!state.carrying||state.scene!=="room") return false;
   const o=state.carrying; state.carrying=null;
-  const px=state.morwen.x+state.morwen.facing*46;
+  const px=(typeof atX==="number")?atX:state.morwen.x+state.morwen.facing*46;
   /* superficie exacta más cercana: mesa, escritorio, cama, silla, cofre… */
   let surface=null,sd=1e9;
   WorldData.objects.forEach(sv=>{
@@ -5668,7 +5649,6 @@ function wirePhases(){
   $("btnBuilderPause").addEventListener("click",()=>{
     if(state.scene==="room") BuilderUI.open();
     else { UIController.setMode("playing"); BuilderUI.open(); } });
-  $("btnSit").addEventListener("pointerdown",e=>{ e.preventDefault(); toggleSit(); });
   $("btnQA").addEventListener("click",()=>QAUI.open());
   $("btnRunQA").addEventListener("click",()=>QAUI.run());
   $("btnCloseQA").addEventListener("click",()=>QAUI.close());
@@ -5713,7 +5693,7 @@ const QAUI = {
     const fails=results.filter(r=>!r.pass).map(r=>r.name+(r.detail?" ["+r.detail+"]":""));
     $("qaSummary").textContent="Resultado: "+passed+"/"+results.length+" PASS"+
       (fails.length?" · FAIL: "+fails.join("; "):" · sin fallos")+" · "+
-      "Fases 1 a 9 (voz, idiomas, atlas, taller, cuentos y Morwen te escucha), ejecutado en vivo "+
+      "Fases 1 a 12 (voz, idiomas, Hollow Days, Atlas touch, fiesta y Morwen te escucha), ejecutado en vivo "+
       "y con tu partida restaurada. Pendiente honesto: prueba táctil, de audio y "+
       "de voces del dispositivo en el A35.";
     AudioController.init(); AudioController.chime();
@@ -5750,7 +5730,7 @@ function runQA(){
     test(P1,"Cámara sigue al personaje",()=>{
       m.x=2600; state.cam.x=0; CameraController.update(.5);
       return state.cam.x>600?"cam="+Math.round(state.cam.x):false; });
-    test(P1,"Farola se enciende/apaga con E",()=>{
+    test(P1,"Farola se enciende/apaga tocándola",()=>{
       m.x=state.lamps["farola-este"].x;
       const before=state.lamps["farola-este"].on;
       InteractionController.trigger();
@@ -6124,15 +6104,15 @@ function runQA(){
       m.x=1856; m.vx=0;
       CharacterController.update(.016);
       return Math.abs(m.x-npc.x)>=27?"separación="+Math.round(Math.abs(m.x-npc.x)):false; });
-    test(P5,"Guardado con preferencias (ahora v4); v1/v2/v3 compatibles",()=>{
+    test(P5,"Guardado con preferencias (ahora v5); v1/v2/v3/v4 compatibles",()=>{
       setLanguage("pt",false); Prefs.mode="words"; applyLanguage();
       const data=SaveController.serialize();
       setLanguage("es",false); Prefs.mode="together"; applyLanguage();
       SaveController.apply(data);
-      const ok=data.version===4&&data.prefs.lang==="pt"&&
+      const ok=data.version===5&&data.build==="012"&&data.prefs.lang==="pt"&&
                Prefs.lang==="pt"&&Prefs.mode==="words";
       setLanguage("es",false); Prefs.mode="together"; applyLanguage();
-      return ok?"v4 pt/words restaurado":false; });
+      return ok?"v5 pt/words restaurado":false; });
     test(P5,"Render acostada con manta + diálogo con voz + maullido",()=>{
       state.scene="room";
       const bed=WorldData.objects.find(o=>o.type==="cama");
@@ -6208,13 +6188,16 @@ function applyLanguage(){
   if(menuLede) menuLede.textContent=t("menuLede");
   set("btnStart","enter"); set("btnCreatorMenu","charactersBtn");
   set("btnHelp","howPlay"); set("btnLoadMenu","loadFile"); set("buildTag","buildTag");
-  const helpKeys=["helpWalk","helpRun","helpInteract","helpPause","helpSit",
-                  "helpCharDecor","helpPlace","helpRepeat","helpMobile"];
+  const helpKeys=["helpWalk","helpRun","helpInteract","helpTalkMorwen","helpSit",
+                  "helpCharDecor","helpPlace","helpRepeat",null,null,null,"helpMobile"];
+  const helpHows=["helpWalkHow","helpRunHow","helpInteractHow","helpTalkHow","helpSitHow",
+                  "helpMenuHow","helpPlaceHow","helpRepeatHow","helpAtlasHow",
+                  "helpMenuHow","helpMenuHow","touchButtons"];
   document.querySelectorAll("#helpList div").forEach((row,i)=>{
     const span=row.querySelector("span");
     if(span&&helpKeys[i]) span.textContent=t(helpKeys[i]);
-    if(i===helpKeys.length-1){ const b=row.querySelector("b");
-      if(b) b.textContent=t("touchButtons"); }
+    const b=row.querySelector("b");
+    if(b&&helpHows[i]) b.textContent=t(helpHows[i]);
   });
   const pauseH=document.querySelector("#pause h2"); if(pauseH) pauseH.textContent=t("pauseTitle");
   set("btnResume","resume"); set("btnExport","saveFile"); set("btnLoadPause","loadFile");
@@ -6252,7 +6235,7 @@ function applyLanguage(){
   set("sitLabel","sitBtn"); set("runLabel","runBtn");
   ["btnToastRepeat","btnDlgRepeat"].forEach(id=>{
     const el=$(id); if(el){ el.setAttribute("aria-label",t("repeatLabel"));
-      el.title=t("repeatLabel")+" (R)"; } });
+      el.title=t("repeatLabel"); } });
   ["btnToastPause","btnDlgPause"].forEach(id=>{
     const el=$(id); if(el){ el.setAttribute("aria-label",t("pauseVoiceLabel"));
       el.title=t("pauseVoiceLabel"); } });
@@ -6957,9 +6940,13 @@ function currentTerritoryId(){
   return TERRITORIES[state.scene]?state.scene:"hollowmere";
 }
 const AtlasData={
-  unlocked:{hollowmere:true}, visited:{hollowmere:true}, wonders:{},
+  /* Build 010: mundos del Atlas ACTIVADOS. Los siete territorios están
+     abiertos y jugables desde el inicio, tocando su lugar en el mapa;
+     las maravillas se siguen descubriendo al tocarlas en cada tierra. */
+  unlocked:{}, visited:{hollowmere:true}, wonders:{},
   ambientOn:{}, log:[],
-  reset(){ this.unlocked={hollowmere:true}; this.visited={hollowmere:true};
+  reset(){ this.unlocked={}; TERR_ORDER.forEach(id=>this.unlocked[id]=true);
+    this.visited={hollowmere:true};
     this.wonders={}; this.ambientOn={}; this.log=[]; },
   isUnlocked(id){ return !!this.unlocked[id]; },
   unlock(id){ if(this.unlocked[id]) return false; this.unlocked[id]=true;
@@ -6981,11 +6968,12 @@ const AtlasData={
       if(data.wonders&&data.wonders[id]) this.wonders[id]=true;
       if(data.ambientOn&&data.ambientOn[id]) this.ambientOn[id]=true;
     });
-    this.unlocked.hollowmere=true; this.visited.hollowmere=true;
+    TERR_ORDER.forEach(id=>this.unlocked[id]=true); this.visited.hollowmere=true;
     if(Array.isArray(data.log))
       this.log=data.log.filter(e=>e&&TERRITORIES[e.id]).slice(-40);
   }
 };
+TERR_ORDER.forEach(id=>AtlasData.unlocked[id]=true);
 const TravelAnchor={
   x:210,
   travel(toId,opts){
@@ -9146,10 +9134,6 @@ function applyLanguage678(){
   const helpAtlas=$("helpAtlasLabel"); if(helpAtlas) helpAtlas.textContent=tt("helpAtlas");
   const helpWorkshop=$("helpWorkshopLabel"); if(helpWorkshop) helpWorkshop.textContent=tt("helpWorkshop");
   const helpStory=$("helpStoryLabel"); if(helpStory) helpStory.textContent=tt("helpStory");
-  [["helpAtlasLabel","M"],["helpWorkshopLabel","T"],["helpStoryLabel","P"]]
-    .forEach(([id,key])=>{ const el=$(id);
-      if(el&&el.parentElement){ const b=el.parentElement.querySelector("b");
-        if(b) b.textContent=key; } });
   const helpRows=document.querySelectorAll("#helpList div");
   const lastRow=helpRows[helpRows.length-1];
   if(lastRow){ const b=lastRow.querySelector("b");
@@ -9157,11 +9141,11 @@ function applyLanguage678(){
     const sp=lastRow.querySelector("span");
     if(sp) sp.textContent=t("helpMobile"); }
   $("btnAtlas").setAttribute("aria-label",tt("atlasBtn"));
-  $("btnAtlas").title=tt("atlasBtn")+" (M)";
+  $("btnAtlas").title=tt("atlasBtn");
   $("btnWorkshop").setAttribute("aria-label",tt("workshopBtn"));
-  $("btnWorkshop").title=tt("workshopBtn")+" (T)";
+  $("btnWorkshop").title=tt("workshopBtn");
   $("btnStorybook").setAttribute("aria-label",tt("storyBtn"));
-  $("btnStorybook").title=tt("storyBtn")+" (P)";
+  $("btnStorybook").title=tt("storyBtn");
   if(state.mode==="atlas") AtlasUI.render();
   if(state.mode==="workshop") Workshop.render();
   if(state.mode==="storybook") Storybook.refreshLanguage();
@@ -9228,14 +9212,14 @@ runQA=function(){
         return LANGS.every(l=>t2.name[l]&&t2.desc[l]&&t2.sub[l])&&
           Array.isArray(t2.map);
       })?TERR_ORDER.map(id=>loc(TERRITORIES[id].name)).join(" · "):false; });
-    test(P6,"Hollowmere inicial; el resto bloqueado al empezar",()=>{
+    test(P6,"Build 010: los 7 mundos del Atlas abiertos y jugables",()=>{
       AtlasData.reset(); state.scene="plaza";
-      return AtlasData.isUnlocked("hollowmere")&&
-        TERR_ORDER.slice(1).every(id=>!AtlasData.isUnlocked(id)); });
-    test(P6,"Viaje a territorio bloqueado se rechaza sin moverse",()=>{
+      return TERR_ORDER.every(id=>AtlasData.isUnlocked(id))
+        ?"7 de 7 abiertos, sin candados":false; });
+    test(P6,"Viaje directo a cualquier mundo del Atlas (tocando el mapa)",()=>{
       state.scene="plaza"; m.x=716;
       const ok=TravelAnchor.travel("castle",{silent:true});
-      return ok===false&&state.scene==="plaza"&&m.x===716; });
+      return ok&&state.scene==="castle"; });
     test(P6,"Sendero de la plaza descubre el Bosque Hueco",()=>{
       state.scene="plaza"; m.x=2820; m.facing=1;
       const item=InteractionController.nearest();
@@ -9297,7 +9281,7 @@ runQA=function(){
       Voice.stop();
       return [plaque&&ambient&&AtlasData.ambientOn.lake!==before,
         "letrero «"+plaqueText.slice(0,24)+"…»"]; });
-    test(P6,"Maravilla de territorio desbloquea el siguiente (cadena progresiva)",()=>{
+    test(P6,"Maravilla de territorio se descubre tocándola",()=>{
       AtlasData.reset(); AtlasData.unlock("forest");
       TravelAnchor.travel("forest",{silent:true});
       m.x=1980; m.facing=1;
@@ -9306,7 +9290,7 @@ runQA=function(){
       if(item) item.act();
       Voice.stop();
       return isWonder&&AtlasData.wonders.forest&&AtlasData.isUnlocked("library")&&
-        !AtlasData.isUnlocked("castle"); });
+        AtlasData.isUnlocked("castle"); });
     test(P6,"Registro de descubrimientos idempotente (sin duplicar)",()=>{
       const before=AtlasData.log.length;
       const again=AtlasData.discoverWonder("forest");
@@ -9550,9 +9534,9 @@ runQA=function(){
       Storybook.close();
       return r&&r.recipe&&r.recipe.id==="moon-paper-boat"&&adapted&&ended
         ? loc(r.recipe.name)+" + final registrado":false; });
-    test(PI,"Guardado v4: atlas, taller, cuentos y NPC viajan en el archivo",()=>{
+    test(PI,"Guardado v5: atlas, taller, cuentos, lucecitas y fiesta viajan en el archivo",()=>{
       const data=SaveController.serialize();
-      const ok=data.version===4&&data.build==="008"&&
+      const ok=data.version===5&&data.build==="012"&&data.living&&data.festival&&
         data.atlas.unlocked.underground&&
         data.workshop.discovered["moon-paper-boat"]&&
         data.stories.endings["singing-crystals"].end1&&
@@ -9562,14 +9546,14 @@ runQA=function(){
       return ok&&AtlasData.unlockedCount()===7&&
         WorkshopData.discovered["moon-paper-boat"]&&
         StoryData.endings["singing-crystals"].end1
-        ? "v4 restaurado completo":false; });
+        ? "v5 restaurado completo":false; });
     test(PI,"Guardado v3 (Build 005) sigue cargando con valores nuevos",()=>{
       const data=SaveController.serialize();
       delete data.atlas; delete data.workshop; delete data.stories;
-      delete data.territoryNpcs;
+      delete data.territoryNpcs; delete data.living; delete data.festival;
       data.version=3; data.build="005"; data.scene="plaza";
       SaveController.apply(data);
-      return state.scene==="plaza"&&AtlasData.unlockedCount()===1&&
+      return state.scene==="plaza"&&AtlasData.unlockedCount()===7&&
         WorkshopData.count()===0&&StoryData.endingCount()===0; });
     test(PI,"Render de los 7 territorios + plaza + habitación sin errores",()=>{
       TERR_ORDER.slice(1).forEach(id=>{
@@ -9721,11 +9705,10 @@ runQA=function(){
       document.documentElement.scrollHeight<=innerHeight+1;
     return Math.abs(c.width-innerWidth)<=2&&Math.abs(c.height-innerHeight)<=2&&noOverflow
       ?Math.round(c.width)+"×"+Math.round(c.height)+" = ventana":false; });
-  test("Controles táctiles semitransparentes y esenciales",()=>{
-    const bg=getComputedStyle($("btnLeft")).backgroundColor;
-    const alpha=parseFloat((bg.match(/[\d.]+(?=\))/)||["1"])[0]);
-    return alpha<1&&!!$("btnAction")&&!!$("btnRun")&&!!$("btnSit")
-      ?"fondo "+bg:false; });
+  test("Sin botones en el mundo: todo se toca directamente",()=>{
+    return !$("touch")&&!$("btnLeft")&&!$("btnAction")&&!$("btnSit")&&
+      !document.querySelector("#prompt .key")?.textContent.includes("E")
+      ?"sin flechas, sin E, sin S, sin correr":false; });
   test("Tarjetas dentro de pantalla con scroll interno",()=>{
     const card=document.querySelector("#menu .card");
     const cs=getComputedStyle(card);
@@ -9979,10 +9962,10 @@ const MorwenBrain={
     if(this.has(q,["quien vive","who lives","quem mora","だれが住","personajes","characters",
         "personagens","登場人物","amigos de hollowmere","friends here","amigos daqui","友だちはだれ"]))
       return this.answer("personajes",this.fill(L(
-        "En la plaza viven {plaza}. Y en cada territorio hay un amigo más: {terr}. Camina hasta ellos y toca E para hablar.",
-        "In the square live {plaza}. And in every land there is one more friend: {terr}. Walk to them and press E to talk.",
-        "Na praça moram {plaza}. E em cada território há mais um amigo: {terr}. Anda até eles e toca E para falar.",
-        "広場には{plaza}が住んでいるよ。そしてどの土地にも友だちがもう一人：{terr}。歩いて行ってEを押すと話せるよ。"),
+        "En la plaza viven {plaza}. Y en cada territorio hay un amigo más: {terr}. Tócalos para hablar con ellos.",
+        "In the square live {plaza}. And in every land there is one more friend: {terr}. Tap them to talk with them.",
+        "Na praça moram {plaza}. E em cada território há mais um amigo: {terr}. Toque neles para falar com eles.",
+        "広場には{plaza}が住んでいるよ。そしてどの土地にも友だちがもう一人：{terr}。タップすると話せるよ。"),
         {plaza:NPCS.map(n=>n.name).join(", "),
          terr:TERR_ORDER.slice(1).map(id=>TERRITORIES[id].npc.name).join(", ")}));
     /* 8 · El gato */
@@ -10008,9 +9991,9 @@ const MorwenBrain={
     if(this.has(q,["mapa","map","地図","viajar","viajo","travel","viajar no mapa","旅","atlas",
         "como llego","how do i get","como chego","どうやって行く"]))
       return this.answer("mapa-viaje",this.fill(L(
-        "Abre el Atlas de Maravillas con la tecla M o desde el menú. Toca un lugar abierto y luego «Viajar aquí». Ya abriste {n} de 7 territorios.",
-        "Open the Atlas of Wonders with the M key or from the menu. Tap an open place, then “Travel here”. You have opened {n} of 7 lands.",
-        "Abre o Atlas de Maravilhas com a tecla M ou no menu. Toca num lugar aberto e depois «Viajar aqui». Já abriste {n} de 7 territórios.",
+        "Abre el Atlas de Maravillas desde el menú de la esquina. Los 7 mundos están abiertos: toca un lugar y luego «Viajar aquí».",
+        "Open the Atlas of Wonders from the corner menu. All 7 worlds are open: tap a place, then “Travel here”.",
+        "Abre o Atlas de Maravilhas pelo menu do canto. Os 7 mundos estão abertos: toca num lugar e depois «Viajar aqui».",
         "Mキーかメニューから不思議の地図を開いてね。開いている場所をタップして「ここへ旅する」。7つの土地のうち{n}つ開いているよ。"),
         {n:AtlasData.unlockedCount()}));
     /* 10 · Casa, habitación y objetos */
@@ -10019,18 +10002,18 @@ const MorwenBrain={
     if(this.has(q,["habitacion","cuarto","room","quarto","部屋","objetos","objects","objetos do quarto",
         "何がある","decorar","decorate","decorar o quarto","飾る"]))
       return this.answer("objetos",this.fill(L(
-        "En mi habitación hay {n} objetos para decorar: cama, silla, espejo, caldero y más. Entra por la puerta de mi casa y toca B o el menú para decorar.",
-        "My room has {n} objects to decorate with: bed, chair, mirror, cauldron and more. Enter through my house door and press B or use the menu to decorate.",
-        "No meu quarto há {n} objetos para decorar: cama, cadeira, espelho, caldeirão e mais. Entra pela porta da minha casa e toca B ou o menu para decorar.",
+        "En mi habitación hay {n} objetos para decorar: cama, silla, espejo, caldero y más. Entra por la puerta de mi casa y abre el menú de la esquina para decorar.",
+        "My room has {n} objects to decorate with: bed, chair, mirror, cauldron and more. Enter through my house door and open the corner menu to decorate.",
+        "No meu quarto há {n} objetos para decorar: cama, cadeira, espelho, caldeirão e mais. Entra pela porta da minha casa e abre o menu do canto para decorar.",
         "わたしの部屋には飾れるものが{n}個あるよ。ベッド、椅子、鏡、大鍋など。家のドアから入って、Bかメニューで飾ってね。"),
         {n:CATALOG.length}));
     if(this.has(q,["casa","house","casa da morwen","家","acostarme","acuesto","lie on","deitar",
         "deito","寝る","sentarme","sientate","sit down","sentar","座る","dormir","sleep","dormir na cama"]))
       return this.answer("casa-habitacion",loc(L(
-        "Mi casa está en la plaza: camina hasta su puerta y toca E para entrar. Adentro, junto a la cama toca E para acostarte, y junto a una silla toca E o S para sentarte.",
-        "My house is in the square: walk to its door and press E to enter. Inside, next to the bed press E to lie down, and next to a chair press E or S to sit.",
-        "Minha casa fica na praça: anda até à porta e toca E para entrar. Lá dentro, junto à cama toca E para deitar, e junto a uma cadeira toca E ou S para sentar.",
-        "わたしの家は広場にあるよ。ドアまで歩いてEで入ってね。中ではベッドのそばでEを押すと寝て、椅子のそばでEかSを押すと座るよ。")));
+        "Mi casa está en la plaza: toca su puerta para entrar. Adentro, toca la cama para acostarte y toca una silla para sentarte.",
+        "My house is in the square: tap its door to enter. Inside, tap the bed to lie down and tap a chair to sit.",
+        "Minha casa fica na praça: toca na porta para entrar. Lá dentro, toca na cama para deitar e toca numa cadeira para sentar.",
+        "わたしの家は広場にあるよ。ドアをタップすると入れるよ。中ではベッドをタップすると寝て、椅子をタップすると座るよ。")));
     /* 11 · Mezclar e ingredientes en general */
     if(this.has(q,["mezclar","mix","misturar","混ぜ","caldero","cauldron","caldeirao","大鍋",
         "ingredientes","ingredients","ingredientes do taller","材料","taller","workshop","工房"]))
@@ -10083,9 +10066,9 @@ const MorwenBrain={
        "I am sorry you feel sad. Come, let us sit by the fountain a little while. My cat stays close and the bell rings softly.",
        "Lamento que estejas triste. Vem, sentemo-nos junto à fonte um bocadinho. Meu gato fica pertinho e o sino toca baixinho.",
        "さみしいんだね。おいで、噴水のそばに少し座ろう。ねこが近くにいて、鐘が小さく鳴るよ。"),
-     miedo:L("Está bien sentir miedo; Hollowmere es oscurito pero amable. Enciende una farola con E y quédate cerquita de mí.",
-       "It is okay to feel scared; Hollowmere is a little dark but kind. Light a lantern with E and stay close to me.",
-       "Está bem sentir medo; Hollowmere é escurinho mas gentil. Acende um lampião com E e fica pertinho de mim.",
+     miedo:L("Está bien sentir miedo; Hollowmere es oscurito pero amable. Toca una farola para encenderla y quédate cerquita de mí.",
+       "It is okay to feel scared; Hollowmere is a little dark but kind. Tap a lantern to light it and stay close to me.",
+       "Está bem sentir medo; Hollowmere é escurinho mas gentil. Toca num lampião para acendê-lo e fica pertinho de mim.",
        "怖くても大丈夫。ホロウミアは少し暗いけどやさしいよ。Eでランプをつけて、わたしの近くにいてね。"),
      enojo:L("Respira despacio conmigo: huele la flor, sopla la vela. Cuando quieras, caminamos hasta el bosque y se nos pasa.",
        "Breathe slowly with me: smell the flower, blow the candle. When you are ready, we walk to the forest and it passes.",
@@ -10095,10 +10078,10 @@ const MorwenBrain={
        "How lovely! Your happiness makes the lanterns shine. Shall we celebrate with a story or a new mix?",
        "Que bom! A tua alegria faz brilhar os lampiões. Celebramos com uma história ou uma mistura nova?",
        "うれしいね！あなたの喜びでランプが光るよ。お話か新しい混ぜものでお祝いする？"),
-     cansado:L("Descansemos. En mi habitación puedes acostarte en la cama con E, y mi gato duerme a los pies.",
-       "Let us rest. In my room you can lie on the bed with E, and my cat sleeps at the foot.",
-       "Descansemos. No meu quarto podes deitar na cama com E, e meu gato dorme aos pés.",
-       "休もう。わたしの部屋でEを押すとベッドに寝られるよ。ねこは足もとで寝るよ。"),
+     cansado:L("Descansemos. En mi habitación puedes tocar la cama para acostarte, y mi gato duerme a los pies.",
+       "Let us rest. In my room you can tap the bed to lie down, and my cat sleeps at the foot.",
+       "Descansemos. No meu quarto podes tocar na cama para deitar, e meu gato dorme aos pés.",
+       "休もう。わたしの部屋でベッドをタップすると寝られるよ。ねこは足もとで寝るよ。"),
      aburrido:L("Tengo ideas: mezcla dos ingredientes en el taller, busca la maravilla de este lugar o saluda a un amigo de la plaza.",
        "I have ideas: mix two ingredients in the workshop, look for this place's wonder or say hi to a friend in the square.",
        "Tenho ideias: mistura dois ingredientes na oficina, procura a maravilha deste lugar ou cumprimenta um amigo da praça.",
@@ -10173,9 +10156,9 @@ const MorwenBrain={
     if(story&&!this.has(q,["cuentos hay","stories are there","historias existem","お話はいくつ",
         "lista","list","quais","どんなお話"]))
       return this.answer("cuento",this.fill(L(
-        "«{title}» empieza así: {start} Ábrelo en el Libro Vivo de Cuentos, con la tecla P o el menú, y elige el camino.",
-        "“{title}” begins like this: {start} Open it in the Living Storybook, with the P key or the menu, and choose the path.",
-        "«{title}» começa assim: {start} Abre-o no Livro Vivo de Histórias, com a tecla P ou o menu, e escolhe o caminho.",
+        "«{title}» empieza así: {start} Ábrelo en el Libro Vivo de Cuentos desde el menú de la esquina y elige el camino.",
+        "“{title}” begins like this: {start} Open it in the Living Storybook from the corner menu and choose the path.",
+        "«{title}» começa assim: {start} Abre-o no Livro Vivo de Histórias pelo menu do canto e escolhe o caminho.",
         "「{title}」はこう始まるよ。{start} Pキーかメニューから生きている絵本を開いて、道を選んでね。"),
         {title:loc(story.title),start:loc(story.nodes.start.text)}));
     if(this.has(q,["cuentame","cuenta","tell me","conta","conta-me","お話をして","読んで","lee un cuento",
@@ -10183,16 +10166,16 @@ const MorwenBrain={
       const here=STORIES.filter(s=>s.territory===currentTerritoryId());
       const s=here.length?this.pick(here):this.pick(STORIES);
       return this.answer("cuento",this.fill(L(
-        "Te cuento «{title}»: {start} Si quieres seguir y elegir, ábrelo en el Libro Vivo con la tecla P.",
-        "Here is “{title}”: {start} If you want to go on and choose, open it in the Living Storybook with the P key.",
-        "Conto-te «{title}»: {start} Se quiseres continuar e escolher, abre-o no Livro Vivo com a tecla P.",
+        "Te cuento «{title}»: {start} Si quieres seguir y elegir, ábrelo en el Libro Vivo desde el menú de la esquina.",
+        "Here is “{title}”: {start} If you want to go on and choose, open it in the Living Storybook from the corner menu.",
+        "Conto-te «{title}»: {start} Se quiseres continuar e escolher, abre-o no Livro Vivo pelo menu do canto.",
         "「{title}」をお話しするね。{start} つづきを選ぶなら、Pキーで生きている絵本を開いてね。"),
         {title:loc(s.title),start:loc(s.nodes.start.text)}));
     }
     return this.answer("cuentos",this.fill(L(
-      "Hay 10 cuentos en el Libro Vivo, como «{a}», «{b}» y «{c}». Cada uno tiene 2 finales y ya encontraste {n} de 20. Ábrelo con la tecla P.",
-      "There are 10 stories in the Living Storybook, like “{a}”, “{b}” and “{c}”. Each has 2 endings and you found {n} of 20. Open it with the P key.",
-      "Há 10 histórias no Livro Vivo, como «{a}», «{b}» e «{c}». Cada uma tem 2 finais e já encontraste {n} de 20. Abre-o com a tecla P.",
+      "Hay 10 cuentos en el Libro Vivo, como «{a}», «{b}» y «{c}». Cada uno tiene 2 finales y ya encontraste {n} de 20. Ábrelo desde el menú de la esquina.",
+      "There are 10 stories in the Living Storybook, like “{a}”, “{b}” and “{c}”. Each has 2 endings and you found {n} of 20. Open it from the corner menu.",
+      "Há 10 histórias no Livro Vivo, como «{a}», «{b}» e «{c}». Cada uma tem 2 finais e já encontraste {n} de 20. Abre-o pelo menu do canto.",
       "生きている絵本にはお話が10個あるよ。「{a}」「{b}」「{c}」など。終わりは2つずつで、20のうち{n}個見つけたよ。Pキーで開いてね。"),
       {a:loc(STORIES[0].title),b:loc(STORIES[1].title),c:loc(STORIES[7].title),
        n:StoryData.endingCount()}));
@@ -10220,9 +10203,9 @@ const MorwenBrain={
         RECIPES.find(r=>found.every(f=>r.items.includes(f.id)));
       if(recipe)
         return this.answer("combinacion",this.fill(L(
-          "¡Sale «{name}»! {desc} Mézclalos en el caldero del Taller, con la tecla T.",
-          "It makes “{name}”! {desc} Mix them in the Workshop cauldron, with the T key.",
-          "Sai «{name}»! {desc} Mistura-os no caldeirão da Oficina, com a tecla T.",
+          "¡Sale «{name}»! {desc} Mézclalos en el caldero del Taller, desde el menú de la esquina.",
+          "It makes “{name}”! {desc} Mix them in the Workshop cauldron, from the corner menu.",
+          "Sai «{name}»! {desc} Mistura-os no caldeirão da Oficina, pelo menu do canto.",
           "「{name}」ができるよ！{desc} Tキーで工房の大鍋で混ぜてね。"),
           {name:loc(recipe.name),desc:loc(recipe.desc)}));
       return this.answer("combinacion",loc(L(
@@ -10287,9 +10270,9 @@ const MorwenBrain={
         "工房の不思議を20個ぜんぶ見つけたね！お気に入りをまた混ぜてね。失敗はないよ、泡が出るだけ。")));
     const fams=[...new Set(next.items.map(id=>loc(FAMILIES[ING_BY_ID[id].family].name)))];
     return this.answer("mezclar",this.fill(L(
-      "Abre el Taller con la tecla T y mezcla 2 o 3 ingredientes. Una pista: prueba familias {fams}. Llevas {n} de 20 maravillas.",
-      "Open the Workshop with the T key and mix 2 or 3 ingredients. A hint: try {fams} families. You have {n} of 20 wonders.",
-      "Abre a Oficina com a tecla T e mistura 2 ou 3 ingredientes. Uma pista: tenta famílias {fams}. Tens {n} de 20 maravilhas.",
+      "Abre el Taller desde el menú de la esquina y mezcla 2 o 3 ingredientes. Una pista: prueba familias {fams}. Llevas {n} de 20 maravillas.",
+      "Open the Workshop from the corner menu and mix 2 or 3 ingredients. A hint: try {fams} families. You have {n} of 20 wonders.",
+      "Abre a Oficina pelo menu do canto e mistura 2 ou 3 ingredientes. Uma pista: tenta famílias {fams}. Tens {n} de 20 maravilhas.",
       "Tキーで工房を開いて、材料を2つか3つ混ぜてね。ヒント：{fams}の家族を試して。不思議は20のうち{n}個だよ。"),
       {fams:fams.join(", "),n:WorkshopData.count()}));
   },
@@ -10338,10 +10321,10 @@ const MorwenBrain={
           "That place still sleeps in the fog; open the path from the land before it.",
           "Esse lugar ainda dorme na névoa; abre o caminho a partir do território anterior.",
           "その場所はまだ霧の中で眠っているよ。前の土地から道を開いてね。"))
-        :loc(L("Camina hasta ahí y toca E para hablar; cada charla hace crecer la amistad.",
-          "Walk there and press E to talk; every chat grows the friendship.",
-          "Anda até lá e toca E para falar; cada conversa faz crescer a amizade.",
-          "歩いて行ってEを押すと話せるよ。話すたびに友情が育つよ。"))}));
+        :loc(L("Tócalo para hablar; cada charla hace crecer la amistad.",
+          "Tap them to talk; every chat grows the friendship.",
+          "Toque neles para falar; cada conversa faz crescer a amizade.",
+          "タップすると話せるよ。話すたびに友情が育つよ。"))}));
   },
   TERR_ALIASES:{
     hollowmere:["hollowmere","plaza del campanario","bell tower square","praca do campanario","鐘楼の広場","ホロウミア","la plaza","the square","a praca","広場"],
@@ -10439,18 +10422,18 @@ const MorwenBrain={
   },
   objectAnswer(def){
     const hints={
-      sit:L("Junto a ella toca E o S para sentarte, y otra vez para levantarte.",
-        "Next to it press E or S to sit, and again to stand up.",
-        "Junto a ela toca E ou S para sentar, e outra vez para levantar.",
-        "そばでEかSを押すと座って、もう一度押すと立つよ。"),
-      bed:L("Junto a ella toca E para acostarte y dormir; toca E otra vez para despertar.",
-        "Next to it press E to lie down and sleep; press E again to wake up.",
-        "Junto a ela toca E para deitar e dormir; toca E outra vez para acordar.",
-        "そばでEを押すと寝て、もう一度Eで起きるよ。"),
-      mirror:L("Mírate en él con E: Morwen se peina los rizos.",
-        "Look into it with E: Morwen fixes her curls.",
-        "Olha-te nele com E: a Morwen arranja os cachos.",
-        "Eで見てね。モルウェンがくるくる髪を整えるよ。"),
+      sit:L("Tócala para sentarte, y tócame a mí para levantarme.",
+        "Tap it to sit, and tap me to stand up.",
+        "Toca nela para sentar, e toca em mim para eu levantar.",
+        "タップすると座るよ。わたしをタップすると立つよ。"),
+      bed:L("Tócala para acostarte y dormir; tócame para despertarme.",
+        "Tap it to lie down and sleep; tap me to wake me up.",
+        "Toca nela para deitar e dormir; toca em mim para me acordar.",
+        "タップすると寝るよ。わたしをタップすると起きるよ。"),
+      mirror:L("Tócalo para mirarte: Morwen se peina los rizos.",
+        "Tap it to look at yourself: Morwen fixes her curls.",
+        "Toca nele para te olhares: a Morwen arranja os cachos.",
+        "タップして見てね。モルウェンがくるくる髪を整えるよ。"),
       cauldron:L("Es como el caldero del Taller: ahí mezclas ingredientes de mentira.",
         "It is like the Workshop cauldron: there you mix pretend ingredients.",
         "É como o caldeirão da Oficina: aí misturas ingredientes de mentira.",
@@ -10463,10 +10446,10 @@ const MorwenBrain={
         "Its light is small and kind, like a still firefly.",
         "A sua luz é pequenina e gentil, como um vaga-lume quieto.",
         "光は小さくてやさしいよ。静かな蛍みたい。")};
-    const hint=hints[def.interact]||L("Puedes moverlo y decorar con él en mi habitación, con la tecla B.",
-      "You can move it and decorate with it in my room, with the B key.",
-      "Podes movê-lo e decorar com ele no meu quarto, com a tecla B.",
-      "Bキーでわたしの部屋で動かしたり飾ったりできるよ。");
+    const hint=hints[def.interact]||L("Puedes tocarlo, moverlo y decorar con él en mi habitación desde el menú de la esquina.",
+      "You can tap it, move it and decorate with it in my room from the corner menu.",
+      "Podes tocar nele, movê-lo e decorar com ele no meu quarto pelo menu do canto.",
+      "タップして、角のメニューからわたしの部屋で動かしたり飾ったりできるよ。");
     return this.answer("objeto",this.fill(L(
       "{name} está en mi habitación, en {cat}. {hint}",
       "{name} is in my room, in {cat}. {hint}",
@@ -10477,27 +10460,27 @@ const MorwenBrain={
   howToAnswer(q){
     if(this.has(q,["correr","run","走る","rapido","fast","depressa","速く"]))
       return this.answer("como-jugar",loc(L(
-        "Para correr, camina con A o D y mantén SHIFT. En pantalla táctil, toca el botón » y luego camina.",
-        "To run, walk with A or D and hold SHIFT. On a touch screen, tap the » button and then walk.",
-        "Para correr, anda com A ou D e mantém SHIFT. No ecrã tátil, toca no botão » e depois anda.",
-        "走るにはAかDで歩きながらSHIFTを押してね。タッチ画面では»ボタンをタップしてから歩いてね。")));
+        "Para correr, toca dos veces el suelo lejos de mí, o arrastra tu dedo y sígueme. Sin botones.",
+        "To run, tap the ground far from me twice, or drag your finger and I will follow. No buttons.",
+        "Para correr, toca duas vezes no chão longe de mim, ou arrasta o dedo e eu sigo. Sem botões.",
+        "走るには、遠くの地面を2回タップしてね。指をドラッグしてもついていくよ。ボタンはないよ。")));
     if(this.has(q,["pausa","pause","止める","menu","メニュー"]))
       return this.answer("como-jugar",loc(L(
-        "Toca ESC o el menú de arriba para pausar. Ahí también cambias idioma, sonido y pantalla completa.",
-        "Press ESC or the top menu to pause. There you can also change language, sound and full screen.",
-        "Toca ESC ou o menu de cima para pausar. Aí também mudas idioma, som e tela cheia.",
-        "ESCか上のメニューで止まるよ。そこで言葉、音、全画面も変えられるよ。")));
+        "Toca el menú de la esquina para pausar. Ahí también cambias idioma, sonido y pantalla completa.",
+        "Tap the corner menu to pause. There you can also change language, sound and full screen.",
+        "Toca no menu do canto para pausar. Aí também mudas idioma, som e tela cheia.",
+        "角のメニューをタップすると止まるよ。そこで言葉、音、全画面も変えられるよ。")));
     if(this.has(q,["interactuar","interact","interagir","tocar las cosas","touch things","さわる"]))
       return this.answer("como-jugar",loc(L(
-        "Acércate a una farola, puerta o amigo y toca E, o el botón grande E en pantalla. Así enciendes, entras y hablas.",
-        "Walk close to a lantern, door or friend and press E, or the big E button on screen. That is how you light, enter and talk.",
-        "Aproxima-te de um lampião, porta ou amigo e toca E, ou o botão grande E no ecrã. Assim acendes, entras e falas.",
-        "ランプ、ドア、友だちに近づいてEを押してね。画面の大きいEボタンでもいいよ。つけたり、入ったり、話したりできるよ。")));
+        "Toca directamente la farola, la puerta o al amigo. Yo camino hasta ahí y lo hago. Así enciendes, entras y hablas.",
+        "Tap the lantern, the door or the friend directly. I walk over and do it. That is how you light, enter and talk.",
+        "Toca diretamente no lampião, na porta ou no amigo. Eu caminho até lá e faço. Assim acendes, entras e falas.",
+        "ランプ、ドア、友だちを直接タップしてね。わたしが歩いて行ってするよ。つけたり、入ったり、話したりできるよ。")));
     return this.answer("como-jugar",loc(L(
-      "Camina con A y D o las flechas, corre con SHIFT y toca E para interactuar. En pantalla usa las flechas y el botón E. El menú de arriba abre el Atlas, el Taller y los cuentos.",
-      "Walk with A and D or the arrows, run with SHIFT and press E to interact. On screen use the arrows and the E button. The top menu opens the Atlas, the Workshop and the stories.",
-      "Anda com A e D ou as setas, corre com SHIFT e toca E para interagir. No ecrã usa as setas e o botão E. O menu de cima abre o Atlas, a Oficina e as histórias.",
-      "AとDか矢印で歩いて、SHIFTで走って、Eでさわってね。画面では矢印とEボタン。上のメニューから地図、工房、お話が開くよ。")));
+      "Todo se toca, sin botones: toca el suelo para caminar, toca dos veces para correr, toca a las personas y los objetos para hablar y jugar, y tócame a mí para conversar. El menú de la esquina abre el Atlas, el Taller y los cuentos, y los 7 mundos del Atlas están abiertos.",
+      "Everything is tapped, with no buttons: tap the ground to walk, tap twice to run, tap people and things to talk and play, and tap me to chat. The corner menu opens the Atlas, the Workshop and the stories, and all 7 Atlas worlds are open.",
+      "Tudo se toca, sem botões: toca no chão para caminhar, toca duas vezes para correr, toca nas pessoas e nos objetos para falar e brincar, e toca em mim para conversar. O menu do canto abre o Atlas, a Oficina e as histórias, e os 7 mundos do Atlas estão abertos.",
+      "全部タップだよ、ボタンはないよ。地面をタップすると歩いて、2回タップすると走るよ。人や物をタップすると話したり遊んだりできて、わたしをタップするとお話しできるよ。角のメニューから地図、工房、お話が開いて、地図の7つの世界はぜんぶ開いているよ。")));
   },
   funAnswer(q){
     if(this.has(q,["adivinanza","riddle","adivinha","なぞなぞ"]))
@@ -10611,9 +10594,6 @@ const TalkUI={
     $("talkTitle").textContent=talkT("title");
     $("btnTalkRepeat").textContent=talkT("repeat");
     $("btnMicOff").textContent=talkT("micOff");
-    $("btnTalkFloat").setAttribute("aria-label",talkT("floatLabel"));
-    $("btnTalkFloat").title=talkT("floatLabel")+" (H)";
-    const fl=$("talkFloatLabel"); if(fl) fl.textContent=talkT("floatLabel");
     const pauseBtn=$("btnTalkPause");
     if(pauseBtn) pauseBtn.textContent=talkT("floatLabel").toUpperCase();
     const hasSR=this.hasMic();
@@ -10873,9 +10853,6 @@ const TalkUI={
     window.__hollowVoiceError=msg=>this.nativeError(msg);
     window.__hollowListening=on=>this.nativeListeningState(on);
     $("btnTalk").addEventListener("click",()=>this.open("playing"));
-    $("btnTalkFloat").addEventListener("click",()=>{
-      if(state.mode==="playing") this.open("playing");
-    });
     $("btnTalkPause").addEventListener("click",()=>this.open("paused"));
     $("btnCloseTalk").addEventListener("click",()=>this.close());
     $("btnMicAdultToggle").addEventListener("click",()=>{
@@ -11146,7 +11123,7 @@ document.addEventListener("pointerdown",e=>{
 },{capture:true});
 document.addEventListener("keydown",()=>Voice.unlock(),{capture:true});
 document.addEventListener("contextmenu",e=>{
-  if(e.target&&e.target.closest&&e.target.closest("#touch,#prompt,canvas"))
+  if(e.target&&e.target.closest&&e.target.closest("#prompt,canvas"))
     e.preventDefault();
 });
 
@@ -11155,19 +11132,8 @@ $("prompt").addEventListener("pointerdown",e=>{
   e.preventDefault();
   if(state.mode==="playing") InteractionController.trigger();
 });
-/* Respaldo click para acción/sentarse si pointerdown se pierde,
-   sin disparar dos veces cuando ambos llegan */
-let _lastActionTap=0,_lastSitTap=0;
-$("btnAction").addEventListener("pointerdown",()=>{ _lastActionTap=Date.now(); },true);
-$("btnAction").addEventListener("click",()=>{
-  if(Date.now()-_lastActionTap<600) return;
-  InteractionController.trigger();
-});
-$("btnSit").addEventListener("pointerdown",()=>{ _lastSitTap=Date.now(); },true);
-$("btnSit").addEventListener("click",()=>{
-  if(Date.now()-_lastSitTap<600) return;
-  toggleSit();
-});
+/* Build 010: ya no hay botón de acción ni de sentarse que respaldar:
+   tocar a la persona, el objeto o a Morwen hace todo eso. */
 
 /* Al llegar al objeto tocado, interactúa sola */
 const _origCharUpdateRepair=CharacterController.update.bind(CharacterController);
@@ -11263,10 +11229,1264 @@ runQA=function(){
       ?"base "+base+" · al hablar "+duck+" · botón en pausa":false; });
   test("Overlays sin tapar los controles de juego",()=>{
     const z=getComputedStyle($("menu")).zIndex;
-    return z==="50"&&!!$("btnAction")&&!!$("btnLeft")
-      ?"overlay z50, bajo prompt y aviso":false; });
+    return z==="50"&&!$("btnAction")&&!$("btnLeft")
+      ?"overlay z50, bajo prompt y aviso, sin botones de juego":false; });
   return R.concat(R2);
 };
+
+
+/* =====================================================================
+   BUILD 010 — THE TOUCH OF WONDER · Todo touch, sin botones
+   BUILD 011 — THE LIVING LANDS · Cada tierra se toca y responde
+   BUILD 012 — THE FESTIVAL OF THE SEVEN LANDS · La fiesta de Hollowmere
+
+   Como en Toca Boca: no hay flechas, ni E, ni S, ni correr, ni botón
+   «Hablar», ni ninguna letra F que buscar en el celular.
+   · Toca el suelo → Morwen camina hasta ahí (doble toque: corre).
+   · Arrastra el dedo → Morwen te sigue.
+   · Toca una persona, un objeto, una farola, una puerta → camina y lo hace.
+   · Toca a Morwen → habla con ella. Manténla tocada → se sienta/levanta.
+   · Llevando algo, toca el suelo o un mueble → lo coloca justo ahí.
+   · Los 7 mundos del Atlas están abiertos y jugables desde el inicio.
+   · Cada tierra guarda 3 lucecitas por descubrir tocando (18 en total).
+   · Toca la guirnalda de la plaza → fiesta con los amigos de las 7
+     tierras; toca el cielo de la fiesta → fuegos de colores.
+   Solo queda el menú ☰ de la esquina para Atlas, Taller, cuentos,
+   personajes y pausa. El teclado sigue existiendo en computadora,
+   pero ninguna instrucción lo menciona: todo se explica tocando.
+   ===================================================================== */
+const TouchFX={
+  bursts:[], lastT:0,
+  burst(x,y,color,n){
+    const now=performance.now()/1000;
+    for(let i=0;i<(n||16);i++){
+      const a=Math.random()*6.29, sp=60+Math.random()*190;
+      this.bursts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-70,
+        born:now,life:.75+Math.random()*.45,color:color||"#e8d29a",
+        r:2.4+Math.random()*3.4});
+    }
+  },
+  draw(){
+    if(!this.bursts.length&&!(state.mode==="playing"&&state.walkTarget!==null&&
+       state.walkTarget!==undefined)) return;
+    const vw=CameraController.viewW, vh=CameraController.viewH, cam=state.cam.x,
+          g=WORLD.ground, now=performance.now()/1000;
+    ctx.setTransform(DPR*W/vw,0,0,DPR*H/vh,0,0);
+    ctx.save(); ctx.translate(-cam,0);
+    if(state.mode==="playing"&&state.walkTarget!==null&&state.walkTarget!==undefined){
+      const p=.5+.5*Math.sin(now*6);
+      ctx.strokeStyle="rgba(232,210,154,"+(.55+.4*p)+")"; ctx.lineWidth=3;
+      ctx.beginPath();
+      ctx.ellipse(state.walkTarget,g+16,26+10*p,8+3*p,0,0,6.29); ctx.stroke();
+      ctx.fillStyle="rgba(232,210,154,.9)";
+      ctx.beginPath(); ctx.arc(state.walkTarget,g+16,3.4,0,6.29); ctx.fill();
+    }
+    this.bursts=this.bursts.filter(b=>now-b.born<b.life);
+    this.bursts.forEach(b=>{
+      const age=now-b.born, k=age/b.life;
+      const x=b.x+b.vx*age, y=b.y+b.vy*age+150*age*age;
+      ctx.globalAlpha=1-k; ctx.fillStyle=b.color;
+      ctx.beginPath(); ctx.arc(x,y,b.r*(1-k*.5),0,6.29); ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    ctx.restore();
+  }
+};
+function touchNote(freq){
+  try{ AudioController.init(); }catch(e){}
+  AudioController.tone(freq,.55,"sine",.07);
+  AudioController.tone(freq*2,.4,"sine",.028);
+}
+
+/* ---------- BUILD 011 · Lucecitas de cada tierra ---------- */
+function spot(x,note,name,line){ return {x,note,name,line}; }
+const LIVING_SPOTS={
+forest:[
+ spot(460,587.33,L("Luciérnagas que escriben","Fireflies that write","Vaga-lumes que escrevem","文字を書く蛍"),
+   L("Las luciérnagas dibujan una letra en el aire y se ríen bajito.",
+     "The fireflies draw a letter in the air and giggle softly.",
+     "Os vaga-lumes desenham uma letra no ar e riem baixinho.",
+     "蛍が空に文字を描いて、小さく笑っています。")),
+ spot(920,659.25,L("Tronco que canta","Singing trunk","Tronco que canta","歌う切り株"),
+   L("Pones la oreja en el tronco: guarda la lluvia de ayer. Tap, tap, tap.",
+     "You put your ear to the trunk: it keeps yesterday's rain. Tap, tap, tap.",
+     "Você encosta a orelha no tronco: ele guarda a chuva de ontem. Tap, tap, tap.",
+     "切り株に耳を近づけると、昨日の雨が聞こえます。ぽつ、ぽつ、ぽつ。")),
+ spot(2200,783.99,L("Hoja barquito","Leaf boat","Folha barquinho","葉っぱの船"),
+   L("Una hoja grande flota en un charco como un barquito de verdad.",
+     "A big leaf floats in a puddle like a real little boat.",
+     "Uma folha grande flutua numa poça como um barquinho de verdade.",
+     "大きな葉っぱが水たまりに、本物の船みたいに浮かんでいます。"))],
+library:[
+ spot(460,523.25,L("Escalera de libros","Book staircase","Escada de livros","本の階段"),
+   L("Los libros se apilan solos haciendo una escalera para alcanzar el cuento más alto.",
+     "The books stack themselves into stairs to reach the highest story.",
+     "Os livros se empilham sozinhos fazendo uma escada para alcançar a história mais alta.",
+     "本が自分で重なって、一番高いお話に届く階段を作っています。")),
+ spot(920,698.46,L("Taza de té tibia","Warm cup of tea","Xícara de chá morno","あたたかい紅茶"),
+   L("Una taza de té espera junto a un sillón. Huele a canela y a página nueva.",
+     "A cup of tea waits by an armchair. It smells of cinnamon and new pages.",
+     "Uma xícara de chá espera junto a uma poltrona. Cheira a canela e página nova.",
+     "紅茶が椅子のそばで待っています。シナモンと新しいページのにおい。")),
+ spot(2200,880,L("Ventana de papel","Paper window","Janela de papel","紙の窓"),
+   L("Por la ventana de papel se ve un mar de tinta con barquitos de letras.",
+     "Through the paper window you can see a sea of ink with little letter boats.",
+     "Pela janela de papel vê-se um mar de tinta com barquinhos de letras.",
+     "紙の窓から、文字の船が浮かぶインクの海が見えます。"))],
+castle:[
+ spot(460,587.33,L("Eco juguetón","Playful echo","Eco brincalhão","遊ぶこだま"),
+   L("Dices «hola» y el castillo responde «hola, hola, hola», cada vez más bajito.",
+     "You say “hello” and the castle answers “hello, hello, hello”, softer each time.",
+     "Você diz «olá» e o castelo responde «olá, olá, olá», cada vez mais baixinho.",
+     "「こんにちは」と言うと、お城が「こんにちは、こんにちは」と小さく返します。")),
+ spot(920,659.25,L("Escudo antiguo","Old shield","Escudo antigo","古い盾"),
+   L("El escudo tiene una luna pintada. Al tocarlo suena como una campanita.",
+     "The shield has a painted moon. When you tap it, it rings like a little bell.",
+     "O escudo tem uma lua pintada. Ao tocá-lo, soa como um sininho.",
+     "盾には月が描かれています。タップすると小さい鐘みたいに鳴ります。")),
+ spot(2200,1046.5,L("Ventana alta","High window","Janela alta","高い窓"),
+   L("Desde la ventana alta se ven las siete tierras dormidas en la niebla suave.",
+     "From the high window you can see the seven lands sleeping in soft fog.",
+     "Da janela alta veem-se as sete terras dormindo na névoa suave.",
+     "高い窓から、やさしい霧の中で眠る七つの土地が見えます。"))],
+market:[
+ spot(460,698.46,L("Frascos de luz","Jars of light","Potes de luz","光の瓶"),
+   L("Los frascos brillan en fila: amanecer, mediodía, atardecer y luna llena.",
+     "The jars glow in a row: dawn, midday, sunset and full moon.",
+     "Os potes brilham em fila: amanhecer, meio-dia, entardecer e lua cheia.",
+     "瓶が一列に光ります。夜明け、昼、夕方、満月。")),
+ spot(920,783.99,L("Té de luna","Moon tea","Chá de lua","月の紅茶"),
+   L("El té de luna sabe a menta y a noche tranquila. La taza se calienta sola.",
+     "Moon tea tastes of mint and quiet night. The cup warms itself.",
+     "O chá de lua tem gosto de hortelã e noite tranquila. A xícara se aquece sozinha.",
+     "月の紅茶はミントと静かな夜の味。カップが自分であたたかくなります。")),
+ spot(2200,880,L("Campanitas del puesto","Stall bells","Sininos da barraca","お店の鈴"),
+   L("Las campanitas del puesto suenan cuando pasa una bruja amable. Tilín, tilín.",
+     "The stall bells ring when a kind witch passes by. Ding, ding.",
+     "Os sininos da barraca soam quando passa uma bruxa gentil. Tilim, tilim.",
+     "やさしい魔女が通ると、お店の鈴が鳴ります。ちりん、ちりん。"))],
+lake:[
+ spot(460,523.25,L("Coro de ranas","Frog choir","Coro de sapos","かえるの合唱"),
+   L("Las ranas cantan bajito, cada una su nota, como un coro de agua.",
+     "The frogs sing softly, each with its own note, like a water choir.",
+     "Os sapos cantam baixinho, cada um sua nota, como um coro de água.",
+     "かえるがそれぞれの音で静かに歌います。水の合唱みたい。")),
+ spot(920,659.25,L("Reflejo de la luna","Moon reflection","Reflexo da lua","月の映り"),
+   L("Tocas el agua y la luna del lago se rompe en estrellitas que vuelven a juntarse.",
+     "You touch the water and the lake moon breaks into little stars that join again.",
+     "Você toca na água e a lua do lago se quebra em estrelinhas que se juntam de novo.",
+     "水にさわると、湖の月が小さい星に割れて、また集まります。")),
+ spot(2200,783.99,L("Piedras lisas","Smooth stones","Pedras lisas","つるつるの石"),
+   L("Las piedras de la orilla están lisas y tibias, perfectas para sentarse a mirar.",
+     "The shore stones are smooth and warm, perfect for sitting and looking.",
+     "As pedras da margem são lisas e mornas, perfeitas para sentar e olhar.",
+     "岸の石はつるつるであたたかく、座って見るのにぴったりです。"))],
+underground:[
+ spot(460,587.33,L("Cristal verde","Green crystal","Cristal verde","緑の水晶"),
+   L("El cristal verde canta una nota grave que te hace cosquillas en los pies.",
+     "The green crystal sings a low note that tickles your feet.",
+     "O cristal verde canta uma nota grave que faz cócegas nos pés.",
+     "緑の水晶が低い音を歌って、足がくすぐったくなります。")),
+ spot(920,698.46,L("Río escondido","Hidden river","Rio escondido","隠れた川"),
+   L("Bajo las piedras corre un río escondido que suena a caja musical.",
+     "Under the stones runs a hidden river that sounds like a music box.",
+     "Sob as pedras corre um rio escondido que soa como caixinha de música.",
+     "石の下に隠れた川が流れ、オルゴールみたいに聞こえます。")),
+ spot(2200,1046.5,L("Setas violeta","Violet mushrooms","Cogumelos violeta","紫のきのこ"),
+   L("Las setas violeta se encienden cuando les cuentas un secreto amable.",
+     "The violet mushrooms light up when you tell them a kind secret.",
+     "Os cogumelos violeta acendem quando você conta um segredo gentil.",
+     "やさしい秘密を話すと、紫のきのこが光ります。"))]
+};
+const LivingData={
+  lights:{},
+  reset(){ this.lights={}; },
+  has(id){ return !!this.lights[id]; },
+  countTerr(terr){ return (LIVING_SPOTS[terr]||[])
+    .filter((sp,i)=>this.lights[terr+":"+i]).length; },
+  total(){ return Object.keys(this.lights).filter(k=>this.lights[k]).length; },
+  collect(terr,i){
+    const id=terr+":"+i;
+    if(this.lights[id]) return false;
+    this.lights[id]=true; return true;
+  },
+  serialize(){ return {lights:Object.assign({},this.lights)}; },
+  apply(data){
+    this.reset();
+    if(data&&data.lights) Object.keys(LIVING_SPOTS).forEach(terr=>{
+      (LIVING_SPOTS[terr]||[]).forEach((sp,i)=>{
+        if(data.lights[terr+":"+i]) this.lights[terr+":"+i]=true; });
+    });
+  }
+};
+function livingSpotItem(terr,i){
+  const sp=LIVING_SPOTS[terr][i];
+  return { id:"spot:"+terr+":"+i, x:sp.x, kind:"spot", radius:112, bonus:7,
+    label:()=>loc(sp.name),
+    act(){
+      const isNew=LivingData.collect(terr,i);
+      touchNote(sp.note);
+      TouchFX.burst(sp.x,WORLD.ground-96,TERRITORIES[terr].accent,isNew?26:14);
+      const progress=isNew?loc(L(
+        " Lucecita {n} de 18."," Little light {n} of 18.",
+        " Luzinha {n} de 18."," 小さい光 {n}/18。"))
+        .split("{n}").join(LivingData.total()):"";
+      UIController.toast(loc(sp.name).toUpperCase(),loc(sp.line)+progress);
+    } };
+}
+
+/* ---------- BUILD 012 · La fiesta de las siete tierras ---------- */
+const Festival={
+  on:false, garlandX:2320,
+  friendXs:[1920,2060,2200,2440,2580,2720],
+  toggle(){
+    this.on=!this.on;
+    if(this.on){
+      [523.25,659.25,783.99,1046.5].forEach((f,i)=>
+        setTimeout(()=>touchNote(f),i*130));
+      TouchFX.burst(2320,WORLD.ground-330,"#e8a0b4",30);
+      TouchFX.burst(2060,WORLD.ground-300,"#a8c8e8",24);
+      TouchFX.burst(2580,WORLD.ground-300,"#9fc48a",24);
+      const n=LivingData.total();
+      UIController.toast(loc(L("LA FIESTA DE LAS SIETE TIERRAS",
+          "THE FESTIVAL OF THE SEVEN LANDS","A FESTA DAS SETE TERRAS",
+          "七つの土地のお祭り")).toUpperCase(),
+        loc(L("¡Los amigos de las siete tierras vinieron a la plaza! Tócalos para saludarlos y toca el cielo para hacer fuegos de colores. Lucecitas: {n} de 18.",
+          "The friends of the seven lands came to the square! Tap them to say hello and tap the sky for colorful fireworks. Little lights: {n} of 18.",
+          "Os amigos das sete terras vieram à praça! Toca neles para cumprimentar e toca no céu para fazer fogos coloridos. Luzinhas: {n} de 18.",
+          "七つの土地の友だちが広場に来たよ！タップしてあいさつして、空をタップすると色の花火が出るよ。小さい光：{n}/18。"))
+          .split("{n}").join(n));
+    } else {
+      AudioController.click();
+      UIController.toast(loc(L("LA FIESTA DESCANSA","THE FESTIVAL RESTS",
+          "A FESTA DESCANSA","お祭りはお休み")),
+        loc(L("Las guirnaldas se duermen y los amigos vuelven a sus tierras. Toca la guirnalda cuando quieras otra fiesta.",
+          "The garlands sleep and the friends go back to their lands. Tap the garland whenever you want another festival.",
+          "As guirlandas dormem e os amigos voltam às suas terras. Toca na guirlanda quando quiseres outra festa.",
+          "飾りが眠って、友だちは自分の土地へ戻ります。またお祭りがしたい時は飾りをタップしてね。")));
+    }
+    UIController.refreshPrompt();
+  },
+  garlandItem(){
+    return { id:"guirnalda-fiesta", x:this.garlandX, kind:"festival",
+      radius:116, bonus:9,
+      label:()=>loc(this.on
+        ? L("Apagar la fiesta","End the festival","Apagar a festa","お祭りを終わる")
+        : L("Encender la fiesta de las siete tierras",
+            "Start the Festival of the Seven Lands",
+            "Acender a festa das sete terras","七つの土地のお祭りを始める")),
+      act:()=>this.toggle() };
+  },
+  friendItem(terr,i){
+    const npc=TERR_NPCS[terr], d=TERRITORIES[terr].npc;
+    return { id:"fest:"+terr, x:this.friendXs[i], kind:"festival-friend",
+      radius:104, bonus:11,
+      label:()=>t("talkTo",{name:npc.name}),
+      act:()=>{
+        touchNote([587.33,659.25,698.46,783.99,880,1046.5][i%6]);
+        TouchFX.burst(this.friendXs[i],WORLD.ground-190,
+          TERRITORIES[terr].accent,18);
+        UIController.toast(npc.name.toUpperCase(),loc(d.greet),
+          {speaker:d.id});
+      } };
+  },
+  draw(){
+    if(state.scene!=="plaza") return;
+    const vw=CameraController.viewW, vh=CameraController.viewH, cam=state.cam.x,
+          g=WORLD.ground, now=performance.now()/1000;
+    ctx.setTransform(DPR*W/vw,0,0,DPR*H/vh,0,0);
+    ctx.save(); ctx.translate(-cam,0);
+    /* guirnalda siempre visible: así se descubre la fiesta tocándola */
+    const poles=this.on?[1860,2060,2260,2460,2660,2820]:[2240,2400];
+    poles.forEach(x=>{
+      ctx.strokeStyle="#2c2138"; ctx.lineWidth=7; ctx.lineCap="round";
+      ctx.beginPath(); ctx.moveTo(x,g); ctx.lineTo(x,g-292); ctx.stroke();
+      ctx.fillStyle="#c9a45c";
+      ctx.beginPath(); ctx.arc(x,g-300,6,0,6.29); ctx.fill();
+    });
+    const colors=["#e8a0b4","#a8c8e8","#9fc48a","#e8d29a","#c8a8e8","#f2b880"];
+    for(let s2=0;s2<poles.length-1;s2++){
+      const x1=poles[s2], x2=poles[s2+1], y=g-292, sag=64;
+      ctx.strokeStyle="rgba(239,227,200,.55)"; ctx.lineWidth=2.4;
+      ctx.beginPath(); ctx.moveTo(x1,y);
+      ctx.quadraticCurveTo((x1+x2)/2,y+sag*2,x2,y); ctx.stroke();
+      for(let i=1;i<8;i++){
+        const t2=i/8;
+        const bx=(1-t2)*(1-t2)*x1+2*(1-t2)*t2*(x1+x2)/2+t2*t2*x2;
+        const by=(1-t2)*(1-t2)*y+2*(1-t2)*t2*(y+sag*2)+t2*t2*y;
+        const c=colors[(s2*7+i)%colors.length];
+        if(this.on){
+          const glow=.65+.35*Math.sin(now*3+i*1.7+s2);
+          const gr=ctx.createRadialGradient(bx,by+12,2,bx,by+12,30*glow);
+          gr.addColorStop(0,c); gr.addColorStop(1,"rgba(0,0,0,0)");
+          ctx.globalAlpha=.5*glow; ctx.fillStyle=gr;
+          ctx.beginPath(); ctx.arc(bx,by+12,30*glow,0,6.29); ctx.fill();
+          ctx.globalAlpha=1;
+        }
+        ctx.fillStyle=this.on?c:"#5a4a63";
+        ctx.beginPath(); ctx.ellipse(bx,by+12,6,8.5,0,0,6.29); ctx.fill();
+        ctx.strokeStyle="rgba(20,14,28,.7)"; ctx.lineWidth=1.4; ctx.stroke();
+      }
+    }
+    if(this.on){
+      TERR_ORDER.slice(1).forEach((terr,i)=>{
+        const npc=TERR_NPCS[terr], fx=this.friendXs[i];
+        const e=Object.assign({},npc,{x:fx,moving:false,vx:0,
+          facing:state.morwen.x>=fx?-1:1,sitT:0,lieT:0,poseDY:0,
+          bobSeed:i*1.73});
+        drawFigure(ctx,e,npc.look,g+(i%2?14:-8),state.time);
+        if(Math.abs(fx-state.morwen.x)<190&&state.mode==="playing"){
+          ctx.save();
+          ctx.font="700 14px Cinzel, Georgia, serif"; ctx.textAlign="center";
+          const label=npc.name+" · "+loc(TERRITORIES[terr].name);
+          const w=ctx.measureText(label).width+22;
+          ctx.fillStyle="rgba(24,17,34,.82)";
+          rrC(ctx,fx-w/2,g-238*(npc.scale||1),w,26,13); ctx.fill();
+          ctx.strokeStyle="rgba(201,164,92,.5)"; ctx.lineWidth=1.4; ctx.stroke();
+          ctx.fillStyle="#e8d29a";
+          ctx.fillText(label,fx,g-238*(npc.scale||1)+18);
+          ctx.restore();
+        }
+      });
+    }
+    ctx.restore();
+  }
+};
+
+/* Interacciones nuevas: lucecitas, guirnalda y amigos de la fiesta */
+const _prevNearestTouch=InteractionController.nearest.bind(InteractionController);
+InteractionController.nearest=function(){
+  const base=_prevNearestTouch();
+  if(state.morwen.lying) return base;
+  const m=state.morwen, candidates=[];
+  if(LIVING_SPOTS[state.scene])
+    LIVING_SPOTS[state.scene].forEach((sp,i)=>{
+      if(Math.abs(sp.x-m.x)<112) candidates.push(livingSpotItem(state.scene,i));
+    });
+  if(state.scene==="plaza"){
+    if(Math.abs(Festival.garlandX-m.x)<116) candidates.push(Festival.garlandItem());
+    if(Festival.on) TERR_ORDER.slice(1).forEach((terr,i)=>{
+      if(Math.abs(Festival.friendXs[i]-m.x)<104)
+        candidates.push(Festival.friendItem(terr,i));
+    });
+  }
+  if(!candidates.length) return base;
+  candidates.sort((a,b)=>Math.abs(a.x-m.x)-Math.abs(b.x-m.x));
+  const best=candidates[0];
+  if(!base) return best;
+  return Math.abs(best.x-m.x)<=Math.abs(base.x-m.x)+6?best:base;
+};
+
+/* Dibujo: marcadores de lucecitas, fiesta y efectos de toque */
+const _prevDrawTouch=WorldRenderer.draw.bind(WorldRenderer);
+WorldRenderer.draw=function(){
+  _prevDrawTouch();
+  if(LIVING_SPOTS[state.scene]){
+    const vw=CameraController.viewW, vh=CameraController.viewH, cam=state.cam.x,
+          g=WORLD.ground, now=performance.now()/1000, terr=state.scene;
+    ctx.setTransform(DPR*W/vw,0,0,DPR*H/vh,0,0);
+    ctx.save(); ctx.translate(-cam,0);
+    LIVING_SPOTS[terr].forEach((sp,i)=>{
+      const got=LivingData.has(terr+":"+i);
+      const bob=REDUCED?0:Math.sin(now*2.2+i*2.1)*7;
+      const y=g-104+bob, c=TERRITORIES[terr].accent;
+      ctx.strokeStyle=got?"rgba(232,210,154,.5)":"rgba(239,227,200,.4)";
+      ctx.lineWidth=2; ctx.setLineDash([3,7]);
+      ctx.beginPath(); ctx.moveTo(sp.x,y+18); ctx.lineTo(sp.x,g+8); ctx.stroke();
+      ctx.setLineDash([]);
+      if(!got&&!REDUCED){
+        const p=.5+.5*Math.sin(now*3.4+i*2);
+        ctx.strokeStyle=c; ctx.globalAlpha=.35+.45*p; ctx.lineWidth=2.6;
+        ctx.beginPath(); ctx.arc(sp.x,y,20+7*p,0,6.29); ctx.stroke();
+        ctx.globalAlpha=1;
+      }
+      ctx.save(); ctx.translate(sp.x,y); ctx.rotate(Math.PI/4);
+      ctx.fillStyle=got?"#e8d29a":"rgba(24,17,34,.72)";
+      ctx.strokeStyle=got?"#fff3d6":c; ctx.lineWidth=2.6;
+      const r=got?11:13;
+      ctx.beginPath(); ctx.rect(-r,-r,r*2,r*2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+      if(got){
+        ctx.fillStyle="#7a2233"; ctx.font="700 15px Georgia, serif";
+        ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillText("✦",sp.x,y+1);
+      }
+    });
+    ctx.restore();
+  }
+  Festival.draw();
+  TouchFX.draw();
+};
+
+/* ---------- BUILD 010 · TouchWorld: todo se toca ---------- */
+const TouchWorld={
+  downInfo:null, lastTap:{time:0,wx:0},
+  point(e){
+    const r=canvas.getBoundingClientRect();
+    return { wx:(e.clientX-r.left)/r.width*CameraController.viewW+state.cam.x,
+             wy:(e.clientY-r.top)/r.height*CameraController.viewH,
+             cx:e.clientX, cy:e.clientY };
+  },
+  ripple(cx,cy){
+    if(cx===undefined) return;
+    const d=document.createElement("div");
+    d.className="tap-ripple"; d.style.left=cx+"px"; d.style.top=cy+"px";
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),700);
+  },
+  onMorwen(wx,wy){
+    const m=state.morwen, g=WORLD.ground;
+    return Math.abs(wx-m.x)<62&&wy>g-238&&wy<g+42;
+  },
+  tappedItem(wx){
+    const m=state.morwen;
+    if(m.lying||m.sitting) return null;
+    const B=sceneBounds(), savedX=m.x;
+    m.x=clamp(wx,B.minX,B.maxX);
+    let item=null;
+    try{ item=InteractionController.nearest(); }catch(err){ item=null; }
+    m.x=savedX;
+    if(!item||["place","stand","wake"].includes(item.kind)) return null;
+    if(Math.abs(item.x-wx)>178) return null;
+    return item;
+  },
+  goInteract(item,run){
+    const m=state.morwen, current=InteractionController.nearest();
+    state.pendingPlace=null; state.pendingSit=false;
+    if(current&&current.id===item.id){
+      state.walkTarget=null; Input.touchRun=false;
+      InteractionController.trigger();
+      return;
+    }
+    const B=sceneBounds();
+    state.walkTarget=clamp(item.x,B.minX,B.maxX);
+    state.pendingInteract={id:item.id,x:item.x,until:performance.now()+16000};
+    Input.touchRun=!!run||Math.abs(item.x-m.x)>620;
+  },
+  walkTo(wx,run){
+    const m=state.morwen, B=sceneBounds();
+    if(m.sitting||m.lying) standUp();
+    state.pendingInteract=null; state.pendingPlace=null; state.pendingSit=false;
+    state.walkTarget=clamp(wx,B.minX,B.maxX);
+    Input.touchRun=!!run||Math.abs(state.walkTarget-m.x)>620;
+  },
+  placeAt(walkX,placeX){
+    const m=state.morwen, B=sceneBounds();
+    state.pendingInteract=null; state.pendingSit=false;
+    if(Math.abs(m.x-walkX)<76){
+      if(Math.abs(placeX-m.x)>10) m.facing=placeX>m.x?1:-1;
+      state.walkTarget=null; Input.touchRun=false;
+      placeCarried(placeX);
+      return;
+    }
+    state.walkTarget=clamp(walkX,B.minX,B.maxX);
+    state.pendingPlace={x:placeX,until:performance.now()+16000};
+    Input.touchRun=Math.abs(walkX-m.x)>620;
+  },
+  tap(wx,wy,cx,cy){
+    if(state.mode!=="playing") return;
+    const m=state.morwen, g=WORLD.ground, now=performance.now();
+    this.ripple(cx,cy);
+    try{ AudioController.init(); }catch(e){}
+    const dbl=now-this.lastTap.time<390&&Math.abs(wx-this.lastTap.wx)<120;
+    this.lastTap={time:dbl?0:now,wx};
+    /* Tocar a Morwen: hablar con ella (o despertarla/levantarla) */
+    if(this.onMorwen(wx,wy)&&wy<g-34){
+      state.walkTarget=null; state.pendingInteract=null;
+      state.pendingPlace=null; state.pendingSit=false; Input.touchRun=false;
+      if(m.lying){ standUp(); AudioController.click();
+        UIController.toast(t("restTitle"),t("wakeText")); }
+      else if(m.sitting){ standUp(); AudioController.click();
+        UIController.toast(Characters.active().name.toUpperCase(),t("standText")); }
+      else TalkUI.open("playing");
+      UIController.refreshPrompt();
+      return;
+    }
+    /* Tocar el cielo de la fiesta: fuegos de colores */
+    if(Festival.on&&state.scene==="plaza"&&wy<g-262){
+      const colors=["#e8a0b4","#a8c8e8","#9fc48a","#e8d29a","#c8a8e8"];
+      TouchFX.burst(wx,wy,colors[(Math.random()*colors.length)|0],30);
+      touchNote([783.99,880,1046.5,1318.5][(Math.random()*4)|0]);
+      return;
+    }
+    if(m.sitting||m.lying) standUp();
+    const item=this.tappedItem(wx);
+    /* Llevando algo en la habitación: tocar el suelo o un mueble lo coloca */
+    if(state.carrying&&state.scene==="room"){
+      if(item&&item.kind==="pickup"){ this.goInteract(item,dbl); return; }
+      if(item&&item.id.indexOf("obj:")===0){
+        const o=WorldData.objects.find(ob=>"obj:"+ob.id===item.id);
+        if(o&&(o.type in SURFACES)){ this.placeAt(o.x,wx); return; }
+      }
+      /* Rincones de Hollow Days (cocina, closet, gato, mesa de té):
+         llevando algo, tocarlos lo coloca justo ahí */
+      if(item&&item.id.indexOf("hollow-")===0){ this.placeAt(wx,wx); return; }
+      if(item){ this.goInteract(item,dbl); return; }
+      this.placeAt(wx,wx);
+      return;
+    }
+    if(item){ this.goInteract(item,dbl); return; }
+    this.walkTo(wx,dbl);
+  },
+  longPress(wx,wy,cx,cy){
+    if(state.mode!=="playing") return;
+    this.ripple(cx,cy);
+    if(this.onMorwen(wx,wy)){ toggleSit(); return; }
+    this.walkTo(wx,false);
+    state.pendingSit=true;
+  },
+  down(e){
+    if(state.mode!=="playing") return;
+    e.preventDefault();
+    try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+    const p=this.point(e);
+    const info={id:e.pointerId,x:e.clientX,y:e.clientY,wx:p.wx,wy:p.wy,
+      time:performance.now(),moved:false,longFired:false,timer:null};
+    info.timer=setTimeout(()=>{
+      if(this.downInfo===info&&!info.moved){
+        info.longFired=true;
+        this.longPress(info.wx,info.wy,e.clientX,e.clientY);
+      }
+    },540);
+    this.downInfo=info;
+  },
+  move(e){
+    const info=this.downInfo;
+    if(!info||e.pointerId!==info.id||state.mode!=="playing") return;
+    const p=this.point(e);
+    if(Math.hypot(e.clientX-info.x,e.clientY-info.y)>16){
+      if(!info.moved){ info.moved=true; clearTimeout(info.timer); }
+      /* Arrastrar: Morwen sigue tu dedo, como en Toca Boca */
+      const m=state.morwen;
+      if(m.sitting||m.lying) standUp();
+      state.pendingInteract=null; state.pendingPlace=null; state.pendingSit=false;
+      const B=sceneBounds();
+      state.walkTarget=clamp(p.wx,B.minX,B.maxX);
+      Input.touchRun=Math.abs(p.wx-m.x)>320;
+    }
+  },
+  up(e){
+    const info=this.downInfo;
+    if(!info||e.pointerId!==info.id) return;
+    clearTimeout(info.timer);
+    this.downInfo=null;
+    if(state.mode!=="playing") return;
+    if(info.moved||info.longFired) return;
+    const p=this.point(e);
+    this.tap(p.wx,p.wy,e.clientX,e.clientY);
+  },
+  cancel(e){
+    const info=this.downInfo;
+    if(info&&e.pointerId===info.id){
+      clearTimeout(info.timer); this.downInfo=null;
+    }
+  }
+};
+/* Al llegar: colocar lo que lleva, sentarse, y seguir a quien se mueve */
+const _prevCharUpdateTouch=CharacterController.update.bind(CharacterController);
+CharacterController.update=function(dt){
+  const p=state.pendingInteract;
+  if(p&&state.mode==="playing"){
+    let tx=null;
+    if(p.id==="gato") tx=state.cat.x;
+    else if(p.id.indexOf("npc:")===0){
+      const id=p.id.slice(4);
+      const npc=NPCS.find(n=>n.id===id)||
+        Object.values(TERR_NPCS).find(n=>n.id===id);
+      if(npc) tx=npc.x;
+    }
+    if(tx!==null&&Math.abs(tx-state.morwen.x)>54){
+      const B=sceneBounds();
+      state.walkTarget=clamp(tx,B.minX,B.maxX);
+      p.x=tx; p.until=performance.now()+16000;
+    }
+  }
+  _prevCharUpdateTouch(dt);
+  if(state.mode!=="playing"){
+    state.pendingPlace=null; state.pendingSit=false; Input.touchRun=false;
+    return;
+  }
+  if(state.walkTarget===null||state.walkTarget===undefined){
+    Input.touchRun=false;
+    if(state.pendingPlace){
+      const place=state.pendingPlace; state.pendingPlace=null;
+      if(performance.now()<=place.until&&state.carrying&&state.scene==="room")
+        placeCarried(place.x);
+    } else if(state.pendingSit){
+      state.pendingSit=false;
+      if(!state.morwen.sitting&&!state.morwen.lying) toggleSit();
+    }
+  }
+};
+
+/* Atlas: progreso de lucecitas en el mapa y el registro */
+const _prevAtlasRenderTouch=AtlasUI.render.bind(AtlasUI);
+AtlasUI.render=function(){
+  _prevAtlasRenderTouch();
+  $("atlasProgress").textContent+=" · ✦ "+LivingData.total()+"/18";
+  const reg=$("registryList");
+  TERR_ORDER.forEach((id,i)=>{
+    const el=reg.children[i];
+    if(el&&LIVING_SPOTS[id])
+      el.textContent+=" · ✦ "+LivingData.countTerr(id)+"/3";
+  });
+};
+
+/* Guardado v5: lucecitas y fiesta viajan en el archivo; v1-v4 cargan */
+const _prevSerializeTouch=SaveController.serialize.bind(SaveController);
+const _prevApplyTouch=SaveController.apply.bind(SaveController);
+SaveController.serialize=function(){
+  const data=_prevSerializeTouch();
+  data.build="012"; data.version=5;
+  data.living=LivingData.serialize();
+  data.festival={on:!!Festival.on};
+  return data;
+};
+SaveController.apply=function(data){
+  _prevApplyTouch(data);
+  LivingData.apply(data.living);
+  Festival.on=!!(data.festival&&data.festival.on);
+  TERR_ORDER.forEach(id=>AtlasData.unlocked[id]=true);
+  UIController.refreshPrompt();
+};
+
+/* QA de las Fases 10, 11 y 12 sobre la QA integral */
+const _prevRunQATouch=runQA;
+runQA=function(){
+  const R=_prevRunQATouch();
+  const R2=[];
+  const test=(phase,name,fn)=>{ try{ const d=fn();
+      R2.push({phase,name,pass:d!==false,
+        detail:typeof d==="string"?d:""}); }
+    catch(err){ R2.push({phase,name,pass:false,
+      detail:String(err&&err.message||err)}); } };
+  const m=state.morwen;
+  const saved={mode:state.mode,scene:state.scene,x:m.x,facing:m.facing,
+    carrying:state.carrying,objects:WorldData.objects.slice(),
+    lights:Object.assign({},LivingData.lights),festival:Festival.on,
+    walk:state.walkTarget,pending:state.pendingInteract};
+  try{
+    const P10="FASE 10 · HOLLOW DAYS · THE TOUCH OF WONDER (BUILD 010)";
+    test(P10,"Sin botones en el mundo ni letra F que buscar",()=>{
+      const noBtns=!$("touch")&&!$("btnLeft")&&!$("btnRight")&&
+        !$("btnAction")&&!$("btnSit")&&!$("btnRun")&&!$("btnTalkFloat");
+      const hand=document.querySelector("#prompt .key").textContent;
+      const texts=[t("carrying",{name:"x"}),t("pickedText",{name:"x"}),
+        t("welcomeText"),t("bagEmpty")].join(" ");
+      return noBtns&&hand.includes("👆")&&
+        !/Pulsa F|Press F|Aperte F|botones táctiles|touch buttons/i.test(texts)
+        ?"solo menú ☰ en la esquina; todo lo demás se toca":false; });
+    test(P10,"Los 7 mundos del Atlas abiertos y jugables tocando el mapa",()=>{
+      AtlasData.reset();
+      const open=TERR_ORDER.every(id=>AtlasData.isUnlocked(id));
+      const visited=TERR_ORDER.slice(1).every(id=>
+        TravelAnchor.travel(id,{silent:true})&&state.scene===id&&
+        !!TERR_NPCS[id]&&!!LIVING_SPOTS[id]);
+      TravelAnchor.travel("hollowmere",{silent:true});
+      return open&&visited?"7 de 7: plaza, bosque, biblioteca, castillo, mercado, lago y reino":false; });
+    test(P10,"Tocar el suelo camina; tocar dos veces corre",()=>{
+      TravelAnchor.travel("forest",{silent:true});
+      UIController.setMode("playing"); standUp();
+      m.x=1400; m.vx=0; state.walkTarget=null; Input.touchRun=false;
+      TouchWorld.lastTap={time:0,wx:0};
+      TouchWorld.tap(1750,WORLD.ground-10);
+      const walks=state.walkTarget===1750&&!Input.touchRun;
+      TouchWorld.tap(1750,WORLD.ground-10);
+      const runs=Input.touchRun===true;
+      for(let i=0;i<160&&state.walkTarget!==null;i++)
+        CharacterController.update(.05);
+      return walks&&runs&&Math.abs(m.x-1750)<8
+        ?"llegó corriendo al punto tocado":false; });
+    test(P10,"Tocar a Morwen abre «Hablar con Morwen» (sin botón flotante)",()=>{
+      state.scene="plaza"; UIController.setMode("playing"); standUp();
+      m.x=716; m.vx=0;
+      TouchWorld.tap(m.x,WORLD.ground-120);
+      const opened=state.mode==="talk"&&!$("talk").hidden;
+      TalkUI.close(); Voice.stop();
+      return opened&&state.mode==="playing"?"se toca a ella, no un botón":false; });
+    test(P10,"Llevando algo, tocar el suelo lo coloca justo ahí (sin F)",()=>{
+      state.scene="room"; UIController.setMode("playing"); standUp();
+      m.x=420; m.vx=0; CameraController.snap();
+      state.carrying=makeObject("peluche",0,0);
+      const heldId=state.carrying.id;
+      TouchWorld.tap(880,WORLD.ground-10);
+      const pending=!!state.pendingPlace;
+      for(let i=0;i<220&&(state.pendingPlace||state.walkTarget!==null);i++)
+        CharacterController.update(.05);
+      const placed=!state.carrying&&
+        WorldData.objects.some(o=>o.id===heldId&&Math.abs(o.x-880)<70);
+      return pending&&placed?"caminó y lo colocó en el punto tocado":false; });
+    const P11="FASE 11 · THE LIVING LANDS (BUILD 011)";
+    test(P11,"18 lucecitas: 3 por tierra, nombre y texto en 4 idiomas",()=>{
+      const terrs=Object.keys(LIVING_SPOTS);
+      return terrs.length===6&&terrs.every(id=>
+        LIVING_SPOTS[id].length===3&&LIVING_SPOTS[id].every(sp=>
+          LANGS.every(l=>sp.name[l]&&sp.line[l])))
+        ?"bosque, biblioteca, castillo, mercado, lago y reino × 3":false; });
+    test(P11,"Tocar una lucecita la descubre y suena su nota",()=>{
+      LivingData.reset();
+      TravelAnchor.travel("forest",{silent:true});
+      UIController.setMode("playing"); standUp();
+      m.x=LIVING_SPOTS.forest[0].x; m.vx=0;
+      const item=InteractionController.nearest();
+      const isSpot=item&&item.id==="spot:forest:0";
+      if(item) item.act();
+      Voice.stop();
+      const again=LivingData.collect("forest",0);
+      return isSpot&&LivingData.total()===1&&again===false
+        ?"lucecita 1 de 18, sin duplicar":false; });
+    test(P11,"Lucecitas y fiesta viajan en el archivo de partida v5",()=>{
+      LivingData.reset(); LivingData.collect("lake",2);
+      Festival.on=true;
+      const data=SaveController.serialize();
+      LivingData.reset(); Festival.on=false;
+      SaveController.apply(JSON.parse(JSON.stringify(data)));
+      return data.build==="012"&&data.version===5&&
+        LivingData.has("lake:2")&&Festival.on
+        ?"guardado v5 compatible con v1-v4":false; });
+    const P12="FASE 12 · THE FESTIVAL OF THE SEVEN LANDS (BUILD 012)";
+    test(P12,"Tocar la guirnalda enciende la fiesta con los 6 amigos",()=>{
+      Festival.on=false;
+      state.scene="plaza"; UIController.setMode("playing"); standUp();
+      m.x=Festival.garlandX; m.vx=0;
+      const item=InteractionController.nearest();
+      const isGarland=item&&item.id==="guirnalda-fiesta";
+      if(item) item.act();
+      Voice.stop();
+      const friends=TERR_ORDER.slice(1).every((terr,i)=>
+        Festival.friendItem(terr,i).id==="fest:"+terr);
+      WorldRenderer.draw();
+      return isGarland&&Festival.on&&friends
+        ?"Bruna, Sibila, Guardia Eco, Madame Tila, Remo y Princesa Geoda en la plaza":false; });
+    test(P12,"Tocar a un amigo de la fiesta lo saluda con su voz",()=>{
+      Festival.on=true;
+      state.scene="plaza"; UIController.setMode("playing"); standUp();
+      m.x=Festival.friendXs[0]; m.vx=0;
+      const item=InteractionController.nearest();
+      const isFriend=item&&item.id==="fest:forest";
+      if(item) item.act();
+      const greeted=$("toastTitle").textContent.includes("BRUNA");
+      Voice.stop();
+      return isFriend&&greeted?"saludo de Bruna en la plaza":false; });
+    test(P12,"Tocar el cielo de la fiesta hace fuegos de colores",()=>{
+      Festival.on=true;
+      state.scene="plaza"; UIController.setMode("playing"); standUp();
+      const before=TouchFX.bursts.length;
+      TouchWorld.tap(2320,WORLD.ground-380);
+      return TouchFX.bursts.length>before
+        ?TouchFX.bursts.length+" chispas en el cielo":false; });
+  } finally {
+    TalkUI.close&&state.mode==="talk"&&TalkUI.close();
+    Voice.stop();
+    LivingData.lights=saved.lights;
+    Festival.on=saved.festival;
+    WorldData.objects=saved.objects;
+    state.carrying=saved.carrying;
+    state.scene=saved.scene; m.x=saved.x; m.facing=saved.facing; m.vx=0;
+    standUp();
+    state.walkTarget=saved.walk; state.pendingInteract=saved.pending;
+    state.pendingPlace=null; state.pendingSit=false; Input.touchRun=false;
+    CameraController.snap();
+    $("toast").classList.remove("show");
+    UIController.setMode(["menu","playing","paused","qa","bag"].includes(saved.mode)
+      ?saved.mode:"playing");
+    updateTerritory(); updateCarryChip();
+  }
+  return R.concat(R2);
+};
+
+
+
+/* =====================================================================
+   BUILD 010 — HOLLOW DAYS · La vida diaria de Hollowmere (Aiwaz)
+   Casa, cocina, jardín, gato, closet y vida social, todo touch-first
+   como en Toca Boca: sin F, sin botones, se toca cada rincón.
+   · Cocina (habitación): toca la olla para cocinar; tócala otra vez
+     para comer o compartir con tu visita.
+   · Jardín (plaza, junto a la casa): toca la tierra para plantar,
+     regar, ver la flor y cosecharla.
+   · Gato (habitación): toca su cuenco y su ovillo para darle de
+     comer, jugar y acariciarlo.
+   · Closet (habitación): tócalo para cambiar el conjunto de tu
+     personaje; con Morwen abre Personajes (su identidad no se toca).
+   · Social (mesa de té): toca la mesa para invitar a un amigo de
+     las siete tierras, conversar y compartir la comida.
+   Después, Fases 11 y 12: mundos del Atlas activos y touch
+   (lucecitas de cada tierra y la fiesta de las siete tierras).
+   ===================================================================== */
+const HollowDays={
+  garden:0,            /* 0 tierra · 1 semilla · 2 brote · 3 flor */
+  dish:false, cooked:0, harvested:0, catCare:0, visits:0,
+  visiting:null,       /* {terr, step} amigo en la mesa de té */
+  outfit:0,
+  reset(){ this.garden=0; this.dish=false; this.cooked=0;
+    this.harvested=0; this.catCare=0; this.visits=0;
+    this.visiting=null; this.outfit=0; },
+  serialize(){ return {garden:this.garden,dish:this.dish,cooked:this.cooked,
+    harvested:this.harvested,catCare:this.catCare,visits:this.visits,
+    outfit:this.outfit}; },
+  apply(data){
+    this.reset();
+    if(!data) return;
+    this.garden=clamp(+data.garden||0,0,3);
+    this.dish=!!data.dish;
+    this.cooked=clamp(+data.cooked||0,0,9999);
+    this.harvested=clamp(+data.harvested||0,0,9999);
+    this.catCare=clamp(+data.catCare||0,0,9999);
+    this.visits=clamp(+data.visits||0,0,9999);
+    this.outfit=clamp(+data.outfit||0,0,99);
+  },
+  kitchenItem(){
+    return { id:"hollow-cocina", x:880, kind:"kitchen", radius:112, bonus:8,
+      label:()=>loc(this.dish
+        ? L("Comer la sopa de luna","Eat the moon soup","Comer a sopa de lua","月のスープを食べる")
+        : L("Cocinar en la cocina","Cook in the kitchen","Cozinhar na cozinha","台所で料理する")),
+      act:()=>{
+        if(!this.dish){
+          this.dish=true; this.cooked++;
+          touchNote(659.25);
+          TouchFX.burst(880,WORLD.ground-128,"#f2b880",22);
+          UIController.toast(loc(L("COCINA","KITCHEN","COZINHA","台所")),
+            loc(L("La olla burbujea: sopa de luna con hierbas del jardín. Tócala otra vez para comerla o compártela con tu visita en la mesa de té.",
+              "The pot bubbles: moon soup with garden herbs. Tap it again to eat it, or share it with your guest at the tea table.",
+              "A panela borbulha: sopa de lua com ervas do jardim. Toca nela outra vez para comer ou partilha com a visita na mesa de chá.",
+              "鍋がぷくぷくしています。庭のハーブ入りの月のスープ。もう一度タップすると食べられるよ。お客さんと分けてもいいよ。")));
+        } else {
+          this.dish=false;
+          touchNote(880);
+          TouchFX.burst(state.morwen.x,WORLD.ground-170,"#e8a0b4",18);
+          UIController.toast(loc(L("COCINA","KITCHEN","COZINHA","台所")),
+            loc(this.visiting
+              ? L("Compartes la sopa de luna con tu visita. Sabe a casa y a amistad.",
+                  "You share the moon soup with your guest. It tastes like home and friendship.",
+                  "Partilhas a sopa de lua com a visita. Sabe a casa e a amizade.",
+                  "月のスープをお客さんと分けました。家と友情の味がします。")
+              : L("La sopa de luna está tibia y rica. Morwen sonríe con la panza contenta.",
+                  "The moon soup is warm and tasty. Morwen smiles with a happy belly.",
+                  "A sopa de lua está morna e gostosa. A Morwen sorri com a barriga contente.",
+                  "月のスープはあたたかくておいしいです。モルウェンはおなか満足で笑っています。")));
+        }
+        UIController.refreshPrompt();
+      } };
+  },
+  gardenItem(){
+    const labels=[
+      L("Plantar una semilla en el jardín","Plant a seed in the garden","Plantar uma semente no jardim","庭に種をまく"),
+      L("Regar la semilla","Water the seed","Regar a semente","種に水をあげる"),
+      L("Regar el brote","Water the sprout","Regar o broto","芽に水をあげる"),
+      L("Cosechar la flor del jardín","Harvest the garden flower","Colher a flor do jardim","庭の花を摘む")];
+    return { id:"hollow-jardin", x:300, kind:"garden", radius:112, bonus:8,
+      label:()=>loc(labels[this.garden]),
+      act:()=>{
+        const stage=this.garden;
+        if(stage===0){ this.garden=1; touchNote(587.33);
+          TouchFX.burst(300,WORLD.ground-30,"#9fc48a",16);
+          UIController.toast(loc(L("JARDÍN","GARDEN","JARDIM","庭")),
+            loc(L("Plantas una semilla de luna en la tierra suave. Tócala para regarla.",
+              "You plant a moon seed in the soft soil. Tap it to water it.",
+              "Plantas uma semente de lua na terra suave. Toca nela para regar.",
+              "やわらかい土に月の種をまきました。タップして水をあげてね。"))); }
+        else if(stage===1){ this.garden=2; touchNote(659.25);
+          TouchFX.burst(300,WORLD.ground-60,"#a8c8e8",18);
+          UIController.toast(loc(L("JARDÍN","GARDEN","JARDIM","庭")),
+            loc(L("¡Un brote verde asoma! La semilla despertó. Riégalo otra vez.",
+              "A green sprout peeks out! The seed woke up. Water it again.",
+              "Um broto verde aparece! A semente acordou. Rega outra vez.",
+              "緑の芽が出ました！種が目覚めました。もう一度水をあげてね。"))); }
+        else if(stage===2){ this.garden=3; touchNote(783.99);
+          TouchFX.burst(300,WORLD.ground-110,"#e8a0b4",26);
+          UIController.toast(loc(L("JARDÍN","GARDEN","JARDIM","庭")),
+            loc(L("¡Una flor de luna se abrió en el jardín! Tócala para cosecharla.",
+              "A moon flower opened in the garden! Tap it to harvest it.",
+              "Uma flor de lua abriu no jardim! Toca nela para colher.",
+              "庭に月の花が咲きました！タップして摘んでね。"))); }
+        else { this.garden=0; this.harvested++; touchNote(1046.5);
+          TouchFX.burst(300,WORLD.ground-110,"#e8d29a",24);
+          UIController.toast(loc(L("JARDÍN","GARDEN","JARDIM","庭")),
+            loc(L("Cosechas la flor de luna y la guardas para la cocina y la mesa de té. La tierra queda lista para otra semilla.",
+              "You harvest the moon flower and keep it for the kitchen and the tea table. The soil is ready for another seed.",
+              "Colhes a flor de lua e guardas para a cozinha e a mesa de chá. A terra fica pronta para outra semente.",
+              "月の花を摘んで、台所とお茶のテーブルのためにしまいました。土は次の種の準備ができています。"))); }
+        UIController.refreshPrompt();
+      } };
+  },
+  catItem(){
+    return { id:"hollow-gato", x:1060, kind:"cat-care", radius:104, bonus:8,
+      label:()=>loc(L("Cuidar al gato: cuenco y ovillo",
+        "Care for the cat: bowl and yarn","Cuidar do gato: tigela e novelo",
+        "ねこのお世話：お皿と毛糸")),
+      act:()=>{
+        const step=this.catCare%3; this.catCare++;
+        state.cat.x=1018; state.cat.vx=0;
+        state.cat.facing=1; state.cat.sit=1;
+        AudioController.init(); AudioController.meow();
+        TouchFX.burst(1040,WORLD.ground-70,"#e8a0b4",16);
+        const lines=[
+          L("Le sirves leche tibia en su cuenco. El gato come contento y te mira con ojos de luna.",
+            "You serve warm milk in his bowl. The cat eats happily and looks at you with moon eyes.",
+            "Serves leite morno na tigela. O gato come contente e olha para ti com olhos de lua.",
+            "お皿にあたたかいミルクを入れました。ねこはうれしく食べて、月の目で見ています。"),
+          L("El ovillo rueda y el gato lo caza de un salto. ¡Qué cazador tan serio!",
+            "The yarn ball rolls and the cat catches it with a jump. What a serious hunter!",
+            "O novelo rola e o gato caça-o de um salto. Que caçador tão sério!",
+            "毛糸が転がって、ねこが跳んで捕まえました。真剣なハンターだね！"),
+          L("Lo acaricias despacito. El gato ronronea como una cajita musical.",
+            "You pet him slowly. The cat purrs like a music box.",
+            "Acaricias devagarinho. O gato ronrona como uma caixinha de música.",
+            "ゆっくりなでました。ねこはオルゴールみたいに喉を鳴らしています。")];
+        UIController.toast(t("catTitle"),loc(lines[step]),{delay:650});
+      } };
+  },
+  outfits:[
+    {name:L("conjunto del bosque","forest outfit","conjunto da floresta","森の服"),
+     coat:"#41513a",dress:"#5d3d2e"},
+    {name:L("conjunto de la luna","moon outfit","conjunto da lua","月の服"),
+     coat:"#33415e",dress:"#24344a"},
+    {name:L("conjunto del mercado","market outfit","conjunto do mercado","市場の服"),
+     coat:"#93304a",dress:"#33253d"},
+    {name:L("conjunto del reino","kingdom outfit","conjunto do reino","王国の服"),
+     coat:"#5d3d6e",dress:"#4a2c5e"},
+    {name:L("conjunto de la biblioteca","library outfit","conjunto da biblioteca","図書館の服"),
+     coat:"#2e4a5e",dress:"#2b2138"}],
+  cycleOutfit(char){
+    this.outfit=(this.outfit+1)%this.outfits.length;
+    const o=this.outfits[this.outfit];
+    char.coatColor=o.coat; char.dressColor=o.dress;
+    return o;
+  },
+  closetItem(){
+    return { id:"hollow-closet", x:250, kind:"closet", radius:104, bonus:8,
+      label:()=>loc(L("Abrir el closet","Open the closet","Abrir o closet","クローゼットを開ける")),
+      act:()=>{
+        const char=Characters.active();
+        touchNote(698.46);
+        TouchFX.burst(250,WORLD.ground-170,"#c8a8e8",18);
+        if(char.locked){
+          /* Morwen es intocable: el closet abre Personajes para crear
+             y vestir a quien tú quieras, sin cambiarla a ella. */
+          CreatorUI.open("playing");
+          return;
+        }
+        const o=this.cycleOutfit(char);
+        UIController.toast(loc(L("CLOSET","CLOSET","CLOSET","クローゼット")),
+          loc(L("«{name}» se prueba el {outfit}. Toca el closet otra vez para cambiar.",
+            "“{name}” tries on the {outfit}. Tap the closet again to change.",
+            "«{name}» experimenta o {outfit}. Toca no closet outra vez para mudar.",
+            "「{name}」が{outfit}を着てみました。もう一度クローゼットをタップすると変わるよ。"))
+            .split("{name}").join(char.name)
+            .split("{outfit}").join(loc(o.name)));
+      } };
+  },
+  socialItem(){
+    return { id:"hollow-social", x:800, kind:"social", radius:104, bonus:8,
+      label:()=>loc(this.visiting
+        ? L("Conversar en la mesa de té","Chat at the tea table","Conversar na mesa de chá","お茶のテーブルで話す")
+        : L("Invitar a un amigo a la mesa de té","Invite a friend to the tea table",
+            "Convidar um amigo para a mesa de chá","友だちをお茶のテーブルに招く")),
+      act:()=>{
+        if(!this.visiting){
+          const terr=TERR_ORDER[1+(this.visits%6)];
+          this.visiting={terr,step:0}; this.visits++;
+          const npc=TERR_NPCS[terr], d=TERRITORIES[terr].npc;
+          touchNote(783.99);
+          TouchFX.burst(852,WORLD.ground-190,TERRITORIES[terr].accent,20);
+          UIController.toast(npc.name.toUpperCase(),
+            loc(L("¡{name} vino de visita a la casa de Morwen! ","{name} came to visit Morwen's house! ",
+                  "{name} veio visitar a casa da Morwen! ","{name}がモルウェンの家に遊びに来たよ！"))
+              .split("{name}").join(npc.name)+loc(d.greet),
+            {speaker:d.id});
+        } else {
+          const terr=this.visiting.terr, npc=TERR_NPCS[terr],
+                d=TERRITORIES[terr].npc;
+          this.visiting.step++;
+          touchNote(880);
+          if(this.visiting.step===1){
+            UIController.toast(npc.name.toUpperCase(),
+              loc(d.question)+" "+loc(d.answer),{speaker:d.id});
+          } else {
+            const fin=loc(d.fin);
+            this.visiting=null;
+            TouchFX.burst(852,WORLD.ground-190,TERRITORIES[terr].accent,16);
+            UIController.toast(npc.name.toUpperCase(),fin,{speaker:d.id});
+          }
+        }
+        UIController.refreshPrompt();
+      } };
+  },
+  candidates(){
+    const m=state.morwen, out=[];
+    if(state.scene==="room"){
+      [this.closetItem(),this.socialItem(),this.kitchenItem(),this.catItem()]
+        .forEach(it=>{ if(Math.abs(it.x-m.x)<(it.radius||104)) out.push(it); });
+    }
+    if(state.scene==="plaza"&&Math.abs(300-m.x)<112)
+      out.push(this.gardenItem());
+    return out;
+  },
+  draw(){
+    const vw=CameraController.viewW, vh=CameraController.viewH, cam=state.cam.x,
+          g=WORLD.ground, now=performance.now()/1000;
+    ctx.setTransform(DPR*W/vw,0,0,DPR*H/vh,0,0);
+    ctx.save(); ctx.translate(-cam,0);
+    const ring=(x)=>{
+      if(REDUCED) return;
+      const p=.5+.5*Math.sin(now*3.2+x);
+      ctx.strokeStyle="rgba(232,210,154,"+(.3+.4*p)+")"; ctx.lineWidth=2.6;
+      ctx.beginPath(); ctx.ellipse(x,g+14,42+8*p,10+2*p,0,0,6.29); ctx.stroke();
+    };
+    if(state.scene==="plaza"){
+      /* Jardín junto a la casa */
+      ctx.fillStyle="#3a2a22"; rrC(ctx,214,g-16,172,30,12); ctx.fill();
+      ctx.fillStyle="#4a3628"; rrC(ctx,224,g-22,152,16,8); ctx.fill();
+      ctx.strokeStyle="#5d4038"; ctx.lineWidth=5; ctx.lineCap="round";
+      [222,258,294,330,366].forEach(x=>{
+        ctx.beginPath(); ctx.moveTo(x,g+8); ctx.lineTo(x,g-44); ctx.stroke(); });
+      ctx.beginPath(); ctx.moveTo(214,g-30); ctx.lineTo(386,g-30); ctx.stroke();
+      if(this.garden>=1){
+        ctx.strokeStyle="#5c8a4c"; ctx.lineWidth=5;
+        const h=this.garden===1?16:this.garden===2?44:74;
+        ctx.beginPath(); ctx.moveTo(300,g-18);
+        ctx.quadraticCurveTo(294,g-18-h*.6,300,g-18-h); ctx.stroke();
+        ctx.fillStyle="#75855e";
+        ctx.beginPath(); ctx.ellipse(286,g-24-h*.55,13,6,-.6,0,6.29); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(314,g-30-h*.7,13,6,.6,0,6.29); ctx.fill();
+      }
+      if(this.garden===3){
+        const fy=g-104+(REDUCED?0:Math.sin(now*2)*3);
+        for(let i=0;i<6;i++){
+          const a=i/6*6.29;
+          ctx.fillStyle="#e8a0b4";
+          ctx.beginPath();
+          ctx.ellipse(300+Math.cos(a)*17,fy+Math.sin(a)*17,13,8,a,0,6.29);
+          ctx.fill();
+        }
+        ctx.fillStyle="#e8d29a";
+        ctx.beginPath(); ctx.arc(300,fy,11,0,6.29); ctx.fill();
+      }
+      ring(300);
+    }
+    if(state.scene==="room"){
+      /* Closet */
+      ctx.fillStyle="#3c2a33"; rrC(ctx,202,g-224,96,224,10); ctx.fill();
+      ctx.strokeStyle="rgba(201,164,92,.65)"; ctx.lineWidth=2.4;
+      rrC(ctx,202,g-224,96,224,10); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(250,g-224); ctx.lineTo(250,g); ctx.stroke();
+      ["#41513a","#33415e","#93304a","#5d3d6e"].forEach((c,i)=>{
+        ctx.fillStyle=c;
+        rrC(ctx,214+i*20,g-196,15,74,6); ctx.fill(); });
+      ctx.fillStyle="#c9a45c";
+      ctx.beginPath(); ctx.arc(240,g-104,4.4,0,6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(260,g-104,4.4,0,6.29); ctx.fill();
+      ring(250);
+      /* Mesa de té: tetera y tazas sobre la mesa */
+      ctx.fillStyle="#8a6f3c";
+      ctx.beginPath(); ctx.ellipse(800,g-104,17,13,0,0,6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(800,g-120,6,0,6.29); ctx.fill();
+      ctx.strokeStyle="#8a6f3c"; ctx.lineWidth=4;
+      ctx.beginPath(); ctx.moveTo(815,g-106); ctx.quadraticCurveTo(830,g-112,828,g-98); ctx.stroke();
+      ctx.fillStyle="#efe3c8";
+      rrC(ctx,766,g-100,20,13,4); ctx.fill();
+      rrC(ctx,822,g-100,20,13,4); ctx.fill();
+      ring(800);
+      /* Cocina: encimera, estufa y olla */
+      ctx.fillStyle="#4a3040"; rrC(ctx,812,g-92,136,92,8); ctx.fill();
+      ctx.fillStyle="#5d3a4a"; rrC(ctx,806,g-104,148,16,6); ctx.fill();
+      ctx.fillStyle="#241a26";
+      ctx.beginPath(); ctx.ellipse(852,g-104,24,6,0,0,6.29); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(908,g-104,24,6,0,0,6.29); ctx.fill();
+      ctx.fillStyle="#6e5763"; rrC(ctx,826,g-148,52,46,9); ctx.fill();
+      ctx.fillStyle="#8d8496"; rrC(ctx,822,g-156,60,12,6); ctx.fill();
+      ctx.fillStyle="#c9a45c";
+      ctx.beginPath(); ctx.arc(852,g-162,6,0,6.29); ctx.fill();
+      if(this.dish){
+        ctx.strokeStyle="rgba(239,227,200,.75)"; ctx.lineWidth=3.4;
+        ctx.lineCap="round";
+        [838,852,866].forEach((x,i)=>{
+          const wob=REDUCED?0:Math.sin(now*3+i*2)*4;
+          ctx.beginPath(); ctx.moveTo(x,g-168);
+          ctx.quadraticCurveTo(x+wob,g-190,x-wob,g-210); ctx.stroke(); });
+        ctx.fillStyle="rgba(242,184,128,.9)";
+        ctx.beginPath(); ctx.ellipse(908,g-108,17,5,0,0,6.29); ctx.fill();
+      }
+      ctx.fillStyle="#c9a45c";
+      [836,880,924].forEach(x=>{ ctx.beginPath(); ctx.arc(x,g-66,4,0,6.29); ctx.fill(); });
+      ring(880);
+      /* Gato: cuenco y ovillo */
+      ctx.fillStyle="#7a2233";
+      ctx.beginPath(); ctx.ellipse(1046,g-8,30,13,0,0,Math.PI); ctx.fill();
+      ctx.fillStyle="#efe3c8";
+      ctx.beginPath(); ctx.ellipse(1046,g-10,27,7,0,0,6.29); ctx.fill();
+      ctx.fillStyle="#93304a";
+      ctx.beginPath(); ctx.arc(1096,g-16,17,0,6.29); ctx.fill();
+      ctx.strokeStyle="#e8a0b4"; ctx.lineWidth=2.2;
+      ctx.beginPath(); ctx.arc(1096,g-16,11,.4,4.4); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(1110,g-6);
+      ctx.quadraticCurveTo(1132,g+2,1146,g-8); ctx.stroke();
+      ring(1060);
+      /* Visita social en la mesa de té */
+      if(this.visiting){
+        const npc=TERR_NPCS[this.visiting.terr];
+        const e=Object.assign({},npc,{x:852,moving:false,vx:0,
+          facing:state.morwen.x>=852?1:-1,sitT:0,lieT:0,poseDY:0,
+          bobSeed:2.4});
+        drawFigure(ctx,e,npc.look,g+12,state.time);
+        if(Math.abs(852-state.morwen.x)<220&&state.mode==="playing"){
+          ctx.save();
+          ctx.font="700 14px Cinzel, Georgia, serif"; ctx.textAlign="center";
+          const label=npc.name+" · "+loc(L("de visita","visiting","de visita","遊びに来たよ"));
+          const w=ctx.measureText(label).width+22;
+          ctx.fillStyle="rgba(24,17,34,.82)";
+          rrC(ctx,852-w/2,g-232*(npc.scale||1),w,26,13); ctx.fill();
+          ctx.strokeStyle="rgba(201,164,92,.5)"; ctx.lineWidth=1.4; ctx.stroke();
+          ctx.fillStyle="#e8d29a";
+          ctx.fillText(label,852,g-232*(npc.scale||1)+18);
+          ctx.restore();
+        }
+      }
+    }
+    ctx.restore();
+  }
+};
+const _prevNearestDays=InteractionController.nearest.bind(InteractionController);
+InteractionController.nearest=function(){
+  const base=_prevNearestDays();
+  if(state.morwen.lying) return base;
+  const cand=HollowDays.candidates();
+  if(!cand.length) return base;
+  cand.sort((a,b)=>Math.abs(a.x-state.morwen.x)-Math.abs(b.x-state.morwen.x));
+  const best=cand[0];
+  if(!base) return best;
+  return Math.abs(best.x-state.morwen.x)<=Math.abs(base.x-state.morwen.x)+6
+    ?best:base;
+};
+const _prevDrawDays=WorldRenderer.draw.bind(WorldRenderer);
+WorldRenderer.draw=function(){
+  _prevDrawDays();
+  HollowDays.draw();
+  TouchFX.draw();
+};
+const _prevSerializeDays=SaveController.serialize.bind(SaveController);
+const _prevApplyDays=SaveController.apply.bind(SaveController);
+SaveController.serialize=function(){
+  const data=_prevSerializeDays();
+  data.hollowDays=HollowDays.serialize();
+  return data;
+};
+SaveController.apply=function(data){
+  _prevApplyDays(data);
+  HollowDays.apply(data.hollowDays);
+  UIController.refreshPrompt();
+};
+/* QA de Hollow Days sobre la QA integral */
+const _prevRunQADays=runQA;
+runQA=function(){
+  const R=_prevRunQADays();
+  const R2=[]; const P10="FASE 10 · HOLLOW DAYS (BUILD 010)";
+  const test=(name,fn)=>{ try{ const d=fn();
+      R2.push({phase:P10,name,pass:d!==false,
+        detail:typeof d==="string"?d:""}); }
+    catch(err){ R2.push({phase:P10,name,pass:false,
+      detail:String(err&&err.message||err)}); } };
+  const m=state.morwen;
+  const saved={mode:state.mode,scene:state.scene,x:m.x,
+    days:HollowDays.serialize(),visiting:HollowDays.visiting,
+    activeId:Characters.activeId};
+  try{
+    test("Hollow Days: casa, cocina, jardín, gato, closet y social tocables",()=>{
+      HollowDays.reset();
+      state.scene="room"; UIController.setMode("playing"); standUp();
+      const roomIds=[];
+      [250,800,880,1060].forEach(x=>{ m.x=x;
+        const it=InteractionController.nearest();
+        roomIds.push(it&&it.id); });
+      state.scene="plaza"; m.x=300;
+      const garden=InteractionController.nearest();
+      return roomIds.join(",")==="hollow-closet,hollow-social,hollow-cocina,hollow-gato"&&
+        garden&&garden.id==="hollow-jardin"
+        ?"closet · mesa de té · cocina · gato · jardín":roomIds.join(","); });
+    test("Cocina: tocar la olla cocina y tocar otra vez come",()=>{
+      HollowDays.reset();
+      state.scene="room"; UIController.setMode("playing"); standUp();
+      m.x=880;
+      let item=InteractionController.nearest(); if(item) item.act();
+      const cooked=HollowDays.dish&&HollowDays.cooked===1;
+      item=InteractionController.nearest(); if(item) item.act();
+      Voice.stop();
+      return cooked&&!HollowDays.dish?"sopa de luna cocinada y comida":false; });
+    test("Jardín: plantar, regar, florecer y cosechar tocando",()=>{
+      HollowDays.reset();
+      state.scene="plaza"; UIController.setMode("playing"); standUp();
+      m.x=300;
+      const stages=[];
+      for(let i=0;i<4;i++){
+        const item=InteractionController.nearest();
+        if(item) item.act();
+        stages.push(HollowDays.garden);
+      }
+      Voice.stop();
+      return stages.join(",")==="1,2,3,0"&&HollowDays.harvested===1
+        ?"semilla → brote → flor → cosecha":stages.join(","); });
+    test("Gato: cuenco, ovillo y caricia en cada toque",()=>{
+      HollowDays.reset();
+      state.scene="room"; UIController.setMode("playing"); standUp();
+      m.x=1060;
+      for(let i=0;i<3;i++){
+        const item=InteractionController.nearest();
+        if(item) item.act();
+      }
+      Voice.stop();
+      return HollowDays.catCare===3&&state.cat.sit===1
+        ?"comió, jugó y ronroneó":false; });
+    test("Closet: cambia el conjunto sin tocar la identidad de Morwen",()=>{
+      const char={coatColor:"#000000",dressColor:"#111111"};
+      const before=HollowDays.outfit;
+      const o=HollowDays.cycleOutfit(char);
+      const cycled=char.coatColor===o.coat&&HollowDays.outfit!==before;
+      state.scene="room"; UIController.setMode("playing"); standUp();
+      Characters.activeId="char-morwen"; m.x=250;
+      const item=InteractionController.nearest();
+      if(item) item.act();
+      const openedCreator=state.mode==="creator";
+      CreatorUI.close();
+      return cycled&&openedCreator&&Characters.active().locked
+        ?"conjunto nuevo para tu personaje; Morwen intacta":false; });
+    test("Social: un amigo visita la mesa de té, conversa y se despide",()=>{
+      HollowDays.reset();
+      state.scene="room"; UIController.setMode("playing"); standUp();
+      m.x=800;
+      let item=InteractionController.nearest(); if(item) item.act();
+      const arrived=!!HollowDays.visiting;
+      item=InteractionController.nearest(); if(item) item.act();
+      const chatted=HollowDays.visiting&&HollowDays.visiting.step===1;
+      item=InteractionController.nearest(); if(item) item.act();
+      Voice.stop();
+      return arrived&&chatted&&!HollowDays.visiting&&HollowDays.visits===1
+        ?"visita, charla y despedida en casa":false; });
+    test("Hollow Days viaja en el archivo de partida",()=>{
+      HollowDays.reset();
+      HollowDays.garden=3; HollowDays.dish=true; HollowDays.catCare=5;
+      const data=SaveController.serialize();
+      HollowDays.reset();
+      SaveController.apply(JSON.parse(JSON.stringify(data)));
+      return HollowDays.garden===3&&HollowDays.dish&&HollowDays.catCare===5
+        ?"jardín, cocina y gato guardados":false; });
+  } finally {
+    Voice.stop();
+    HollowDays.apply(saved.days);
+    HollowDays.visiting=saved.visiting;
+    Characters.activeId=saved.activeId;
+    state.scene=saved.scene; m.x=saved.x; m.vx=0; standUp();
+    state.walkTarget=null; state.pendingInteract=null;
+    state.pendingPlace=null; state.pendingSit=false; Input.touchRun=false;
+    CameraController.snap();
+    $("toast").classList.remove("show");
+    UIController.setMode(["menu","playing","paused","qa","bag"].includes(saved.mode)
+      ?saved.mode:"playing");
+    updateTerritory(); updateCarryChip();
+  }
+  return R.concat(R2);
+};
+
 
 /* Superficie de QA (no visible): permite verificar estado e interacciones */
 window.__HW = { state, WORLD, ROOM, InteractionController, SaveController, UIController,
@@ -11278,6 +12498,7 @@ window.__HW = { state, WORLD, ROOM, InteractionController, SaveController, UICon
   Workshop, WorkshopData, INGREDIENTS, RECIPES, FAMILIES,
   Storybook, StoryData, STORIES, TerritoryDialogue, tt, loc, HudMenu,
   MorwenBrain, TalkUI, testVoice, AudioController,
+  TouchWorld, TouchFX, LIVING_SPOTS, LivingData, Festival, livingSpotItem, HollowDays,
   setClock(h){ state.clockMin=h*60; updateTerritory(); },
   teleport(x){ const B=sceneBounds(); state.morwen.x=clamp(x,B.minX,B.maxX); CameraController.snap(); },
   interact(){ InteractionController.trigger(); } };
