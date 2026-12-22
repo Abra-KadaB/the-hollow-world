@@ -717,6 +717,43 @@
     font-weight:700;letter-spacing:.1em;font-size:14px}
   .btn-test-voice:active{transform:scale(.98)}
   body.ja .btn-test-voice{font-family:inherit;letter-spacing:.03em}
+  /* ---------- 009.2 · Sin ruido, música suave, hablar fácil ---------- */
+  #btnTalkFloat{position:absolute;right:calc(12px + var(--sar));
+    bottom:calc(158px + var(--sab));z-index:41;
+    width:auto;height:58px;min-height:58px;border-radius:999px;
+    padding:8px 18px 8px 14px;display:flex;align-items:center;gap:9px;
+    font-family:Cinzel,serif;font-weight:700;font-size:15px;letter-spacing:.05em;
+    white-space:nowrap}
+  body.ja #btnTalkFloat{font-family:inherit;letter-spacing:.02em}
+  #btnTalkFloat svg{width:25px;height:25px;flex:none}
+  #talk .card{max-width:760px}
+  #talk .feature-head{grid-template-columns:minmax(0,1fr) auto}
+  #talk .feature-head h2{text-align:left}
+  .talk-questions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .talk-question{min-height:104px;border-radius:20px;border:2px solid rgba(201,164,92,.55);
+    background:rgba(239,227,200,.07);color:var(--ivory);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:8px;padding:14px 10px;
+    font-size:clamp(19px,3.4vw,23px);line-height:1.2;text-align:center;
+    transition:background .15s,transform .12s}
+  .talk-question svg{width:42px;height:42px}
+  .talk-question:hover,.talk-question:active{background:rgba(122,34,51,.88)}
+  .talk-question:active{transform:scale(.97)}
+  .talk-repeat{margin-top:10px}
+  .talk-adult{margin-top:18px;text-align:center}
+  #btnMicAdultToggle{background:none;border:0;color:rgba(216,201,168,.72);
+    font-size:14.5px;font-style:italic;text-decoration:underline;text-underline-offset:3px;
+    min-height:44px;padding:8px 12px}
+  #talkGate{margin-top:6px}
+  #talkMicRow{display:none}
+  #talk.mic-on #talkMicRow{display:flex}
+  #talk.mic-on #btnMicAdultToggle{display:none}
+  .talk-mic-off{margin-top:8px}
+  @media (max-width:720px){
+    #btnTalkFloat{height:54px;min-height:54px;padding:7px 14px 7px 11px;font-size:13.5px}
+    .talk-question{min-height:92px;font-size:19px}
+    .talk-question svg{width:36px;height:36px}
+  }
+
 </style>
 </head>
 <body>
@@ -852,7 +889,7 @@
       </button>
       <div id="hudBtns" role="menu" hidden>
         <button class="icon-btn" id="btnTalk" role="menuitem" aria-label="Hablar con Morwen" title="Hablar con Morwen (H)">
-          <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><span class="hud-label">Hablar con Morwen</span>
+          <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/><path d="M8 8h8M8 11.5h5"/></svg><span class="hud-label">Hablar con Morwen</span>
         </button>
         <button class="icon-btn" id="btnAtlas" role="menuitem" aria-label="Atlas de Maravillas" title="Atlas (M)">
           <svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span class="hud-label">Atlas de Maravillas</span>
@@ -903,7 +940,7 @@
     </div>
     <div class="pad" style="align-items:flex-end">
       <button id="btnTalkFloat" aria-label="Hablar con Morwen" title="Hablar con Morwen (H)">
-        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/><path d="M8 8h8M8 11.5h5"/></svg><span id="talkFloatLabel">Hablar con Morwen</span>
       </button>
       <button class="tbtn" id="btnSit" aria-label="Sentarse o levantarse" title="Sentarse / levantarse (S)">S</button>
       <button class="tbtn" id="btnRun" aria-label="Correr" aria-pressed="false" title="Correr">»</button>
@@ -980,7 +1017,7 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
       </div>
       <div class="pref-row" id="pauseLangRow" role="group" aria-label="Idioma"></div>
       <div class="pref-row" id="pauseModeRow" role="group" aria-label="Modo de lectura"></div>
-      <div class="pref-row"><button class="pref-chip" id="btnVoiceToggle" aria-pressed="true">🔊 Voz</button></div>
+      <div class="pref-row"><button class="pref-chip" id="btnVoiceToggle" aria-pressed="true">🔊 Voz</button><button class="pref-chip" id="btnMusicToggle" aria-pressed="true">🎵 Música suave</button></div>
       <button class="btn-test-voice" type="button">🔊 PROBAR LA VOZ DE MORWEN</button>
       <div class="controls-list">
         <div><span>Caminar / correr</span><b>A·D / SHIFT</b></div>
@@ -1256,15 +1293,13 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
     </div>
   </section>
 
-  <!-- BUILD 009 · Morwen te escucha: compañera cerrada, solo del juego -->
+  <!-- Hablar con Morwen: 4 preguntas grandes; micrófono solo para un adulto -->
   <section class="overlay" id="talk" hidden aria-label="Hablar con Morwen">
     <div class="card panel wide-card">
       <div class="feature-head">
-        <span class="progress-pill" id="talkPill">SOLO DEL JUEGO ✦</span>
         <h2 id="talkTitle">HABLA CON MORWEN</h2>
         <button class="chip" id="btnCloseTalk" aria-label="Cerrar">✕</button>
       </div>
-      <p class="feature-sub" id="talkSub"></p>
       <div class="talk-grid">
         <div class="talk-portrait">
           <canvas id="talkCanvas" width="300" height="380" aria-hidden="true"></canvas>
@@ -1275,30 +1310,25 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
             <p id="talkAnswer" aria-live="polite"></p>
             <p id="talkHeard"></p>
           </div>
+          <button class="voice-btn talk-repeat" id="btnTalkRepeat">↻ Escuchar otra vez</button>
           <p id="talkStatus" aria-live="polite"></p>
-          <div class="talk-mic-row">
+          <div class="talk-mic-row" id="talkMicRow">
             <button id="btnTalkMic" disabled aria-label="Hablar">
               <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
             </button>
             <span id="talkMicLabel"></span>
           </div>
+          <div class="talk-mic-off"><button class="voice-btn" id="btnMicOff" hidden></button></div>
         </div>
       </div>
-      <div class="talk-gate" id="talkGate">
-        <p id="talkGateText"></p>
-        <button class="btn primary" id="btnMicAdult"></button>
-        <p class="gate-note" id="talkGateNote"></p>
-      </div>
-      <div class="talk-chips" id="talkChips" role="group" aria-label="Preguntas para tocar"></div>
-      <form class="talk-write" id="talkForm">
-        <input id="talkInput" maxlength="120" autocomplete="off" enterkeyhint="send">
-        <button class="btn primary" id="btnTalkSend" type="submit"></button>
-      </form>
-      <div class="talk-tools">
-        <button class="voice-btn" id="btnTalkRepeat" aria-label="Escuchar otra vez">↻ 🔊</button>
-        <button class="voice-btn" id="btnTalkVoicePause" aria-label="Pausar o seguir la voz">⏸</button>
-        <button class="voice-btn" id="btnTalkLang" aria-label="Cambiar idioma">🌐</button>
-        <button class="voice-btn" id="btnMicOff" hidden></button>
+      <div class="talk-questions" id="talkChips" role="group" aria-label="Preguntas para tocar"></div>
+      <div class="talk-adult">
+        <button id="btnMicAdultToggle" aria-expanded="false"></button>
+        <div class="talk-gate" id="talkGate" hidden>
+          <p id="talkGateText"></p>
+          <button class="btn primary" id="btnMicAdult"></button>
+          <p class="gate-note" id="talkGateNote"></p>
+        </div>
       </div>
     </div>
   </section>
@@ -1371,7 +1401,7 @@ const MAIL = [
    sincronizado de forma aproximada y honesta (onboundary si el
    dispositivo lo ofrece; si no, estimación por longitud de palabra).
    ===================================================================== */
-const Prefs = { lang:"es", mode:"together", voice:true };
+const Prefs = { lang:"es", mode:"together", voice:true, music:true };
 const LANGS = ["es","en","pt","ja"];
 const LANG_NAME = { es:"Español", en:"English", pt:"Português", ja:"日本語" };
 const LANG_TAG  = { es:"es-MX", en:"en-US", pt:"pt-BR", ja:"ja-JP" };
@@ -1384,10 +1414,10 @@ es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territor
  helpWalk:"Caminar", helpRun:"Correr", helpInteract:"Interactuar / hablar", helpPause:"Pausa",
  helpSit:"Sentarse / levantarse", helpCharDecor:"Personajes · Decorar", helpPlace:"Colocar lo que llevas",
  helpRepeat:"Escuchar otra vez", helpMobile:"En móvil", touchButtons:"BOTONES TÁCTILES",
- buildTag:"Build 009.1 · Voz e interacción reparadas · Morwen te escucha · Atlas, Taller y Cuentos · ES/EN/PT/JA",
+ buildTag:"Build 009.2 · Sin ruido · Música suave · Hablar con Morwen fácil · ES/EN/PT/JA",
  pauseTitle:"PAUSA", resume:"CONTINUAR", characters:"PERSONAJES", decorateRoom:"DECORAR LA HABITACIÓN",
  qaBtn:"QA INTEGRAL · FASES 1 A 9", restartPlaza:"REINICIAR LA PLAZA", mainMenu:"MENÚ PRINCIPAL",
- volume:"VOLUMEN", language:"IDIOMA", readingMode:"LECTURA", voice:"Voz",
+ volume:"VOLUMEN", language:"IDIOMA", readingMode:"LECTURA", voice:"Voz", music:"Música suave",
  modeListen:"🎧 Escuchar", modeRead:"📖 Leer", modeTogether:"👀 Leer conmigo", modeWords:"🔤 Aprender palabras",
  bagSub:"Aún huele a papel nuevo y a lluvia.", back:"VOLVER",
  creatorSub:"Crea a quien habitará Hollowmere. Morwen permanece intacta: duplícala para crear a partir de ella.",
@@ -1458,7 +1488,7 @@ es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territor
  defaultObjText:"Está en su sitio, haciendo hogar.",
  catTitle:"EL GATO", catText:"¡Miau! Dice que Hollowmere es más bonito contigo.",
  relationTitle:"RELACIÓN", relationText:"{name} ahora te considera: {rel}.",
- soundTitle:"SONIDO", soundOff:"Hollowmere guarda silencio.", soundOn:"El viento y las farolas vuelven a sonar.",
+ soundTitle:"SONIDO", soundOff:"Hollowmere guarda silencio.", soundOn:"La música suave vuelve, bajita.",
  savedTitle:"PARTIDA GUARDADA", savedText:"Archivo descargado: tu partida, tus personajes, tu habitación y tus preferencias viajan contigo.",
  loadedTitle:"PARTIDA CARGADA", loadedText:"Hollowmere te reconoce. ¡Bienvenida de vuelta!",
  invalidTitle:"ARCHIVO NO VÁLIDO", invalidText:"Ese archivo no es una partida de THE HOLLOW WORLD. La plaza sigue como estaba.",
@@ -1487,10 +1517,10 @@ en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mi
  helpWalk:"Walk", helpRun:"Run", helpInteract:"Interact / talk", helpPause:"Pause",
  helpSit:"Sit down / stand up", helpCharDecor:"Characters · Decorate", helpPlace:"Place what you carry",
  helpRepeat:"Listen again", helpMobile:"On mobile", touchButtons:"TOUCH BUTTONS",
- buildTag:"Build 009.1 · Voice and touch repaired · Morwen Listens · Atlas, Workshop and Storybook · ES/EN/PT/JA",
+ buildTag:"Build 009.2 · No noise · Soft music · Easy Talk with Morwen · ES/EN/PT/JA",
  pauseTitle:"PAUSE", resume:"CONTINUE", characters:"CHARACTERS", decorateRoom:"DECORATE THE ROOM",
  qaBtn:"FULL QA · PHASES 1 TO 9", restartPlaza:"RESTART THE SQUARE", mainMenu:"MAIN MENU",
- volume:"VOLUME", language:"LANGUAGE", readingMode:"READING", voice:"Voice",
+ volume:"VOLUME", language:"LANGUAGE", readingMode:"READING", voice:"Voice", music:"Soft music",
  modeListen:"🎧 Listen", modeRead:"📖 Read", modeTogether:"👀 Read with me", modeWords:"🔤 Learn words",
  bagSub:"It still smells of new paper and rain.", back:"BACK",
  creatorSub:"Create who will live in Hollowmere. Morwen stays untouched: duplicate her to create from her.",
@@ -1561,7 +1591,7 @@ en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mi
  defaultObjText:"It is in its place, making a home.",
  catTitle:"THE CAT", catText:"Meow! He says Hollowmere is prettier with you here.",
  relationTitle:"BOND", relationText:"{name} now thinks of you as: {rel}.",
- soundTitle:"SOUND", soundOff:"Hollowmere keeps quiet.", soundOn:"The wind and the lamps sound again.",
+ soundTitle:"SOUND", soundOff:"Hollowmere keeps quiet.", soundOn:"The soft music is back, very quiet.",
  savedTitle:"GAME SAVED", savedText:"File downloaded: your game, characters, room and preferences travel with you.",
  loadedTitle:"GAME LOADED", loadedText:"Hollowmere knows you. Welcome back!",
  invalidTitle:"INVALID FILE", invalidText:"That file is not a THE HOLLOW WORLD game. The square stays as it was.",
@@ -1590,10 +1620,10 @@ pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete território
  helpWalk:"Caminhar", helpRun:"Correr", helpInteract:"Interagir / falar", helpPause:"Pausa",
  helpSit:"Sentar / levantar", helpCharDecor:"Personagens · Decorar", helpPlace:"Colocar o que você leva",
  helpRepeat:"Ouvir de novo", helpMobile:"No celular", touchButtons:"BOTÕES DE TOQUE",
- buildTag:"Build 009.1 · Voz e toque reparados · Morwen Ouve-te · Atlas, Oficina e Livro Vivo · ES/EN/PT/JA",
+ buildTag:"Build 009.2 · Sem ruído · Música suave · Falar com a Morwen fácil · ES/EN/PT/JA",
  pauseTitle:"PAUSA", resume:"CONTINUAR", characters:"PERSONAGENS", decorateRoom:"DECORAR O QUARTO",
  qaBtn:"QA COMPLETO · FASES 1 A 9", restartPlaza:"REINICIAR A PRAÇA", mainMenu:"MENU PRINCIPAL",
- volume:"VOLUME", language:"IDIOMA", readingMode:"LEITURA", voice:"Voz",
+ volume:"VOLUME", language:"IDIOMA", readingMode:"LEITURA", voice:"Voz", music:"Música suave",
  modeListen:"🎧 Ouvir", modeRead:"📖 Ler", modeTogether:"👀 Ler comigo", modeWords:"🔤 Aprender palavras",
  bagSub:"Ainda cheira a papel novo e a chuva.", back:"VOLTAR",
  creatorSub:"Crie quem vai morar em Hollowmere. Morwen permanece intacta: duplique-a para criar a partir dela.",
@@ -1664,7 +1694,7 @@ pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete território
  defaultObjText:"Está no seu lugar, fazendo lar.",
  catTitle:"O GATO", catText:"Miau! Ele diz que Hollowmere é mais bonito com você.",
  relationTitle:"RELAÇÃO", relationText:"{name} agora considera você: {rel}.",
- soundTitle:"SOM", soundOff:"Hollowmere fica em silêncio.", soundOn:"O vento e os lampiões voltam a soar.",
+ soundTitle:"SOM", soundOff:"Hollowmere fica em silêncio.", soundOn:"A música suave volta, baixinho.",
  savedTitle:"JOGO SALVO", savedText:"Arquivo baixado: seu jogo, personagens, quarto e preferências vão com você.",
  loadedTitle:"JOGO CARREGADO", loadedText:"Hollowmere reconhece você. Bem-vindo de volta!",
  invalidTitle:"ARQUIVO INVÁLIDO", invalidText:"Esse arquivo não é um jogo de THE HOLLOW WORLD. A praça continua como estava.",
@@ -1693,10 +1723,10 @@ ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚ましま�
  helpWalk:"歩く", helpRun:"走る", helpInteract:"調べる・話す", helpPause:"ポーズ",
  helpSit:"座る・立つ", helpCharDecor:"キャラクター・へや飾り", helpPlace:"持っている物を置く",
  helpRepeat:"もう一度聞く", helpMobile:"スマホでは", touchButtons:"タッチボタン",
- buildTag:"Build 009.1 · 声とタッチを修理 · モルウェンが聞くよ · 地図、工房、絵本 · ES/EN/PT/JA",
+ buildTag:"Build 009.2 · ノイズなし · やさしい音楽 · モルウェンと簡単にお話 · ES/EN/PT/JA",
  pauseTitle:"ポーズ", resume:"つづける", characters:"キャラクター", decorateRoom:"へやを飾る",
  qaBtn:"QAチェック · フェーズ1〜9", restartPlaza:"広場をはじめから", mainMenu:"メインメニュー",
- volume:"音量", language:"ことば", readingMode:"よみかた", voice:"声",
+ volume:"音量", language:"ことば", readingMode:"よみかた", voice:"声", music:"やさしい音楽",
  modeListen:"🎧 聞く", modeRead:"📖 読む", modeTogether:"👀 いっしょに読む", modeWords:"🔤 言葉を覚える",
  bagSub:"新しい紙と雨のにおいがします。", back:"もどる",
  creatorSub:"ホロウミアに住む人を作りましょう。モルウェンはそのままです。コピーして、あなたのキャラクターを作ってね。",
@@ -1767,7 +1797,7 @@ ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚ましま�
  defaultObjText:"その場所で、家らしくしています。",
  catTitle:"ねこ", catText:"にゃー！あなたがいると、ホロウミアはもっときれいだそうです。",
  relationTitle:"なかよし度", relationText:"{name}は今、あなたを「{rel}」と思っています。",
- soundTitle:"音", soundOff:"ホロウミアは静かになります。", soundOn:"風とランプの音がもどります。",
+ soundTitle:"音", soundOff:"ホロウミアは静かになります。", soundOn:"やさしい音楽が小さくもどります。",
  savedTitle:"保存しました", savedText:"ファイルをダウンロードしました。ゲームとキャラクターとへやと設定がいっしょに旅します。",
  loadedTitle:"読み込みました", loadedText:"ホロウミアはあなたを覚えています。おかえりなさい！",
  invalidTitle:"ファイルが違います", invalidText:"そのファイルはTHE HOLLOW WORLDのゲームではありません。広場はそのままです。",
@@ -2466,9 +2496,21 @@ const Reading={
 };
 
 
-/* ---------------- AudioController (todo sintetizado) ---------------- */
+/* ---------------- AudioController (todo sintetizado) ----------------
+   009.2: SIN ruido de fondo. Se quitaron el viento continuo y el
+   crujido de farola (ruido en bucle, molesto). En su lugar, música
+   mística muy tenue: acordes lentos + cajita musical espaciada,
+   a volumen bajo, con control (pausa: Música suave + volumen +
+   silencio) y atenuación automática cuando un personaje habla o
+   el micrófono escucha, para no molestar la interacción. */
 const AudioController = {
-  ctx:null, master:null, windGain:null, crackleGain:null,
+  ctx:null, master:null, musicGain:null, musicTimer:null, musicStep:0,
+  MUSIC_BASE:.12, MUSIC_DUCK:.035, MUSIC_LISTEN:.012,
+  /* Re menor místico: acordes lentos y escala de cajita musical */
+  CHORDS:[[146.83,174.61,220],[116.54,146.83,174.61],
+          [174.61,220,261.63],[130.81,164.81,196],
+          [146.83,174.61,220],[98,146.83,174.61]],
+  NOTES:[587.33,698.46,880,1046.5,659.25,783.99,523.25],
   init(){
     if(this.ctx){ if(this.ctx.state==="suspended") this.ctx.resume(); return; }
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -2477,37 +2519,89 @@ const AudioController = {
     this.master = ctx.createGain();
     this.master.gain.value = state.muted ? 0 : state.volume;
     this.master.connect(ctx.destination);
-    // Viento: ruido filtrado con respiración lenta
-    const noise = this.noiseBuffer();
-    const wind = ctx.createBufferSource(); wind.buffer=noise; wind.loop=true;
-    const wf = ctx.createBiquadFilter(); wf.type="bandpass"; wf.frequency.value=420; wf.Q.value=.6;
-    this.windGain = ctx.createGain(); this.windGain.gain.value=.05;
-    wind.connect(wf).connect(this.windGain).connect(this.master); wind.start();
-    const lfo = ctx.createOscillator(); lfo.frequency.value=.07;
-    const lfoG = ctx.createGain(); lfoG.gain.value=.028;
-    lfo.connect(lfoG).connect(this.windGain.gain); lfo.start();
-    // Fuego/farola: crujido de ruido agudo, ganancia por proximidad
-    const fire = ctx.createBufferSource(); fire.buffer=noise; fire.loop=true; fire.playbackRate.value=.7;
-    const ff = ctx.createBiquadFilter(); ff.type="highpass"; ff.frequency.value=2600;
-    this.crackleGain = ctx.createGain(); this.crackleGain.gain.value=0;
-    fire.connect(ff).connect(this.crackleGain).connect(this.master); fire.start();
-  },
-  noiseBuffer(){
-    const ctx=this.ctx, buf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);
-    const d=buf.getChannelData(0); let last=0;
-    for(let i=0;i<d.length;i++){ const w=Math.random()*2-1; last=(last+.02*w)/1.02; d[i]=last*3.2; }
-    return buf;
+    this.musicGain = ctx.createGain();
+    this.musicGain.gain.value = Prefs.music ? this.MUSIC_BASE : 0;
+    this.musicGain.connect(this.master);
+    if(Prefs.music) this.startMusic();
+    document.addEventListener("visibilitychange",()=>{
+      if(!this.ctx) return;
+      if(document.hidden) this.ctx.suspend();
+      else if(this.ctx.state==="suspended") this.ctx.resume();
+    });
   },
   setVolume(v){ state.volume=v; if(this.master&&!state.muted) this.master.gain.value=v; },
   setMuted(m){ state.muted=m; if(this.master) this.master.gain.value=m?0:state.volume; },
-  updateProximity(){
+  setMusicOn(on){
+    Prefs.music=!!on;
     if(!this.ctx) return;
-    let best=0;
-    for(const id in state.lamps){ const l=state.lamps[id];
-      if(l.on) best=Math.max(best, 1-clamp(Math.abs(l.x-state.morwen.x)/420,0,1)); }
-    const flicker = .75 + Math.random()*.5;
-    this.crackleGain.gain.setTargetAtTime(best*.035*flicker, this.ctx.currentTime, .08);
+    if(on) this.startMusic(); else this.stopMusic();
+    this.updateMusic(true);
   },
+  startMusic(){
+    if(!this.ctx||this.musicTimer) return;
+    const tick=()=>{
+      this.musicTimer=null;
+      if(!Prefs.music||!this.ctx) return;
+      this.playChord();
+      /* cajita musical: notas sueltas, con silencios largos */
+      const notes=1+Math.floor(Math.random()*2);
+      for(let i=0;i<notes;i++)
+        if(Math.random()>.3)
+          this.playNote(this.NOTES[Math.floor(Math.random()*this.NOTES.length)],
+                        1.2+i*2.6+Math.random()*1.4);
+      this.musicTimer=setTimeout(tick,7000);
+    };
+    tick();
+  },
+  stopMusic(){
+    if(this.musicTimer){ clearTimeout(this.musicTimer); this.musicTimer=null; }
+  },
+  playChord(){
+    const ctx=this.ctx, t=ctx.currentTime;
+    const chord=this.CHORDS[this.musicStep++%this.CHORDS.length];
+    chord.forEach(freq=>{
+      const o=ctx.createOscillator(), g=ctx.createGain(), f=ctx.createBiquadFilter();
+      o.type="triangle"; o.frequency.value=freq;
+      f.type="lowpass"; f.frequency.value=900;
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(.16,t+2.6);
+      g.gain.setValueAtTime(.16,t+5.4);
+      g.gain.linearRampToValueAtTime(0,t+9.2);
+      o.connect(f).connect(g).connect(this.musicGain);
+      o.start(t); o.stop(t+9.4);
+    });
+  },
+  playNote(freq,delay){
+    const ctx=this.ctx, t=ctx.currentTime+(delay||0);
+    [[freq,.22],[freq*2,.07],[freq*3,.025]].forEach(([fr,vol])=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.type="sine"; o.frequency.value=fr;
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(vol,t+.015);
+      g.gain.exponentialRampToValueAtTime(.0001,t+2.8);
+      o.connect(g).connect(this.musicGain);
+      o.start(t); o.stop(t+3);
+    });
+  },
+  /* La música se aparta sola: casi silencio si el micrófono escucha,
+     muy bajita si un personaje habla, tenue el resto del tiempo. */
+  musicTarget(){
+    if(!Prefs.music) return 0;
+    let listening=false;
+    try{ listening=!!TalkUI.listening; }catch(e){}
+    if(listening) return this.MUSIC_LISTEN;
+    if(typeof Voice!=="undefined"&&Voice.current&&!Voice.paused)
+      return this.MUSIC_DUCK;
+    return this.MUSIC_BASE;
+  },
+  updateMusic(force){
+    if(!this.ctx||!this.musicGain) return;
+    const target=this.musicTarget();
+    if(force||Math.abs(this.musicGain.gain.value-target)>.004)
+      this.musicGain.gain.setTargetAtTime(target,this.ctx.currentTime,.45);
+  },
+  /* compatibilidad: ya no hay crujido por proximidad que actualizar */
+  updateProximity(){ this.updateMusic(); },
   tone(freq,dur,type,vol,slideTo){
     if(!this.ctx) return; const ctx=this.ctx,t=ctx.currentTime;
     const o=ctx.createOscillator(), g=ctx.createGain();
@@ -2517,26 +2611,17 @@ const AudioController = {
     g.gain.exponentialRampToValueAtTime(.0001,t+dur);
     o.connect(g).connect(this.master); o.start(t); o.stop(t+dur+.05);
   },
-  noiseHit(dur,freq,vol,type){
-    if(!this.ctx) return; const ctx=this.ctx,t=ctx.currentTime;
-    const src=ctx.createBufferSource(); src.buffer=this.noiseBuffer();
-    const f=ctx.createBiquadFilter(); f.type=type||"lowpass"; f.frequency.value=freq;
-    const g=ctx.createGain(); g.gain.setValueAtTime(vol,t);
-    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-    src.connect(f).connect(g).connect(this.master); src.start(t); src.stop(t+dur+.05);
-  },
   bell(){
     if(!this.ctx) return;
-    // Campana: parciales inarmónicos con caída larga
+    // Campana suave: parciales inarmónicos, sin golpe de ruido
     [[196,.5,4.2],[294,.32,3.4],[392,.22,2.8],[523,.12,2.0],[784,.06,1.2]]
-      .forEach(p=>this.tone(p[0],p[2],"sine",p[1]*.5));
-    this.noiseHit(.18,900,.12,"bandpass");
+      .forEach(p=>this.tone(p[0],p[2],"sine",p[1]*.42));
   },
-  step(run){ this.noiseHit(.09, run?520:420, run?.16:.11); },
-  chime(){ this.tone(880,.5,"sine",.12); this.tone(1318,.7,"sine",.07); },
-  click(){ this.noiseHit(.05,1800,.15,"highpass"); this.tone(660,.12,"triangle",.06); },
-  creak(open){ this.tone(open?180:240,.55,"sawtooth",.035,open?320:150); this.noiseHit(.4,700,.04,"bandpass"); },
-  paper(){ this.noiseHit(.35,3200,.1,"highpass"); },
+  step(run){ this.tone(run?150:128,.07,"sine",run?.045:.032,run?96:84); },
+  chime(){ this.tone(880,.5,"sine",.09); this.tone(1318,.7,"sine",.05); },
+  click(){ this.tone(660,.1,"triangle",.045); },
+  creak(open){ this.tone(open?196:220,.4,"triangle",.028,open?262:175); },
+  paper(){ this.tone(523,.22,"sine",.035,784); },
   meow(){
     state.cat.mouthOpen=1; state.cat.meowT=.65;
     if(!this.ctx) return; const ctx=this.ctx,t=ctx.currentTime;
@@ -2549,8 +2634,8 @@ const AudioController = {
     f.type="bandpass"; f.frequency.setValueAtTime(1100,t);
     f.frequency.exponentialRampToValueAtTime(760,t+.62); f.Q.value=2.2;
     g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(.16,t+.07);
-    g.gain.setValueAtTime(.16,t+.4);
+    g.gain.linearRampToValueAtTime(.11,t+.07);
+    g.gain.setValueAtTime(.11,t+.4);
     g.gain.exponentialRampToValueAtTime(.0001,t+.66);
     const vib=ctx.createOscillator(), vibG=ctx.createGain();
     vib.frequency.value=26; vibG.gain.value=14;
@@ -3512,7 +3597,6 @@ function frame(now){
     CharacterController.update(dt);
     CameraController.update(dt);
     UIController.refreshPrompt();
-    AudioController.updateProximity();
   } else if(state.mode==="menu"){
     // la plaza vive detrás del menú: Morwen respira, el gato la acompaña
     CharacterController.updateCat(dt);
@@ -3532,6 +3616,7 @@ function frame(now){
     state.birds=state.birds.filter(b=>{ b.life-=dt; b.x+=b.vx*dt; b.y+=b.vy*dt; b.vy-=14*dt;
       return b.life>0; });
   }
+  AudioController.updateMusic();
   Voice.update(dt); Voice.decayMouths(dt);
   WorldRenderer.draw();
   requestAnimationFrame(frame);
@@ -6108,6 +6193,9 @@ function renderPrefRows(){
   const vt=$("btnVoiceToggle");
   if(vt){ vt.textContent=(Prefs.voice?"🔊 ":"🔇 ")+t("voice");
     vt.setAttribute("aria-pressed",String(Prefs.voice)); }
+  const mt=$("btnMusicToggle");
+  if(mt){ mt.textContent=(Prefs.music?"🎵 ":"🔇 ")+t("music");
+    mt.setAttribute("aria-pressed",String(Prefs.music)); }
   const dm=$("btnDlgMode");
   if(dm) dm.textContent=Reading.modeLabel(Prefs.mode);
 }
@@ -6212,7 +6300,7 @@ const _origApply005=SaveController.apply.bind(SaveController);
 SaveController.serialize=function(){
   const data=_origSerialize005();
   data.build="005"; data.version=3;
-  data.prefs={ lang:Prefs.lang, mode:Prefs.mode, voice:Prefs.voice };
+  data.prefs={ lang:Prefs.lang, mode:Prefs.mode, voice:Prefs.voice, music:Prefs.music };
   return data;
 };
 SaveController.apply=function(data){
@@ -6221,6 +6309,7 @@ SaveController.apply=function(data){
     if(LANGS.includes(data.prefs.lang)) Prefs.lang=data.prefs.lang;
     if(READ_MODES.includes(data.prefs.mode)) Prefs.mode=data.prefs.mode;
     if(typeof data.prefs.voice==="boolean") Prefs.voice=data.prefs.voice;
+    if(typeof data.prefs.music==="boolean") AudioController.setMusicOn(data.prefs.music);
   }
   state.morwen.poseDY=0; state.morwen.lieT=0; state.walkTarget=null;
   applyLanguage();
@@ -6242,6 +6331,11 @@ function wireVoice(){
     renderPrefRows();
     UIController.toast(t("soundTitle"),
       Prefs.voice?t("langHello"):t("soundOff"),{silent:!Prefs.voice});
+  });
+  $("btnMusicToggle").addEventListener("click",()=>{
+    AudioController.init();
+    AudioController.setMusicOn(!Prefs.music);
+    renderPrefRows();
   });
   $("btnPreviewVoice").addEventListener("click",()=>{
     AudioController.init();
@@ -6509,7 +6603,8 @@ const ICON_PATHS={
   wind:"M3 8h10a3 3 0 1 0-3-3M2 12h14a3 3 0 1 1-3 3M4 16h7",
   mushroom:"M4 12a8 7 0 0 1 16 0zM9 12l-1 8h8l-1-8M8.5 8h.01M14 6.5h.01",
   crown:"M4 18l-1-9 6 4 3-7 3 7 6-4-1 9zM5 21h14",
-  anchor:"M12 4a2 2 0 1 0 0-.01M12 6v13M6 12H3a9 9 0 0 0 18 0h-3M6 12l-2-2M6 12l2-2M18 12l2-2M18 12l-2 2"
+  anchor:"M12 4a2 2 0 1 0 0-.01M12 6v13M6 12H3a9 9 0 0 0 18 0h-3M6 12l-2-2M6 12l2-2M18 12l2-2M18 12l-2 2",
+  cat:"M5 11V5l4 3h6l4-3v6a7 7 0 1 1-14 0zM9.5 13h.01M14.5 13h.01M10.5 16.5c.8.7 2.2.7 3 0"
 };
 function iconSVG(name,color,size){
   return '<svg viewBox="0 0 24 24" '+(size?'width="'+size+'" height="'+size+'" ':'')+
@@ -9670,87 +9765,84 @@ es:{pill:"SOLO DEL JUEGO ✦",title:"HABLA CON MORWEN",
  micLocked:"El micrófono lo activa un adulto",micNoSR:"Este aparato no escucha voz aquí",
  gateText:"Para un adulto: el micrófono es opcional. Morwen solo responde del juego, no guarda la voz y no pide datos.",
  gateBtn:"SOY UN ADULTO: ACTIVAR MICRÓFONO",gateConfirm:"¿SEGURO? TOCA OTRA VEZ PARA ACTIVAR",
- gateNote:"Se apaga al cerrar el juego. Sin micrófono también puedes tocar preguntas o escribir.",
- noSR:"Este aparato no tiene reconocimiento de voz aquí. No pasa nada: toca una pregunta o escribe.",
+ gateNote:"Se apaga al cerrar el juego. Sin micrófono, el niño toca un dibujo.",
+ noSR:"Este aparato no escucha voz aquí. No pasa nada: toca un dibujo.",
  micReady:"Micrófono listo. Toca el botón grande y habla cerquita.",
  statusListen:"Te escucho… di tu pregunta del juego.",
  heard:"Dijiste: ",writePh:"Escribe tu pregunta del juego…",send:"PREGUNTAR",
  moreIdeas:"MÁS IDEAS ↻",micOff:"Apagar micrófono (adulto)",
  errDenied:"El micrófono quedó apagado. Un adulto puede revisarlo en los ajustes del aparato. Mientras, toca una pregunta.",
  errNoSpeech:"No te escuché bien. Toca el botón y prueba otra vez, cerquita.",
- errGeneric:"La voz se escondió un momento. Toca una pregunta o escribe tu duda.",
- hello:"¡Hola! Soy Morwen. Pregúntame de Hollowmere: un lugar, un amigo, un cuento o una palabra."},
+ errGeneric:"La voz se escondió un momento. Toca un dibujo.",
+ adultLink:"Para un adulto: micrófono",repeat:"↻ Escuchar otra vez",
+ hello:"¡Hola! Soy Morwen. Toca un dibujo y te cuento."},
 en:{pill:"GAME ONLY ✦",title:"TALK WITH MORWEN",
  sub:"Ask me about Hollowmere: places, friends, stories, mixes and words. Tap a question or talk to me.",
  floatLabel:"Talk with Morwen",micTalk:"TAP AND TALK",micListening:"LISTENING… TAP TO STOP",
  micLocked:"A grown-up turns the microphone on",micNoSR:"This device cannot listen here",
  gateText:"For a grown-up: the microphone is optional. Morwen only answers about the game, never saves voice and never asks for personal data.",
  gateBtn:"I AM A GROWN-UP: TURN ON MICROPHONE",gateConfirm:"SURE? TAP AGAIN TO TURN IT ON",
- gateNote:"It turns off when the game closes. Without a microphone you can still tap questions or type.",
- noSR:"This device has no speech recognition here. No problem: tap a question or type.",
+ gateNote:"It turns off when the game closes. Without it, the child taps a picture.",
+ noSR:"This device cannot listen here. No problem: tap a picture.",
  micReady:"Microphone ready. Tap the big button and talk close to it.",
  statusListen:"I am listening… ask your game question.",
  heard:"You said: ",writePh:"Type your game question…",send:"ASK",
  moreIdeas:"MORE IDEAS ↻",micOff:"Turn microphone off (grown-up)",
  errDenied:"The microphone stayed off. A grown-up can check it in the device settings. Meanwhile, tap a question.",
  errNoSpeech:"I did not hear you well. Tap the button and try again, close to it.",
- errGeneric:"The voice hid for a moment. Tap a question or type your question.",
- hello:"Hi! I am Morwen. Ask me about Hollowmere: a place, a friend, a story or a word."},
+ errGeneric:"The voice hid for a moment. Tap a picture.",
+ adultLink:"For a grown-up: microphone",repeat:"↻ Listen again",
+ hello:"Hi! I am Morwen. Tap a picture and I will tell you."},
 pt:{pill:"SÓ DO JOGO ✦",title:"FALE COM A MORWEN",
  sub:"Pergunta-me de Hollowmere: lugares, amigos, histórias, misturas e palavras. Toca numa pergunta ou fala comigo.",
  floatLabel:"Falar com a Morwen",micTalk:"TOCA E FALA",micListening:"ESTOU A OUVIR… TOCA PARA PARAR",
  micLocked:"Um adulto ativa o microfone",micNoSR:"Este aparelho não ouve voz aqui",
  gateText:"Para um adulto: o microfone é opcional. A Morwen só responde do jogo, não guarda a voz e não pede dados.",
  gateBtn:"SOU UM ADULTO: ATIVAR MICROFONE",gateConfirm:"TENS A CERTEZA? TOCA OUTRA VEZ",
- gateNote:"Desliga-se ao fechar o jogo. Sem microfone também podes tocar perguntas ou escrever.",
- noSR:"Este aparelho não tem reconhecimento de voz aqui. Não faz mal: toca numa pergunta ou escreve.",
+ gateNote:"Desliga-se ao fechar o jogo. Sem microfone, a criança toca num desenho.",
+ noSR:"Este aparelho não ouve voz aqui. Não faz mal: toca num desenho.",
  micReady:"Microfone pronto. Toca no botão grande e fala pertinho.",
  statusListen:"Estou a ouvir… faz a tua pergunta do jogo.",
  heard:"Disseste: ",writePh:"Escreve a tua pergunta do jogo…",send:"PERGUNTAR",
  moreIdeas:"MAIS IDEIAS ↻",micOff:"Desligar microfone (adulto)",
  errDenied:"O microfone ficou desligado. Um adulto pode ver nos ajustes do aparelho. Entretanto, toca numa pergunta.",
  errNoSpeech:"Não te ouvi bem. Toca no botão e tenta outra vez, pertinho.",
- errGeneric:"A voz escondeu-se um momento. Toca numa pergunta ou escreve a tua dúvida.",
- hello:"Olá! Sou a Morwen. Pergunta-me de Hollowmere: um lugar, um amigo, uma história ou uma palavra."},
+ errGeneric:"A voz escondeu-se um momento. Toca num desenho.",
+ adultLink:"Para um adulto: microfone",repeat:"↻ Ouvir outra vez",
+ hello:"Olá! Sou a Morwen. Toca num desenho e eu conto."},
 ja:{pill:"ゲームのことだけ ✦",title:"モルウェンと話そう",
  sub:"ホロウミアのことを聞いてね。場所、友だち、お話、混ぜもの、言葉。質問をタップするか、話しかけてね。",
  floatLabel:"モルウェンと話す",micTalk:"タップして話してね",micListening:"聞いているよ…タップで止まるよ",
  micLocked:"マイクは大人がつけるよ",micNoSR:"この機械はここで声を聞けないよ",
  gateText:"大人へ：マイクは任意です。モルウェンはゲームのことだけ答え、声を保存せず、個人のことを聞きません。",
  gateBtn:"大人です：マイクをつける",gateConfirm:"本当に？もう一度タップしてね",
- gateNote:"ゲームを閉じると消えます。マイクなしでも、質問をタップしたり書いたりできます。",
- noSR:"この機械にはここで音声認識がありません。大丈夫、質問をタップするか書いてね。",
+ gateNote:"ゲームを閉じると消えます。マイクなしでも絵をタップできます。",
+ noSR:"この機械はここで声を聞けません。大丈夫、絵をタップしてね。",
  micReady:"マイクの準備ができたよ。大きいボタンをタップして、近くで話してね。",
  statusListen:"聞いているよ…ゲームの質問をしてね。",
  heard:"言ったこと：",writePh:"ゲームの質問を書いてね…",send:"聞く",
  moreIdeas:"ほかの質問 ↻",micOff:"マイクを消す（大人）",
  errDenied:"マイクは消えたままです。大人が機械の設定を見てください。その間、質問をタップしてね。",
  errNoSpeech:"よく聞こえなかったよ。ボタンをタップして、近くでもう一度話してね。",
- errGeneric:"声が少し隠れたみたい。質問をタップするか、書いてね。",
- hello:"こんにちは！モルウェンです。ホロウミアのことを聞いてね。場所、友だち、お話、言葉。"}};
+ errGeneric:"声が少し隠れたみたい。絵をタップしてね。",
+ adultLink:"大人へ：マイク",repeat:"↻ もう一度聞く",
+ hello:"こんにちは！モルウェンです。絵をタップしてね。"}};
 function talkT(key){ return (TALK_L10N[Prefs.lang]&&TALK_L10N[Prefs.lang][key])||TALK_L10N.es[key]||key; }
-const TALK_CHIPS={
-es:[["¿Dónde estamos?","¿Quién vive aquí?","Cuéntame un cuento","¿Qué puedo mezclar?",
-     "¿Dónde está mi gato?","¿Cómo viajo en el mapa?","Ayúdame a leer una palabra","Estoy triste"],
-    ["¿Qué lugares hay?","¿Quién es Elías?","¿Qué hay en mi habitación?",
-     "¿Qué sale con chispa dorada y polvo de luna?","¿Cómo me acuesto en mi cama?",
-     "¿Qué hora es en Hollowmere?","Estoy contento","Cuéntame un chiste"]],
-en:[["Where are we?","Who lives here?","Tell me a story","What can I mix?",
-     "Where is my cat?","How do I travel on the map?","Help me read a word","I feel sad"],
-    ["What places are there?","Who is Elías?","What is in my room?",
-     "What do golden spark and moon powder make?","How do I lie on my bed?",
-     "What time is it in Hollowmere?","I feel happy","Tell me a joke"]],
-pt:[["Onde estamos?","Quem mora aqui?","Conta uma história","O que posso misturar?",
-     "Onde está meu gato?","Como viajo no mapa?","Ajuda-me a ler uma palavra","Estou triste"],
-    ["Que lugares existem?","Quem é Elías?","O que tem no meu quarto?",
-     "O que sai com fagulha dourada e pó de lua?","Como me deito na cama?",
-     "Que horas são em Hollowmere?","Estou contente","Conta uma piada"]],
-ja:[["ここはどこ？","だれが住んでいるの？","お話をして","何を混ぜられる？",
-     "ねこはどこ？","地図でどうやって旅するの？","言葉を読むのを手伝って","さみしいな"],
-    ["どんな場所がある？","エリアスはだれ？","わたしの部屋に何がある？",
-     "金色の火花と月の粉で何ができる？","ベッドにどうやって寝るの？",
-     "ホロウミアは何時？","うれしいな","笑い話をして"]]};
-const TALK_CHIP_COLORS=["#c9a45c","#9fc48a","#e8a0b4","#a8c8e8","#c8a8e8","#e8d29a","#7ac8b8","#e8b48a"];
+/* Solo 4 preguntas grandes con dibujo: lo mínimo para un niño */
+const TALK_QUESTIONS=[
+ {icon:"castle",color:"#c9a45c",
+  label:L("¿Dónde estamos?","Where are we?","Onde estamos?","ここはどこ？")},
+ {icon:"book",color:"#e8a0b4",
+  label:L("Un cuento","A story","Uma história","お話")},
+ {icon:"cat",color:"#a8c8e8",
+  label:L("Mi gato","My cat","Meu gato","ねこ")},
+ {icon:"star",color:"#9fc48a",
+  label:L("Leer una palabra","Read a word","Ler uma palavra","言葉を読む")}];
+const TALK_QUERIES=[
+ L("¿Dónde estamos?","Where are we?","Onde estamos?","ここはどこ？"),
+ L("Cuéntame un cuento","Tell me a story","Conta uma história","お話をして"),
+ L("¿Dónde está mi gato?","Where is my cat?","Onde está meu gato?","ねこはどこ？"),
+ L("Ayúdame a leer una palabra","Help me read a word","Ajuda-me a ler uma palavra","言葉を読むのを手伝って")];
 
 /* ---------- Cerebro cerrado: intenciones solo del juego ---------- */
 const MorwenBrain={
@@ -10441,7 +10533,7 @@ const MorwenBrain={
 /* ---------- Panel de conversación: micrófono opcional con adulto ---------- */
 const TalkUI={
   returnMode:"playing", micEnabled:false, listening:false, rec:null,
-  chipSet:0, confirmArmed:false, confirmTimer:null, greeted:false,
+  gateOpen:false, confirmArmed:false, confirmTimer:null, greeted:false,
   raf:0, lastAnswer:"",
   portrait:{ x:150, vx:0, facing:1, phase:0, moving:false, running:false,
     interactT:0, blink:0, blinkNext:2, sitT:0, lying:false, lieT:0, poseDY:0,
@@ -10511,48 +10603,50 @@ const TalkUI={
     this.disarmConfirm();
     cancelAnimationFrame(this.raf); this.raf=0;
     $("talkHeard").textContent="";
-    $("talkInput").value="";
     $("talkStatus").textContent="";
+    this.gateOpen=false;
     UIController.setMode(this.returnMode);
   },
   refresh(){
-    $("talkPill").textContent=talkT("pill");
     $("talkTitle").textContent=talkT("title");
-    $("talkSub").textContent=talkT("sub");
-    $("talkInput").placeholder=talkT("writePh");
-    $("btnTalkSend").textContent=talkT("send");
+    $("btnTalkRepeat").textContent=talkT("repeat");
     $("btnMicOff").textContent=talkT("micOff");
     $("btnTalkFloat").setAttribute("aria-label",talkT("floatLabel"));
     $("btnTalkFloat").title=talkT("floatLabel")+" (H)";
+    const fl=$("talkFloatLabel"); if(fl) fl.textContent=talkT("floatLabel");
     const pauseBtn=$("btnTalkPause");
     if(pauseBtn) pauseBtn.textContent=talkT("floatLabel").toUpperCase();
     const hasSR=this.hasMic();
     const gate=$("talkGate"), micBtn=$("btnTalkMic");
-    if(!hasSR){
-      gate.hidden=false;
-      $("talkGateText").textContent=talkT("noSR");
-      $("btnMicAdult").hidden=true;
-      $("talkGateNote").textContent=talkT("gateNote");
-      micBtn.disabled=true;
-      $("talkMicLabel").textContent=talkT("micNoSR");
-      $("btnMicOff").hidden=true;
-    } else if(!this.micEnabled){
-      gate.hidden=false;
-      $("talkGateText").textContent=talkT("gateText");
-      const adult=$("btnMicAdult");
-      adult.hidden=false;
-      adult.textContent=this.confirmArmed?talkT("gateConfirm"):talkT("gateBtn");
-      $("talkGateNote").textContent=talkT("gateNote");
-      micBtn.disabled=true;
-      $("talkMicLabel").textContent=talkT("micLocked");
-      $("btnMicOff").hidden=true;
-    } else {
+    const adultLink=$("btnMicAdultToggle");
+    adultLink.textContent=talkT("adultLink");
+    adultLink.setAttribute("aria-expanded",String(this.gateOpen&&!this.micEnabled));
+    $("talk").classList.toggle("mic-on",this.micEnabled);
+    if(this.micEnabled){
       gate.hidden=true;
       micBtn.disabled=false;
       micBtn.classList.toggle("listening",this.listening);
       micBtn.setAttribute("aria-pressed",String(this.listening));
       $("talkMicLabel").textContent=this.listening?talkT("micListening"):talkT("micTalk");
       $("btnMicOff").hidden=false;
+    } else {
+      /* Micrófono escondido: solo aparece si un adulto lo busca */
+      micBtn.disabled=true;
+      micBtn.classList.remove("listening");
+      $("btnMicOff").hidden=true;
+      gate.hidden=!this.gateOpen;
+      if(this.gateOpen){
+        if(!hasSR){
+          $("talkGateText").textContent=talkT("noSR");
+          $("btnMicAdult").hidden=true;
+        } else {
+          $("talkGateText").textContent=talkT("gateText");
+          const adult=$("btnMicAdult");
+          adult.hidden=false;
+          adult.textContent=this.confirmArmed?talkT("gateConfirm"):talkT("gateBtn");
+        }
+        $("talkGateNote").textContent=talkT("gateNote");
+      }
     }
     if(state.mode==="talk") this.renderChips();
   },
@@ -10560,26 +10654,18 @@ const TalkUI={
     const wrap=$("talkChips");
     if(!wrap) return;
     wrap.innerHTML="";
-    const sets=TALK_CHIPS[Prefs.lang]||TALK_CHIPS.es;
-    const set=sets[this.chipSet%sets.length];
-    set.forEach((q,i)=>{
+    TALK_QUESTIONS.forEach((q,i)=>{
       const b=document.createElement("button");
-      b.type="button"; b.className="talk-chip";
-      const dot=document.createElement("span");
-      dot.className="dot"; dot.style.background=TALK_CHIP_COLORS[i%TALK_CHIP_COLORS.length];
-      b.appendChild(dot);
-      b.appendChild(document.createTextNode(q));
-      b.addEventListener("click",()=>{ AudioController.init(); this.ask(q,"chip"); });
+      b.type="button"; b.className="talk-question";
+      b.innerHTML=iconSVG(q.icon,q.color,42);
+      const span=document.createElement("span");
+      span.textContent=loc(q.label);
+      b.appendChild(span);
+      b.setAttribute("aria-label",loc(TALK_QUERIES[i]));
+      b.addEventListener("click",()=>{
+        AudioController.init(); this.ask(loc(TALK_QUERIES[i]),"chip"); });
       wrap.appendChild(b);
     });
-    const more=document.createElement("button");
-    more.type="button"; more.className="talk-chip more";
-    more.textContent=talkT("moreIdeas");
-    more.addEventListener("click",()=>{
-      this.chipSet=(this.chipSet+1)%sets.length;
-      AudioController.click(); this.renderChips();
-    });
-    wrap.appendChild(more);
   },
   showAnswer(text,intent){
     this.lastAnswer=text;
@@ -10625,6 +10711,7 @@ const TalkUI={
   micOff(){
     this.stopListening();
     this.micEnabled=false;
+    this.gateOpen=false;
     this.disarmConfirm();
     this.refresh();
     $("talkStatus").textContent="";
@@ -10791,25 +10878,16 @@ const TalkUI={
     });
     $("btnTalkPause").addEventListener("click",()=>this.open("paused"));
     $("btnCloseTalk").addEventListener("click",()=>this.close());
+    $("btnMicAdultToggle").addEventListener("click",()=>{
+      this.gateOpen=!this.gateOpen;
+      if(!this.gateOpen) this.disarmConfirm();
+      this.refresh();
+    });
     $("btnMicAdult").addEventListener("click",()=>this.adultTap());
     $("btnTalkMic").addEventListener("click",()=>this.toggleListen());
     $("btnMicOff").addEventListener("click",()=>this.micOff());
-    $("talkForm").addEventListener("submit",e=>{
-      e.preventDefault();
-      const v=$("talkInput").value;
-      $("talkInput").value="";
-      if(v.trim()) this.ask(v,"write");
-    });
     $("btnTalkRepeat").addEventListener("click",()=>{
       if(this.lastAnswer) this.showAnswer(this.lastAnswer,"repeat");
-    });
-    $("btnTalkVoicePause").addEventListener("click",()=>Voice.pauseToggle());
-    $("btnTalkLang").addEventListener("click",()=>{
-      this.stopListening();
-      const next=LANGS[(LANGS.indexOf(Prefs.lang)+1)%LANGS.length];
-      setLanguage(next,false);
-      this.refresh();
-      this.showAnswer(talkT("hello"),"saludo");
     });
     addEventListener("keydown",e=>{
       if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)) return;
@@ -10927,35 +11005,44 @@ runQA=function(){
       });
       setLanguage("es",false);
       return ok?"EN/PT/JA responden del juego":false; });
-    test("Panel: preguntas tocables, respuesta con palabras y boca",()=>{
-      TalkUI.micEnabled=false; TalkUI.confirmArmed=false;
+    test("Panel simple: 4 dibujos grandes, sin escribir ni paneles",()=>{
+      TalkUI.micEnabled=false; TalkUI.confirmArmed=false; TalkUI.gateOpen=false;
       TalkUI.open("qa");
-      const chips=document.querySelectorAll("#talkChips .talk-chip");
-      const micBtn=$("btnTalkMic");
-      const big=micBtn.getBoundingClientRect().height>=64;
-      const gated=micBtn.disabled===true&&!$("talkGate").hidden;
-      chips[0].click();
+      const cards=document.querySelectorAll("#talkChips .talk-question");
+      const icons=document.querySelectorAll("#talkChips .talk-question svg").length;
+      const big=cards.length&&cards[0].getBoundingClientRect().height>=80;
+      const hidden=$("btnTalkMic").disabled===true&&$("talkGate").hidden&&
+        getComputedStyle($("talkMicRow")).display==="none"&&!$("talkInput");
+      cards[0].click();
       const words=document.querySelectorAll("#talkAnswer .w").length;
       for(let i=0;i<8;i++) Voice.update(.05);
       const mouth=(state.morwen.mouthOpen||0)>.01||!!Voice.current;
-      const ok=state.mode==="talk"&&chips.length>=9&&big&&gated&&words>=4&&mouth;
+      const ok=state.mode==="talk"&&cards.length===4&&icons===4&&big&&hidden&&
+        words>=4&&mouth;
       Voice.stop();
-      return ok?chips.length+" preguntas · botón "+Math.round(micBtn.getBoundingClientRect().height)+
-        "px · "+words+" palabras tocables":false; });
-    test("Micrófono: adulto confirma dos veces y se puede apagar",()=>{
-      TalkUI.micEnabled=false; TalkUI.confirmArmed=false; TalkUI.refresh();
-      const hasSR=!!TalkUI.speechCtor();
-      if(!hasSR){
+      return ok?"4 preguntas con dibujo · micrófono escondido · "+
+        words+" palabras tocables":false; });
+    test("Micrófono escondido: adulto lo busca y confirma dos veces",()=>{
+      TalkUI.micEnabled=false; TalkUI.confirmArmed=false; TalkUI.gateOpen=false;
+      TalkUI.refresh();
+      const startsHidden=$("talkGate").hidden&&$("btnTalkMic").disabled;
+      $("btnMicAdultToggle").click();
+      const gateShown=!$("talkGate").hidden;
+      if(!TalkUI.hasMic()){
         const fallback=$("talkGateText").textContent.length>10&&$("btnTalkMic").disabled;
-        return fallback?"sin reconocimiento: tocar preguntas o escribir":false;
+        TalkUI.gateOpen=false; TalkUI.refresh();
+        return startsHidden&&gateShown&&fallback?
+          "sin reconocimiento aquí: tocar un dibujo":false;
       }
       TalkUI.adultTap();
       const armed=TalkUI.confirmArmed&&!TalkUI.micEnabled;
       TalkUI.adultTap();
-      const on=TalkUI.micEnabled&&!$("btnTalkMic").disabled;
+      const on=TalkUI.micEnabled&&!$("btnTalkMic").disabled&&
+        $("talk").classList.contains("mic-on");
       TalkUI.micOff();
-      const off=!TalkUI.micEnabled&&$("btnTalkMic").disabled;
-      return armed&&on&&off?"confirmación simple de adulto + apagado":false; });
+      const off=!TalkUI.micEnabled&&$("btnTalkMic").disabled&&$("talkGate").hidden;
+      return startsHidden&&gateShown&&armed&&on&&off?
+        "escondido → adulto confirma → apagado y escondido":false; });
     test("Sin guardar voz: la partida no lleva micrófono ni texto",()=>{
       const json=JSON.stringify(SaveController.serialize());
       return !/micEnabled|transcript|talkHeard|ultimaPregunta/.test(json)
@@ -10967,10 +11054,9 @@ runQA=function(){
         fav&&fav.href.startsWith("data:image/svg+xml")
         ?"árbol + Morwen leyendo + gato + castillo, SVG propio":false; });
     test("Cerrar el panel limpia y vuelve al modo anterior",()=>{
-      $("talkInput").value="prueba";
       TalkUI.close();
       return state.mode==="qa"&&$("talk").hidden&&
-        $("talkHeard").textContent===""&&$("talkInput").value===""&&
+        $("talkHeard").textContent===""&&!TalkUI.gateOpen&&
         !TalkUI.listening?"limpio, sin escucha activa":false; });
   } finally {
     TalkUI.stopListening();
@@ -11117,7 +11203,7 @@ runQA=function(){
   test("Micrófono: nativo o web, preguntas tocables de respaldo",()=>{
     if(TalkUI.nativeListen()) return "reconocimiento nativo del APK";
     if(TalkUI.speechCtor()) return "reconocimiento web";
-    return "sin micrófono aquí: tocar preguntas o escribir"; });
+    return "sin micrófono aquí: tocar un dibujo"; });
   test("Botón audible de probar la voz en menú y pausa",()=>{
     const n=document.querySelectorAll(".btn-test-voice").length;
     return n>=2?n+" botones de prueba de voz":false; });
@@ -11154,6 +11240,27 @@ runQA=function(){
       UIController.setMode(saved.mode);
       Voice.stop();
     } });
+  test("Sin ruido de fondo: no hay viento ni crujido en bucle",()=>{
+    return !("windGain" in AudioController)&&!("crackleGain" in AudioController)&&
+      !("noiseBuffer" in AudioController)
+      ?"sin fuentes de ruido continuo":false; });
+  test("Música mística tenue con control y atenuación al hablar",()=>{
+    try{ AudioController.init(); }catch(e){}
+    if(!AudioController.ctx||!AudioController.musicGain)
+      return "sin AudioContext en este aparato: nada suena de fondo";
+    const savedMusic=Prefs.music;
+    AudioController.setMusicOn(true);
+    const base=AudioController.musicTarget();
+    const savedCurrent=Voice.current;
+    Voice.current={speakerId:"morwen"}; Voice.paused=false;
+    const duck=AudioController.musicTarget();
+    Voice.current=savedCurrent;
+    AudioController.setMusicOn(false);
+    const off=AudioController.musicTarget()===0&&!AudioController.musicTimer;
+    AudioController.setMusicOn(savedMusic);
+    const btn=$("btnMusicToggle");
+    return base<=.15&&duck<base&&off&&!!btn
+      ?"base "+base+" · al hablar "+duck+" · botón en pausa":false; });
   test("Overlays sin tapar los controles de juego",()=>{
     const z=getComputedStyle($("menu")).zIndex;
     return z==="50"&&!!$("btnAction")&&!!$("btnLeft")
@@ -11170,7 +11277,7 @@ window.__HW = { state, WORLD, ROOM, InteractionController, SaveController, UICon
   AtlasUI, AtlasData, TravelAnchor, TERRITORIES, TERR_ORDER, TERR_NPCS,
   Workshop, WorkshopData, INGREDIENTS, RECIPES, FAMILIES,
   Storybook, StoryData, STORIES, TerritoryDialogue, tt, loc, HudMenu,
-  MorwenBrain, TalkUI, testVoice,
+  MorwenBrain, TalkUI, testVoice, AudioController,
   setClock(h){ state.clockMin=h*60; updateTerritory(); },
   teleport(x){ const B=sceneBounds(); state.morwen.x=clamp(x,B.minX,B.maxX); CameraController.snap(); },
   interact(){ InteractionController.trigger(); } };
