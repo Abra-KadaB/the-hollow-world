@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%22116%22%20fill%3D%22%2326304f%22%2F%3E%3Cpath%20d%3D%22M196%2030a17%2017%200%201%200%2012%2027%2020%2020%200%200%201-12-27z%22%20fill%3D%22%23e8d29a%22%2F%3E%3Cpath%20d%3D%22M138%20182V104l14-16%2014%2016v78z%22%20fill%3D%22%233c3149%22%2F%3E%3Cpath%20d%3D%22M132%20106l20-30%2020%2030z%22%20fill%3D%22%237a2233%22%2F%3E%3Cpath%20d%3D%22M172%20182v-58l12-13%2012%2013v58z%22%20fill%3D%22%23332847%22%2F%3E%3Cpath%20d%3D%22M167%20122l17-25%2017%2025z%22%20fill%3D%22%235f1a2b%22%2F%3E%3Crect%20x%3D%22147%22%20y%3D%22116%22%20width%3D%228%22%20height%3D%2213%22%20rx%3D%224%22%20fill%3D%22%23e8d29a%22%2F%3E%3Cpath%20d%3D%22M0%20198Q70%20174%20132%20190T240%20186V240H0z%22%20fill%3D%22%232e4a33%22%2F%3E%3Cpath%20d%3D%22M84%20210C80%20176%2078%20150%2070%20126M84%20210C90%20178%2096%20156%20108%20138%22%20fill%3D%22none%22%20stroke%3D%22%232e2118%22%20stroke-width%3D%2213%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22%232e4a33%22%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%22104%22%20r%3D%2234%22%2F%3E%3Ccircle%20cx%3D%2292%22%20cy%3D%2282%22%20r%3D%2240%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22106%22%20r%3D%2230%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2341513a%22%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2294%22%20r%3D%2220%22%2F%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%2276%22%20r%3D%2222%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20214l14-34h18l14%2034q-23%208-46%200z%22%20fill%3D%22%237a2233%22%2F%3E%3Cg%20fill%3D%22%231b1524%22%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22152%22%20r%3D%2215%22%2F%3E%3Ccircle%20cx%3D%22114%22%20cy%3D%22152%22%20r%3D%2215%22%2F%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%22128%22%20r%3D%2217%22%2F%3E%3C%2Fg%3E%3Cellipse%20cx%3D%2297%22%20cy%3D%22150%22%20rx%3D%2214%22%20ry%3D%2216%22%20fill%3D%22%23f2ddc4%22%2F%3E%3Cpath%20d%3D%22M97%20190C86%20182%2074%20182%2066%20186v18c8-4%2020-4%2031%204z%22%20fill%3D%22%23efe3c8%22%2F%3E%3Cpath%20d%3D%22M97%20190c11-8%2023-8%2031-4v18c-8-4-20-4-31%204z%22%20fill%3D%22%23e8d29a%22%2F%3E%3Cg%20fill%3D%22%2317121f%22%3E%3Cellipse%20cx%3D%22140%22%20cy%3D%22206%22%20rx%3D%2215%22%20ry%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22190%22%20r%3D%2211%22%2F%3E%3Cpath%20d%3D%22M132%20184l-3-10%2010%205zM148%20184l3-10-10%205z%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%22112%22%20fill%3D%22none%22%20stroke%3D%22%23c9a45c%22%20stroke-width%3D%226%22%2F%3E%3C%2Fsvg%3E">
 <title>THE HOLLOW WORLD — A World Between Shadow and Wonder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -602,10 +602,218 @@
     #pause .vol-row{margin:8px 0 0}
     #pause input[type=range]{height:38px}
   }
+  /* ---------- BUILD 009 · Morwen te escucha (IA cerrada del juego) ---------- */
+  #btnTalkFloat{width:60px;height:60px;min-height:60px;border-radius:50%;
+    border:2px solid var(--gold);background:rgba(122,34,51,.72);color:var(--ivory);
+    display:grid;place-items:center;backdrop-filter:blur(4px);
+    box-shadow:0 10px 26px rgba(0,0,0,.5)}
+  #btnTalkFloat svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.9;
+    stroke-linecap:round;stroke-linejoin:round}
+  #btnTalkFloat:active{transform:scale(.94)}
+  body.talk #hudMenuWrap,body.talk #territory,body.talk #prompt,body.talk #touch{display:none}
+  #talk .card{padding:14px clamp(12px,3vw,26px) 16px}
+  .talk-grid{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:start}
+  .talk-portrait{position:relative;border:1px solid rgba(201,164,92,.4);border-radius:18px;
+    overflow:hidden;background:radial-gradient(ellipse at 50% 30%,rgba(201,164,92,.16),transparent 60%),
+    linear-gradient(180deg,#26304f 0%,#2b2138 62%,#1d1626 100%)}
+  #talkCanvas{display:block;width:100%;height:auto;aspect-ratio:300/380}
+  .talk-name{position:absolute;left:0;right:0;bottom:0;padding:6px 8px;text-align:center;
+    font-family:Cinzel,serif;letter-spacing:.22em;font-size:13px;color:var(--gold);
+    background:linear-gradient(180deg,transparent,rgba(10,8,20,.82))}
+  .talk-bubble{border:1px solid rgba(201,164,92,.45);border-radius:18px;padding:14px 16px;
+    background:rgba(239,227,200,.06);min-height:104px}
+  #talkAnswer{margin:0;font-size:clamp(20px,3.4vw,25px);line-height:1.42}
+  body.words #talkAnswer{font-size:clamp(22px,3.8vw,28px)}
+  #talkHeard{margin:10px 0 0;font-size:16.5px;font-style:italic;color:#d8c9a8;min-height:22px}
+  #talkStatus{margin:8px 2px 0;font-size:16.5px;color:#e8d29a;min-height:24px;text-align:center}
+  .talk-mic-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
+  #btnTalkMic{width:84px;height:84px;min-height:84px;border-radius:50%;flex:none;
+    border:3px solid var(--gold);background:linear-gradient(180deg,#93304a,#6d1e30);
+    color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.55);
+    transition:transform .15s,opacity .2s}
+  #btnTalkMic svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.9;
+    stroke-linecap:round;stroke-linejoin:round}
+  #btnTalkMic:active{transform:scale(.95)}
+  #btnTalkMic[disabled]{opacity:.38;box-shadow:none}
+  #btnTalkMic.listening{animation:talkPulse 1.1s ease-in-out infinite;background:linear-gradient(180deg,#b03a57,#7a2233)}
+  @keyframes talkPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,164,92,.55)}
+    50%{box-shadow:0 0 0 16px rgba(201,164,92,0)}}
+  @media (prefers-reduced-motion:reduce){#btnTalkMic.listening{animation:none}}
+  #talkMicLabel{font-family:Cinzel,serif;font-size:14px;letter-spacing:.12em;color:var(--ivory);
+    max-width:190px;line-height:1.35}
+  body.ja #talkMicLabel{font-family:inherit;letter-spacing:.03em}
+  .talk-gate{margin-top:12px;border:1px dashed rgba(201,164,92,.55);border-radius:16px;
+    padding:12px 14px;background:rgba(10,8,20,.45);text-align:center}
+  .talk-gate p{margin:0 0 10px;font-size:17px;line-height:1.4;color:#e9dcbc}
+  .talk-gate .btn{width:min(460px,100%);min-width:0;white-space:normal;line-height:1.35}
+  .talk-gate .gate-note{margin:9px 0 0;font-size:14.5px;font-style:italic;color:var(--ash)}
+  .talk-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+  .talk-chip{min-height:54px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(24,17,34,.85);color:var(--ivory);font-size:18px;line-height:1.25;
+    display:inline-flex;align-items:center;gap:8px;transition:background .15s,transform .12s}
+  .talk-chip:hover,.talk-chip:active{background:rgba(122,34,51,.85)}
+  .talk-chip:active{transform:scale(.97)}
+  .talk-chip .dot{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid rgba(239,227,200,.6)}
+  .talk-chip.more{border-style:dashed;color:#e8d29a;font-family:Cinzel,serif;font-size:13px;letter-spacing:.1em}
+  body.ja .talk-chip.more{font-family:inherit}
+  .talk-write{display:flex;gap:8px;margin-top:14px}
+  #talkInput{flex:1;min-width:0;min-height:54px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(10,8,20,.6);color:var(--ivory);font-family:inherit;font-size:19px;
+    padding:10px 18px}
+  #talkInput::placeholder{color:rgba(216,201,168,.55)}
+  #btnTalkSend{width:auto;min-width:118px;padding:10px 18px}
+  .talk-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+  .talk-tools .voice-btn{font-size:16px}
+  #btnMicOff{color:#e8a0b4}
+  @media (max-width:720px){
+    #talk .feature-sub{display:none}
+    .talk-grid{grid-template-columns:118px minmax(0,1fr);gap:11px}
+    .talk-bubble{padding:11px 13px;min-height:0}
+    #talkAnswer{font-size:19.5px}
+    .talk-gate{padding:10px 12px}
+    .talk-gate p{font-size:15.5px;margin-bottom:8px}
+    #btnTalkMic{width:76px;height:76px;min-height:76px}
+    #talkMicLabel{font-size:12.5px;max-width:130px}
+    .talk-chip{font-size:17px;min-height:52px;padding:8px 14px}
+    #btnTalkFloat{width:56px;height:56px;min-height:56px}
+  }
+  /* Logo oficial opción 5: árbol, Morwen leyendo, gato y castillo */
+  .logo-oficial{display:block;width:100%;height:auto}
+  #menu .crest{width:min(178px,46vw);height:auto;margin:0 auto 4px;color:inherit}
+  .pause-logo{width:96px;margin:0 auto 6px}
+  @media (orientation:portrait) and (max-height:860px){
+    #menu .crest{width:min(118px,34vw)}
+    .pause-logo{width:68px}
+  }
+  @media (orientation:landscape) and (max-height:540px){
+    .pause-logo{display:none}
+    .talk-grid{grid-template-columns:150px minmax(0,1fr)}
+    #talk .feature-sub{display:none}
+    #btnTalkMic{width:68px;height:68px;min-height:68px}
+    .talk-bubble{min-height:80px}
+  }
 </style>
 </head>
 <body>
 <div id="stage">
+  <!-- Logo oficial (opción 5): Morwen leyendo bajo el árbol antiguo,
+       su gato y el castillo gótico detrás. SVG propio, sin imagen externa. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="hwLogoSky" cx="50%" cy="30%" r="85%">
+        <stop offset="0%" stop-color="#33415e"/><stop offset="55%" stop-color="#26304f"/>
+        <stop offset="100%" stop-color="#17121f"/>
+      </radialGradient>
+      <linearGradient id="hwLogoHill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#41513a"/><stop offset="100%" stop-color="#1d2b33"/>
+      </linearGradient>
+      <clipPath id="hwLogoClip"><circle cx="120" cy="120" r="114"/></clipPath>
+      <symbol id="hwLogo" viewBox="0 0 240 240">
+        <g clip-path="url(#hwLogoClip)">
+          <rect width="240" height="240" fill="url(#hwLogoSky)"/>
+          <g fill="#efe3c8">
+            <circle cx="34" cy="42" r="2"/><circle cx="66" cy="26" r="1.6"/>
+            <circle cx="104" cy="38" r="1.8"/><circle cx="150" cy="24" r="1.5"/>
+            <circle cx="206" cy="66" r="1.8"/><circle cx="24" cy="86" r="1.5"/>
+            <circle cx="188" cy="34" r="2.2"/>
+          </g>
+          <path d="M196 30a17 17 0 1 0 12 27 20 20 0 0 1-12-27z" fill="#e8d29a"/>
+          <!-- Castillo gótico detrás del árbol -->
+          <g stroke="#17121f" stroke-width="3" stroke-linejoin="round">
+            <path d="M138 178V104l14-16 14 16v74z" fill="#3c3149"/>
+            <path d="M132 106l20-30 20 30z" fill="#7a2233"/>
+            <path d="M172 178v-58l12-13 12 13v58z" fill="#332847"/>
+            <path d="M167 122l17-25 17 25z" fill="#5f1a2b"/>
+            <path d="M112 178v-44l11-12 11 12v44z" fill="#2b2138"/>
+            <path d="M108 136l15-22 15 22z" fill="#7a2233"/>
+            <rect x="108" y="158" width="92" height="24" fill="#3c3149"/>
+          </g>
+          <g fill="#e8d29a">
+            <rect x="147" y="116" width="8" height="13" rx="4"/>
+            <rect x="147" y="140" width="8" height="13" rx="4"/>
+            <rect x="180" y="132" width="7" height="11" rx="3.5"/>
+            <rect x="119" y="144" width="7" height="11" rx="3.5"/>
+            <path d="M146 182v-12a6 6 0 0 1 12 0v12z"/>
+          </g>
+          <path d="M152 76v-12l13 5-13 5" fill="#c9a45c"/>
+          <!-- Colina -->
+          <path d="M0 196Q70 172 132 188T240 184V240H0z" fill="url(#hwLogoHill)"/>
+          <path d="M0 196Q70 172 132 188T240 184" fill="none" stroke="#9fc48a"
+            stroke-width="2.5" opacity=".55"/>
+          <!-- Árbol antiguo -->
+          <g stroke="#17121f" stroke-linecap="round">
+            <path d="M84 208C80 176 78 150 70 126M84 208C90 178 96 156 108 138
+                     M80 160C64 148 52 146 40 150M90 152C104 140 118 136 132 140"
+              fill="none" stroke="#2e2118" stroke-width="13"/>
+            <path d="M84 208C80 176 78 150 70 126M84 208C90 178 96 156 108 138"
+              fill="none" stroke="#4a3423" stroke-width="6"/>
+          </g>
+          <g fill="#2e4a33" stroke="#17121f" stroke-width="2.5">
+            <circle cx="52" cy="104" r="34"/><circle cx="92" cy="82" r="40"/>
+            <circle cx="128" cy="106" r="30"/><circle cx="70" cy="126" r="28"/>
+            <circle cx="112" cy="128" r="24"/>
+          </g>
+          <g fill="#41513a">
+            <circle cx="66" cy="94" r="20"/><circle cx="104" cy="76" r="22"/>
+            <circle cx="124" cy="104" r="15"/>
+          </g>
+          <g fill="#e8d29a">
+            <circle cx="48" cy="116" r="2.6"/><circle cx="88" cy="66" r="2.6"/>
+            <circle cx="122" cy="92" r="2.4"/><circle cx="70" cy="132" r="2.2"/>
+            <circle cx="106" cy="122" r="2.2"/>
+          </g>
+          <!-- Morwen leyendo bajo el árbol -->
+          <g stroke="#17121f" stroke-width="2.6" stroke-linejoin="round">
+            <path d="M74 212l14-34h18l14 34q-23 8-46 0z" fill="#7a2233"/>
+            <path d="M88 178h18l4 34H84z" fill="#1d1626"/>
+          </g>
+          <g fill="#1b1524">
+            <circle cx="80" cy="152" r="15"/><circle cx="114" cy="152" r="15"/>
+            <circle cx="84" cy="136" r="16"/><circle cx="110" cy="136" r="16"/>
+            <circle cx="97" cy="128" r="17"/>
+          </g>
+          <ellipse cx="97" cy="150" rx="14" ry="16" fill="#f2ddc4"/>
+          <g fill="#2a1e33">
+            <ellipse cx="91" cy="150" rx="2.6" ry="3.8"/>
+            <ellipse cx="103" cy="150" rx="2.6" ry="3.8"/>
+          </g>
+          <path d="M93 160q4 3 8 0" fill="none" stroke="#8a3b4a" stroke-width="2"
+            stroke-linecap="round"/>
+          <circle cx="97" cy="124" r="4" fill="#9c3049" stroke="#c9a45c" stroke-width="1.6"/>
+          <!-- Libro abierto con luz -->
+          <g stroke="#17121f" stroke-width="2.4" stroke-linejoin="round">
+            <path d="M97 190C86 182 74 182 66 186v18c8-4 20-4 31 4z" fill="#efe3c8"/>
+            <path d="M97 190c11-8 23-8 31-4v18c-8-4-20-4-31 4z" fill="#e8d29a"/>
+          </g>
+          <g stroke="#8d8496" stroke-width="2" stroke-linecap="round">
+            <path d="M72 192q10-3 19 2M72 198q10-3 19 2M103 194q10-5 19-2M103 200q10-5 19-2"/>
+          </g>
+          <circle cx="97" cy="186" r="16" fill="#e8d29a" opacity=".22"/>
+          <!-- Gato negro -->
+          <g fill="#17121f" stroke="#17121f" stroke-width="2.4" stroke-linejoin="round">
+            <ellipse cx="140" cy="204" rx="15" ry="12"/>
+            <circle cx="140" cy="188" r="11"/>
+            <path d="M132 182l-3-10 10 5zM148 182l3-10-10 5z"/>
+            <path d="M153 208q16 2 14-14" fill="none" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g fill="#e8d29a">
+            <ellipse cx="136" cy="188" rx="1.8" ry="2.6"/>
+            <ellipse cx="144" cy="188" rx="1.8" ry="2.6"/>
+          </g>
+          <!-- Farolillos del sendero -->
+          <g stroke="#c9a45c" stroke-width="2">
+            <path d="M36 214v-16M204 210v-16"/>
+          </g>
+          <circle cx="36" cy="194" r="5" fill="#e8d29a"/>
+          <circle cx="204" cy="190" r="5" fill="#e8d29a"/>
+        </g>
+        <circle cx="120" cy="120" r="114" fill="none" stroke="#c9a45c" stroke-width="4"/>
+        <circle cx="120" cy="120" r="106" fill="none" stroke="#c9a45c"
+          stroke-width="1.6" opacity=".65"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <canvas id="game" aria-label="THE HOLLOW WORLD — Plaza del Campanario de Hollowmere"></canvas>
 
   <div id="hud">
@@ -618,6 +826,9 @@
         <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <div id="hudBtns" role="menu" hidden>
+        <button class="icon-btn" id="btnTalk" role="menuitem" aria-label="Hablar con Morwen" title="Hablar con Morwen (H)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><span class="hud-label">Hablar con Morwen</span>
+        </button>
         <button class="icon-btn" id="btnAtlas" role="menuitem" aria-label="Atlas de Maravillas" title="Atlas (M)">
           <svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span class="hud-label">Atlas de Maravillas</span>
         </button>
@@ -666,6 +877,9 @@
       <button class="tbtn" id="btnRight" aria-label="Caminar a la derecha">▶</button>
     </div>
     <div class="pad" style="align-items:flex-end">
+      <button id="btnTalkFloat" aria-label="Hablar con Morwen" title="Hablar con Morwen (H)">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+      </button>
       <button class="tbtn" id="btnSit" aria-label="Sentarse o levantarse" title="Sentarse / levantarse (S)">S</button>
       <button class="tbtn" id="btnRun" aria-label="Correr" aria-pressed="false" title="Correr">»</button>
       <button class="tbtn" id="btnAction" aria-label="Interactuar">E</button>
@@ -675,8 +889,8 @@
   <!-- Menú principal -->
   <section class="overlay" id="menu">
     <div class="card">
-      <div class="crest" aria-hidden="true">
-        <svg viewBox="0 0 64 64"><path d="M14 58V26l18-14 18 14v32"/><path d="M8 58h48"/><path d="M32 12v6"/><path d="M26 34a6 7 0 0 1 12 0l1.5 5h-15z"/><circle cx="32" cy="42" r="1.6"/><path d="M27 58v-8a5 5 0 0 1 10 0v8"/><path d="M46 10a7 7 0 1 0 6 11 8.5 8.5 0 0 1-6-11z"/></svg>
+      <div class="crest" role="img" aria-label="Logo oficial: Morwen leyendo bajo el árbol antiguo, su gato y el castillo gótico detrás">
+        <svg class="logo-oficial" viewBox="0 0 240 240" aria-hidden="true"><use href="#hwLogo"/></svg>
       </div>
       <div class="game-title">THE <span>HOLLOW</span> WORLD</div>
       <p class="subtitle">A WORLD BETWEEN SHADOW AND WONDER</p>
@@ -708,17 +922,21 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
       </div>
       <div class="pref-row" id="menuLangRow" role="group" aria-label="Idioma"></div>
       <div class="pref-row" id="menuModeRow" role="group" aria-label="Modo de lectura"></div>
-      <p class="build-tag" id="buildTag">Builds 006-008 · Atlas, Taller y Cuentos</p>
+      <p class="build-tag" id="buildTag">Build 009 · Morwen te escucha</p>
     </div>
   </section>
 
   <!-- Pausa -->
   <section class="overlay" id="pause" hidden>
     <div class="card panel">
+      <div class="pause-logo" role="img" aria-label="Logo oficial de THE HOLLOW WORLD">
+        <svg class="logo-oficial" viewBox="0 0 240 240" aria-hidden="true"><use href="#hwLogo"/></svg>
+      </div>
       <h2>PAUSA</h2>
       <p class="sub" id="pauseSub">Hollowmere respira contigo.</p>
       <div class="menu-btns">
         <button class="btn primary" id="btnResume">CONTINUAR</button>
+        <button class="btn" id="btnTalkPause">HABLAR CON MORWEN</button>
         <button class="btn" id="btnExport">GUARDAR PARTIDA (ARCHIVO)</button>
         <button class="btn" id="btnLoadPause">CARGAR PARTIDA (ARCHIVO)</button>
         <button class="btn" id="btnCreatorPause">PERSONAJES</button>
@@ -726,7 +944,7 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
         <button class="btn" id="btnAtlasPause">ATLAS DE MARAVILLAS</button>
         <button class="btn" id="btnWorkshopPause">TALLER DE PEQUEÑAS MARAVILLAS</button>
         <button class="btn" id="btnStoryPause">LIBRO VIVO DE CUENTOS</button>
-        <button class="btn" id="btnQA">QA INTEGRAL · FASES 1 A 8</button>
+        <button class="btn" id="btnQA">QA INTEGRAL · FASES 1 A 9</button>
         <button class="btn" id="btnRestart">REINICIAR LA PLAZA</button>
         <button class="btn" id="btnToMenu">MENÚ PRINCIPAL</button>
       </div>
@@ -1011,11 +1229,58 @@ y conoce a quienes habitan la plaza: bibliotecario, comerciante, cuidador, herbo
     </div>
   </section>
 
+  <!-- BUILD 009 · Morwen te escucha: compañera cerrada, solo del juego -->
+  <section class="overlay" id="talk" hidden aria-label="Hablar con Morwen">
+    <div class="card panel wide-card">
+      <div class="feature-head">
+        <span class="progress-pill" id="talkPill">SOLO DEL JUEGO ✦</span>
+        <h2 id="talkTitle">HABLA CON MORWEN</h2>
+        <button class="chip" id="btnCloseTalk" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="feature-sub" id="talkSub"></p>
+      <div class="talk-grid">
+        <div class="talk-portrait">
+          <canvas id="talkCanvas" width="300" height="380" aria-hidden="true"></canvas>
+          <div class="talk-name">MORWEN</div>
+        </div>
+        <div>
+          <div class="talk-bubble">
+            <p id="talkAnswer" aria-live="polite"></p>
+            <p id="talkHeard"></p>
+          </div>
+          <p id="talkStatus" aria-live="polite"></p>
+          <div class="talk-mic-row">
+            <button id="btnTalkMic" disabled aria-label="Hablar">
+              <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+            </button>
+            <span id="talkMicLabel"></span>
+          </div>
+        </div>
+      </div>
+      <div class="talk-gate" id="talkGate">
+        <p id="talkGateText"></p>
+        <button class="btn primary" id="btnMicAdult"></button>
+        <p class="gate-note" id="talkGateNote"></p>
+      </div>
+      <div class="talk-chips" id="talkChips" role="group" aria-label="Preguntas para tocar"></div>
+      <form class="talk-write" id="talkForm">
+        <input id="talkInput" maxlength="120" autocomplete="off" enterkeyhint="send">
+        <button class="btn primary" id="btnTalkSend" type="submit"></button>
+      </form>
+      <div class="talk-tools">
+        <button class="voice-btn" id="btnTalkRepeat" aria-label="Escuchar otra vez">↻ 🔊</button>
+        <button class="voice-btn" id="btnTalkVoicePause" aria-label="Pausar o seguir la voz">⏸</button>
+        <button class="voice-btn" id="btnTalkLang" aria-label="Cambiar idioma">🌐</button>
+        <button class="voice-btn" id="btnMicOff" hidden></button>
+      </div>
+    </div>
+  </section>
+
   <!-- QA integral -->
   <section class="overlay" id="qa" hidden>
     <div class="card panel wide-card">
       <h2>QA INTEGRAL</h2>
-      <p class="sub" id="qaSummary">Fases 1 a 8 + HUD mínimo y pantalla completa. Las pruebas se ejecutan en vivo y restauran tu partida al terminar.</p>
+      <p class="sub" id="qaSummary">Fases 1 a 9 + HUD mínimo y pantalla completa. Las pruebas se ejecutan en vivo y restauran tu partida al terminar.</p>
       <div class="qa-list" id="qaList"></div>
       <div class="creator-actions">
         <button class="btn primary" id="btnRunQA">EJECUTAR QA</button>
@@ -1092,9 +1357,9 @@ es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territor
  helpWalk:"Caminar", helpRun:"Correr", helpInteract:"Interactuar / hablar", helpPause:"Pausa",
  helpSit:"Sentarse / levantarse", helpCharDecor:"Personajes · Decorar", helpPlace:"Colocar lo que llevas",
  helpRepeat:"Escuchar otra vez", helpMobile:"En móvil", touchButtons:"BOTONES TÁCTILES",
- buildTag:"Builds 006-008 · Atlas de Maravillas, Taller y Libro Vivo de Cuentos · ES/EN/PT/JA",
+ buildTag:"Build 009 · Morwen te escucha · Atlas, Taller y Cuentos · ES/EN/PT/JA",
  pauseTitle:"PAUSA", resume:"CONTINUAR", characters:"PERSONAJES", decorateRoom:"DECORAR LA HABITACIÓN",
- qaBtn:"QA INTEGRAL · FASES 1 A 8", restartPlaza:"REINICIAR LA PLAZA", mainMenu:"MENÚ PRINCIPAL",
+ qaBtn:"QA INTEGRAL · FASES 1 A 9", restartPlaza:"REINICIAR LA PLAZA", mainMenu:"MENÚ PRINCIPAL",
  volume:"VOLUMEN", language:"IDIOMA", readingMode:"LECTURA", voice:"Voz",
  modeListen:"🎧 Escuchar", modeRead:"📖 Leer", modeTogether:"👀 Leer conmigo", modeWords:"🔤 Aprender palabras",
  bagSub:"Aún huele a papel nuevo y a lluvia.", back:"VOLVER",
@@ -1112,7 +1377,7 @@ es:{ menuLede:"Morwen y su gato despiertan en Hollowmere. Explora siete territor
  selInfo:"Seleccionado: {name} · arrástralo para moverlo · tamaño ×{scale} · giro {rot}°",
  rotate:"Girar", size:"Tamaño",
  qaTitle:"QA INTEGRAL", runQA:"EJECUTAR QA",
- qaSub:"Fases 1 a 8. Las pruebas se ejecutan en vivo y restauran tu partida al terminar.",
+ qaSub:"Fases 1 a 9. Las pruebas se ejecutan en vivo y restauran tu partida al terminar.",
  territoryPlaza:"Plaza del Campanario", territoryRoom:"Habitación de Morwen",
  territorySubPlaza:"Hollowmere · entre la sombra y el asombro", territorySubRoom:"Hollowmere · tu rincón",
  carrying:"Llevas: {name} · F para colocarlo", sitBtn:"SENTARSE", runBtn:"CORRER",
@@ -1195,9 +1460,9 @@ en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mi
  helpWalk:"Walk", helpRun:"Run", helpInteract:"Interact / talk", helpPause:"Pause",
  helpSit:"Sit down / stand up", helpCharDecor:"Characters · Decorate", helpPlace:"Place what you carry",
  helpRepeat:"Listen again", helpMobile:"On mobile", touchButtons:"TOUCH BUTTONS",
- buildTag:"Builds 006-008 · Atlas of Wonders, Workshop and Living Storybook · ES/EN/PT/JA",
+ buildTag:"Build 009 · Morwen Listens · Atlas, Workshop and Storybook · ES/EN/PT/JA",
  pauseTitle:"PAUSE", resume:"CONTINUE", characters:"CHARACTERS", decorateRoom:"DECORATE THE ROOM",
- qaBtn:"FULL QA · PHASES 1 TO 8", restartPlaza:"RESTART THE SQUARE", mainMenu:"MAIN MENU",
+ qaBtn:"FULL QA · PHASES 1 TO 9", restartPlaza:"RESTART THE SQUARE", mainMenu:"MAIN MENU",
  volume:"VOLUME", language:"LANGUAGE", readingMode:"READING", voice:"Voice",
  modeListen:"🎧 Listen", modeRead:"📖 Read", modeTogether:"👀 Read with me", modeWords:"🔤 Learn words",
  bagSub:"It still smells of new paper and rain.", back:"BACK",
@@ -1215,7 +1480,7 @@ en:{ menuLede:"Morwen and her cat wake up in Hollowmere. Explore seven lands, mi
  selInfo:"Selected: {name} · drag to move it · size ×{scale} · turn {rot}°",
  rotate:"Turn", size:"Size",
  qaTitle:"FULL QA", runQA:"RUN QA",
- qaSub:"Phases 1 to 8. Tests run live and restore your game when they finish.",
+ qaSub:"Phases 1 to 9. Tests run live and restore your game when they finish.",
  territoryPlaza:"Bell Tower Square", territoryRoom:"Morwen's Room",
  territorySubPlaza:"Hollowmere · between shadow and wonder", territorySubRoom:"Hollowmere · your corner",
  carrying:"Carrying: {name} · F to place it", sitBtn:"SIT", runBtn:"RUN",
@@ -1298,9 +1563,9 @@ pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete território
  helpWalk:"Caminhar", helpRun:"Correr", helpInteract:"Interagir / falar", helpPause:"Pausa",
  helpSit:"Sentar / levantar", helpCharDecor:"Personagens · Decorar", helpPlace:"Colocar o que você leva",
  helpRepeat:"Ouvir de novo", helpMobile:"No celular", touchButtons:"BOTÕES DE TOQUE",
- buildTag:"Builds 006-008 · Atlas de Maravilhas, Oficina e Livro Vivo de Contos · ES/EN/PT/JA",
+ buildTag:"Build 009 · Morwen Ouve-te · Atlas, Oficina e Livro Vivo · ES/EN/PT/JA",
  pauseTitle:"PAUSA", resume:"CONTINUAR", characters:"PERSONAGENS", decorateRoom:"DECORAR O QUARTO",
- qaBtn:"QA COMPLETO · FASES 1 A 8", restartPlaza:"REINICIAR A PRAÇA", mainMenu:"MENU PRINCIPAL",
+ qaBtn:"QA COMPLETO · FASES 1 A 9", restartPlaza:"REINICIAR A PRAÇA", mainMenu:"MENU PRINCIPAL",
  volume:"VOLUME", language:"IDIOMA", readingMode:"LEITURA", voice:"Voz",
  modeListen:"🎧 Ouvir", modeRead:"📖 Ler", modeTogether:"👀 Ler comigo", modeWords:"🔤 Aprender palavras",
  bagSub:"Ainda cheira a papel novo e a chuva.", back:"VOLTAR",
@@ -1318,7 +1583,7 @@ pt:{ menuLede:"Morwen e seu gato acordam em Hollowmere. Explore sete território
  selInfo:"Selecionado: {name} · arraste para mover · tamanho ×{scale} · giro {rot}°",
  rotate:"Girar", size:"Tamanho",
  qaTitle:"QA COMPLETO", runQA:"EXECUTAR QA",
- qaSub:"Fases 1 a 8. Os testes rodam ao vivo e restauram seu jogo ao terminar.",
+ qaSub:"Fases 1 a 9. Os testes rodam ao vivo e restauram seu jogo ao terminar.",
  territoryPlaza:"Praça do Campanário", territoryRoom:"Quarto da Morwen",
  territorySubPlaza:"Hollowmere · entre a sombra e o encanto", territorySubRoom:"Hollowmere · seu cantinho",
  carrying:"Levando: {name} · F para colocar", sitBtn:"SENTAR", runBtn:"CORRER",
@@ -1401,9 +1666,9 @@ ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚ましま�
  helpWalk:"歩く", helpRun:"走る", helpInteract:"調べる・話す", helpPause:"ポーズ",
  helpSit:"座る・立つ", helpCharDecor:"キャラクター・へや飾り", helpPlace:"持っている物を置く",
  helpRepeat:"もう一度聞く", helpMobile:"スマホでは", touchButtons:"タッチボタン",
- buildTag:"Builds 006-008 · ふしぎの地図、工房、生きている絵本 · ES/EN/PT/JA",
+ buildTag:"Build 009 · モルウェンが聞くよ · 地図、工房、絵本 · ES/EN/PT/JA",
  pauseTitle:"ポーズ", resume:"つづける", characters:"キャラクター", decorateRoom:"へやを飾る",
- qaBtn:"QAチェック · フェーズ1〜8", restartPlaza:"広場をはじめから", mainMenu:"メインメニュー",
+ qaBtn:"QAチェック · フェーズ1〜9", restartPlaza:"広場をはじめから", mainMenu:"メインメニュー",
  volume:"音量", language:"ことば", readingMode:"よみかた", voice:"声",
  modeListen:"🎧 聞く", modeRead:"📖 読む", modeTogether:"👀 いっしょに読む", modeWords:"🔤 言葉を覚える",
  bagSub:"新しい紙と雨のにおいがします。", back:"もどる",
@@ -1421,7 +1686,7 @@ ja:{ menuLede:"モルウェンとねこはホロウミアで目を覚ましま�
  selInfo:"選んだ物：{name} · ドラッグで動かす · 大きさ ×{scale} · 向き {rot}°",
  rotate:"回す", size:"大きさ",
  qaTitle:"QAチェック", runQA:"QAを実行",
- qaSub:"フェーズ1〜8。テストはその場で実行され、終わるとゲームが元にもどります。",
+ qaSub:"フェーズ1〜9。テストはその場で実行され、終わるとゲームが元にもどります。",
  territoryPlaza:"鐘楼の広場", territoryRoom:"モルウェンのへや",
  territorySubPlaza:"ホロウミア · かげとふしぎのあいだ", territorySubRoom:"ホロウミア · あなたの場所",
  carrying:"持っている物：{name} · Fで置く", sitBtn:"座る", runBtn:"走る",
@@ -5169,7 +5434,7 @@ const QAUI = {
     const fails=results.filter(r=>!r.pass).map(r=>r.name+(r.detail?" ["+r.detail+"]":""));
     $("qaSummary").textContent="Resultado: "+passed+"/"+results.length+" PASS"+
       (fails.length?" · FAIL: "+fails.join("; "):" · sin fallos")+" · "+
-      "Fases 1 a 8 (voz, idiomas, atlas, taller y cuentos), ejecutado en vivo "+
+      "Fases 1 a 9 (voz, idiomas, atlas, taller, cuentos y Morwen te escucha), ejecutado en vivo "+
       "y con tu partida restaurada. Pendiente honesto: prueba táctil, de audio y "+
       "de voces del dispositivo en el A35.";
     AudioController.init(); AudioController.chime();
@@ -9153,9 +9418,9 @@ runQA=function(){
       $("btnHudMenu").getAttribute("aria-expanded")==="false";
     HudMenu.setOpen(true);
     const shown=!$("hudBtns").hidden&&
-      document.querySelectorAll("#hudBtns .icon-btn").length===10;
+      document.querySelectorAll("#hudBtns .icon-btn").length===11;
     HudMenu.setOpen(false);
-    return hidden&&shown?"1 botón + 10 acciones agrupadas":false; });
+    return hidden&&shown?"1 botón + 11 acciones agrupadas":false; });
   test("Territorio efímero: sin textos permanentes",()=>{
     const el=$("territory");
     return !document.querySelector("#territory .logo-mini")&&
@@ -9192,6 +9457,1267 @@ runQA=function(){
     return !!$("btnFullscreen")?"botón en el desplegable":false; });
   return R.concat(R2);
 };
+
+/* =====================================================================
+   BUILD 009 — MORWEN TE ESCUCHA · compañera cerrada del juego
+   IA cerrada para menores: cerebro de intenciones SOLO de Hollowmere
+   (lugares, personajes, objetos, cuentos, ingredientes, cómo jugar,
+   lectura, emociones amables, gato, casa, mapa). Sin chat abierto,
+   sin enlaces, sin datos personales y sin guardar voz ni texto:
+   el micrófono es opcional, lo activa un adulto en cada sesión, el
+   reconocimiento es el del dispositivo y nada se guarda en la partida.
+   Respuestas cortas con voz + boca por visemas + palabra resaltada
+   en ES latino / EN / PT / JA, reutilizando Voice y renderWords.
+   ===================================================================== */
+const TALK_L10N={
+es:{pill:"SOLO DEL JUEGO ✦",title:"HABLA CON MORWEN",
+ sub:"Pregúntame de Hollowmere: lugares, amigos, cuentos, mezclas y palabras. Toca una pregunta o habla conmigo.",
+ floatLabel:"Hablar con Morwen",micTalk:"TOCA Y HABLA",micListening:"TE ESCUCHO… TOCA PARA PARAR",
+ micLocked:"El micrófono lo activa un adulto",micNoSR:"Este aparato no escucha voz aquí",
+ gateText:"Para un adulto: el micrófono es opcional. Morwen solo responde del juego, no guarda la voz y no pide datos.",
+ gateBtn:"SOY UN ADULTO: ACTIVAR MICRÓFONO",gateConfirm:"¿SEGURO? TOCA OTRA VEZ PARA ACTIVAR",
+ gateNote:"Se apaga al cerrar el juego. Sin micrófono también puedes tocar preguntas o escribir.",
+ noSR:"Este aparato no tiene reconocimiento de voz aquí. No pasa nada: toca una pregunta o escribe.",
+ micReady:"Micrófono listo. Toca el botón grande y habla cerquita.",
+ statusListen:"Te escucho… di tu pregunta del juego.",
+ heard:"Dijiste: ",writePh:"Escribe tu pregunta del juego…",send:"PREGUNTAR",
+ moreIdeas:"MÁS IDEAS ↻",micOff:"Apagar micrófono (adulto)",
+ errDenied:"El micrófono quedó apagado. Un adulto puede revisarlo en los ajustes del aparato. Mientras, toca una pregunta.",
+ errNoSpeech:"No te escuché bien. Toca el botón y prueba otra vez, cerquita.",
+ errGeneric:"La voz se escondió un momento. Toca una pregunta o escribe tu duda.",
+ hello:"¡Hola! Soy Morwen. Pregúntame de Hollowmere: un lugar, un amigo, un cuento o una palabra."},
+en:{pill:"GAME ONLY ✦",title:"TALK WITH MORWEN",
+ sub:"Ask me about Hollowmere: places, friends, stories, mixes and words. Tap a question or talk to me.",
+ floatLabel:"Talk with Morwen",micTalk:"TAP AND TALK",micListening:"LISTENING… TAP TO STOP",
+ micLocked:"A grown-up turns the microphone on",micNoSR:"This device cannot listen here",
+ gateText:"For a grown-up: the microphone is optional. Morwen only answers about the game, never saves voice and never asks for personal data.",
+ gateBtn:"I AM A GROWN-UP: TURN ON MICROPHONE",gateConfirm:"SURE? TAP AGAIN TO TURN IT ON",
+ gateNote:"It turns off when the game closes. Without a microphone you can still tap questions or type.",
+ noSR:"This device has no speech recognition here. No problem: tap a question or type.",
+ micReady:"Microphone ready. Tap the big button and talk close to it.",
+ statusListen:"I am listening… ask your game question.",
+ heard:"You said: ",writePh:"Type your game question…",send:"ASK",
+ moreIdeas:"MORE IDEAS ↻",micOff:"Turn microphone off (grown-up)",
+ errDenied:"The microphone stayed off. A grown-up can check it in the device settings. Meanwhile, tap a question.",
+ errNoSpeech:"I did not hear you well. Tap the button and try again, close to it.",
+ errGeneric:"The voice hid for a moment. Tap a question or type your question.",
+ hello:"Hi! I am Morwen. Ask me about Hollowmere: a place, a friend, a story or a word."},
+pt:{pill:"SÓ DO JOGO ✦",title:"FALE COM A MORWEN",
+ sub:"Pergunta-me de Hollowmere: lugares, amigos, histórias, misturas e palavras. Toca numa pergunta ou fala comigo.",
+ floatLabel:"Falar com a Morwen",micTalk:"TOCA E FALA",micListening:"ESTOU A OUVIR… TOCA PARA PARAR",
+ micLocked:"Um adulto ativa o microfone",micNoSR:"Este aparelho não ouve voz aqui",
+ gateText:"Para um adulto: o microfone é opcional. A Morwen só responde do jogo, não guarda a voz e não pede dados.",
+ gateBtn:"SOU UM ADULTO: ATIVAR MICROFONE",gateConfirm:"TENS A CERTEZA? TOCA OUTRA VEZ",
+ gateNote:"Desliga-se ao fechar o jogo. Sem microfone também podes tocar perguntas ou escrever.",
+ noSR:"Este aparelho não tem reconhecimento de voz aqui. Não faz mal: toca numa pergunta ou escreve.",
+ micReady:"Microfone pronto. Toca no botão grande e fala pertinho.",
+ statusListen:"Estou a ouvir… faz a tua pergunta do jogo.",
+ heard:"Disseste: ",writePh:"Escreve a tua pergunta do jogo…",send:"PERGUNTAR",
+ moreIdeas:"MAIS IDEIAS ↻",micOff:"Desligar microfone (adulto)",
+ errDenied:"O microfone ficou desligado. Um adulto pode ver nos ajustes do aparelho. Entretanto, toca numa pergunta.",
+ errNoSpeech:"Não te ouvi bem. Toca no botão e tenta outra vez, pertinho.",
+ errGeneric:"A voz escondeu-se um momento. Toca numa pergunta ou escreve a tua dúvida.",
+ hello:"Olá! Sou a Morwen. Pergunta-me de Hollowmere: um lugar, um amigo, uma história ou uma palavra."},
+ja:{pill:"ゲームのことだけ ✦",title:"モルウェンと話そう",
+ sub:"ホロウミアのことを聞いてね。場所、友だち、お話、混ぜもの、言葉。質問をタップするか、話しかけてね。",
+ floatLabel:"モルウェンと話す",micTalk:"タップして話してね",micListening:"聞いているよ…タップで止まるよ",
+ micLocked:"マイクは大人がつけるよ",micNoSR:"この機械はここで声を聞けないよ",
+ gateText:"大人へ：マイクは任意です。モルウェンはゲームのことだけ答え、声を保存せず、個人のことを聞きません。",
+ gateBtn:"大人です：マイクをつける",gateConfirm:"本当に？もう一度タップしてね",
+ gateNote:"ゲームを閉じると消えます。マイクなしでも、質問をタップしたり書いたりできます。",
+ noSR:"この機械にはここで音声認識がありません。大丈夫、質問をタップするか書いてね。",
+ micReady:"マイクの準備ができたよ。大きいボタンをタップして、近くで話してね。",
+ statusListen:"聞いているよ…ゲームの質問をしてね。",
+ heard:"言ったこと：",writePh:"ゲームの質問を書いてね…",send:"聞く",
+ moreIdeas:"ほかの質問 ↻",micOff:"マイクを消す（大人）",
+ errDenied:"マイクは消えたままです。大人が機械の設定を見てください。その間、質問をタップしてね。",
+ errNoSpeech:"よく聞こえなかったよ。ボタンをタップして、近くでもう一度話してね。",
+ errGeneric:"声が少し隠れたみたい。質問をタップするか、書いてね。",
+ hello:"こんにちは！モルウェンです。ホロウミアのことを聞いてね。場所、友だち、お話、言葉。"}};
+function talkT(key){ return (TALK_L10N[Prefs.lang]&&TALK_L10N[Prefs.lang][key])||TALK_L10N.es[key]||key; }
+const TALK_CHIPS={
+es:[["¿Dónde estamos?","¿Quién vive aquí?","Cuéntame un cuento","¿Qué puedo mezclar?",
+     "¿Dónde está mi gato?","¿Cómo viajo en el mapa?","Ayúdame a leer una palabra","Estoy triste"],
+    ["¿Qué lugares hay?","¿Quién es Elías?","¿Qué hay en mi habitación?",
+     "¿Qué sale con chispa dorada y polvo de luna?","¿Cómo me acuesto en mi cama?",
+     "¿Qué hora es en Hollowmere?","Estoy contento","Cuéntame un chiste"]],
+en:[["Where are we?","Who lives here?","Tell me a story","What can I mix?",
+     "Where is my cat?","How do I travel on the map?","Help me read a word","I feel sad"],
+    ["What places are there?","Who is Elías?","What is in my room?",
+     "What do golden spark and moon powder make?","How do I lie on my bed?",
+     "What time is it in Hollowmere?","I feel happy","Tell me a joke"]],
+pt:[["Onde estamos?","Quem mora aqui?","Conta uma história","O que posso misturar?",
+     "Onde está meu gato?","Como viajo no mapa?","Ajuda-me a ler uma palavra","Estou triste"],
+    ["Que lugares existem?","Quem é Elías?","O que tem no meu quarto?",
+     "O que sai com fagulha dourada e pó de lua?","Como me deito na cama?",
+     "Que horas são em Hollowmere?","Estou contente","Conta uma piada"]],
+ja:[["ここはどこ？","だれが住んでいるの？","お話をして","何を混ぜられる？",
+     "ねこはどこ？","地図でどうやって旅するの？","言葉を読むのを手伝って","さみしいな"],
+    ["どんな場所がある？","エリアスはだれ？","わたしの部屋に何がある？",
+     "金色の火花と月の粉で何ができる？","ベッドにどうやって寝るの？",
+     "ホロウミアは何時？","うれしいな","笑い話をして"]]};
+const TALK_CHIP_COLORS=["#c9a45c","#9fc48a","#e8a0b4","#a8c8e8","#c8a8e8","#e8d29a","#7ac8b8","#e8b48a"];
+
+/* ---------- Cerebro cerrado: intenciones solo del juego ---------- */
+const MorwenBrain={
+  counter:0,
+  INTENTS:["saludo","quien-eres","donde-estamos","lugares","territorio","mapa-viaje",
+    "personajes","personaje","gato","casa-habitacion","objetos","objeto","cuentos","cuento",
+    "ingredientes","ingrediente","combinacion","mezclar","como-jugar","leer-palabra",
+    "emocion","hora","progreso","diversion","gracias","adios","fuera-de-tema","cuidado"],
+  norm(s){
+    return String(s||"").toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g,"")
+      .replace(/[¿?¡!.,;:()"«»“”'’]/g," ")
+      .replace(/\s+/g," ").trim();
+  },
+  has(q,terms){ return terms.some(t=>q.includes(this.norm(t))); },
+  pick(arr){ return arr[this.counter++%arr.length]; },
+  /* nombres del juego en los 4 idiomas, para reconocer la pregunta */
+  entityNames(obj){ return LANGS.map(l=>obj&&obj[l]).filter(Boolean); },
+  matchByName(q,items,namesOf){
+    let best=null,bestLen=0;
+    items.forEach(it=>{
+      namesOf(it).forEach(n=>{
+        const nn=this.norm(n);
+        if(nn.length>=3&&q.includes(nn)&&nn.length>bestLen){ best=it;bestLen=nn.length; }
+      });
+    });
+    return best;
+  },
+  matchByWord(q,items,namesOf){
+    const stop=new Set(["de","la","el","los","las","una","uno","del","que","con","para",
+      "of","the","a","an","do","da","dos","das","em","no","na","se","sin","sem"]);
+    const words=q.split(" ").filter(w=>w.length>=4&&!stop.has(w));
+    let best=null,bestLen=0;
+    items.forEach(it=>{
+      namesOf(it).forEach(n=>{
+        this.norm(n).split(" ").forEach(w=>{
+          if(w.length>=4&&!stop.has(w)&&words.includes(w)&&w.length>bestLen){
+            best=it;bestLen=w.length; }
+        });
+      });
+    });
+    return best;
+  },
+  fill(tpl,vars){
+    let s=loc(tpl);
+    for(const k in vars) s=s.split("{"+k+"}").join(vars[k]);
+    return s;
+  },
+  answer(intent,text){ return {intent,text}; },
+  ask(raw){
+    const q=this.norm(raw);
+    const rawStr=String(raw||"");
+    if(!q) return this.answer("fuera-de-tema",loc(this.pick(this.FALLBACK)));
+    /* 1 · Cuidado: datos personales, secretos, daño. Nunca repetir lo dicho. */
+    if(/\b[\w.+-]+@[\w-]+\.[\w.]+\b/.test(rawStr)||/\d[\d\s-]{6,}\d/.test(rawStr)||
+       this.has(q,["telefono","phone","telefone","電話","direccion","address","endereco","住所",
+        "contrasena","password","senha","パスワード","mi nombre es","my name is","meu nome e",
+        "わたしの名前は","donde vivo","where do i live","onde eu moro","住んでいる場所",
+        "mi escuela","my school","minha escola","わたしの学校","secreto","secret","segredo","秘密",
+        "mandame una foto","send a photo","manda uma foto","写真を送って",
+        "encontrarnos","meet me alone","encontrar sozinho","一人で会おう"]))
+      return this.answer("cuidado",loc(L(
+        "Eso no lo necesitamos en Hollowmere y no me lo cuentes aquí. Mejor exploremos: ¿un lugar, un cuento o mi gato?",
+        "We do not need that in Hollowmere, and please do not tell me here. Let us explore instead: a place, a story or my cat?",
+        "Não precisamos disso em Hollowmere e não me contes aqui. Vamos explorar: um lugar, uma história ou meu gato?",
+        "それはホロウミアではいらないよ。ここでは言わないでね。代わりに探検しよう。場所、お話、ねこ、どれがいい？")));
+    if(this.has(q,["quiero morir","kill myself","quero morrer","死にたい","me pegan","hit me",
+        "batem em mim","たたかれる","me hacen dano","hurt me","fazem mal","いじめ"]))
+      return this.answer("cuidado",loc(L(
+        "Eso es importante: cuéntaselo ahora a un adulto de confianza cerquita de ti. Yo te espero aquí, en Hollowmere, con mi gato.",
+        "That is important: please tell a trusted grown-up near you right now. I will wait for you here in Hollowmere, with my cat.",
+        "Isso é importante: conta agora a um adulto de confiança pertinho de ti. Eu espero aqui, em Hollowmere, com meu gato.",
+        "それは大事なことだよ。今、近くにいる信頼できる大人に話してね。わたしはねことホロウミアで待っているよ。")));
+    /* 2 · Saludos y quién es Morwen */
+    if(this.has(q,["gracias","thank","obrigad","ありがとう"]))
+      return this.answer("gracias",loc(this.pick([
+        L("¡De nada! La campana y yo estamos contentas. ¿Seguimos explorando?",
+          "You are welcome! The bell and I are happy. Shall we keep exploring?",
+          "De nada! O sino e eu estamos contentes. Continuamos a explorar?",
+          "どういたしまして！鐘もわたしもうれしいよ。探検をつづける？"),
+        L("Con gusto. Para eso están las amigas de Hollowmere.",
+          "With pleasure. That is what Hollowmere friends are for.",
+          "Com gosto. Para isso servem as amigas de Hollowmere.",
+          "喜んで。ホロウミアの友だちはそのためにいるんだよ。")])));
+    if(this.has(q,["adios","bye","tchau","さようなら","hasta luego","see you","ate logo","またね"]))
+      return this.answer("adios",loc(L(
+        "¡Hasta luego! Mi gato y yo te esperamos junto a la farola.",
+        "See you soon! My cat and I will wait for you by the lantern.",
+        "Até logo! Meu gato e eu esperamos por ti junto ao lampião.",
+        "またね！ねことわたしはランプのそばで待っているよ。")));
+    if(this.has(q,["quien eres","who are you","quem es tu","quem e voce","あなたはだれ","だれですか",
+        "como te llamas","your name","como te chamas","seu nome","名前は何"])&&
+       !this.matchNpc(q))
+      return this.answer("quien-eres",loc(L(
+        "Soy Morwen: pelo rizado, abrigo rojo vino y un gato negro. Vivo en Hollowmere y solo sé de este juego. Pregúntame de aquí.",
+        "I am Morwen: curly hair, a wine-red coat and a black cat. I live in Hollowmere and I only know this game. Ask me about here.",
+        "Sou a Morwen: cabelo cacheado, casaco vermelho-vinho e um gato preto. Vivo em Hollowmere e só sei deste jogo. Pergunta-me daqui.",
+        "モルウェンだよ。くるくる髪、ワインレッドのコート、黒ねこ。ホロウミアに住んでいて、このゲームのことだけ知っているよ。")));
+    if(this.has(q,["como estas","how are you","como estas tu","como voce esta","元気"])&&
+       !this.has(q,["estoy","i feel","i am sad","i am happy","さみしい","うれしい"]))
+      return this.answer("saludo",loc(L(
+        "Muy bien, gracias. La campana practicó mi nombre y el gato durmió en mi cama. ¿Y tú, cómo te sientes hoy?",
+        "Very well, thank you. The bell practiced my name and the cat slept on my bed. How do you feel today?",
+        "Muito bem, obrigada. O sino praticou meu nome e o gato dormiu na minha cama. E tu, como te sentes hoje?",
+        "元気だよ、ありがとう。鐘がわたしの名前を練習して、ねこはベッドで寝たよ。あなたは今日どう感じる？")));
+    if(/^(hola|hello|hi|hey|ola|oi|こんにちは|やあ)\b/.test(q)||
+       this.has(q,["buenas tardes","buenos dias","good morning","bom dia","おはよう"]))
+      return this.answer("saludo",loc(this.pick([
+        L("¡Hola! Qué bueno verte en Hollowmere. ¿Exploramos un lugar o leemos un cuento?",
+          "Hi! Good to see you in Hollowmere. Shall we explore a place or read a story?",
+          "Olá! Que bom ver-te em Hollowmere. Exploramos um lugar ou lemos uma história?",
+          "こんにちは！ホロウミアで会えてうれしいよ。場所を探検する？お話を読む？"),
+        L("¡Hola, hola! Mi gato ya levantó las orejas. Pregúntame algo del juego.",
+          "Hello, hello! My cat already lifted his ears. Ask me something about the game.",
+          "Olá, olá! Meu gato já levantou as orelhas. Pergunta-me algo do jogo.",
+          "こんにちは！ねこが耳を立てたよ。ゲームのことを聞いてね。")])));
+    /* 3 · Emociones amables */
+    const emotion=this.matchEmotion(q);
+    if(emotion) return this.answer("emocion",loc(emotion));
+    /* 4 · Ayuda para leer una palabra */
+    if(this.has(q,["leer","read","ler","読","deletrea","spell","soletra","スペル",
+        "como se escribe","how do you write","como se escreve","どう書く","que significa",
+        "what does","o que significa","どういう意味"]))
+      return this.answer("leer-palabra",this.readingHelp(q,rawStr));
+    /* 5 · Cuentos (antes que objetos con nombres parecidos) */
+    if(this.has(q,["cuento","historia","story","stories","お話","物語","絵本"]))
+      return this.storyAnswer(q);
+    /* 6 · Combinaciones e ingredientes */
+    const combo=this.comboAnswer(q);
+    if(combo) return combo;
+    /* 7 · Personajes */
+    const npc=this.matchNpc(q);
+    if(npc) return this.npcAnswer(npc);
+    if(this.has(q,["quien vive","who lives","quem mora","だれが住","personajes","characters",
+        "personagens","登場人物","amigos de hollowmere","friends here","amigos daqui","友だちはだれ"]))
+      return this.answer("personajes",this.fill(L(
+        "En la plaza viven {plaza}. Y en cada territorio hay un amigo más: {terr}. Camina hasta ellos y toca E para hablar.",
+        "In the square live {plaza}. And in every land there is one more friend: {terr}. Walk to them and press E to talk.",
+        "Na praça moram {plaza}. E em cada território há mais um amigo: {terr}. Anda até eles e toca E para falar.",
+        "広場には{plaza}が住んでいるよ。そしてどの土地にも友だちがもう一人：{terr}。歩いて行ってEを押すと話せるよ。"),
+        {plaza:NPCS.map(n=>n.name).join(", "),
+         terr:TERR_ORDER.slice(1).map(id=>TERRITORIES[id].npc.name).join(", ")}));
+    /* 8 · El gato */
+    if(this.has(q,["gato","cat","ねこ","猫","michi","kitty"]))
+      return this.answer("gato",loc(this.pick([
+        L("Mi gato negro me sigue a todas partes, con ojos de luna. Si me siento, él también se sienta. ¿Lo escuchaste maullar?",
+          "My black cat follows me everywhere, with moon eyes. If I sit, he sits too. Did you hear him meow?",
+          "Meu gato preto segue-me para todo o lado, com olhos de lua. Se me sento, ele também se senta. Ouviste-o miar?",
+          "黒ねこは月の目でどこへでもついてくるよ。わたしが座ると、ねこも座るよ。鳴き声、聞こえた？"),
+        L("Está cerquita de mí, como siempre. Le gusta la leche tibia y dormir en mi cama.",
+          "He is close to me, as always. He likes warm milk and sleeping on my bed.",
+          "Está pertinho de mim, como sempre. Gosta de leite morno e de dormir na minha cama.",
+          "いつも近くにいるよ。あたたかいミルクと、わたしのベッドで寝るのが好き。")])));
+    /* 9 · Lugares, mapa y viajes */
+    const terr=this.matchTerritory(q);
+    if(terr) return this.territoryAnswer(terr);
+    if(this.has(q,["donde estamos","where are we","onde estamos","ここはどこ","que lugar es este",
+        "what place is this","que lugar e este","ここは何"]))
+      return this.whereAnswer();
+    if(this.has(q,["que lugares","what places","que lugares existem","どんな場所","territorios",
+        "territories","territorios","土地","lugares hay","places are there"]))
+      return this.placesAnswer();
+    if(this.has(q,["mapa","map","地図","viajar","viajo","travel","viajar no mapa","旅","atlas",
+        "como llego","how do i get","como chego","どうやって行く"]))
+      return this.answer("mapa-viaje",this.fill(L(
+        "Abre el Atlas de Maravillas con la tecla M o desde el menú. Toca un lugar abierto y luego «Viajar aquí». Ya abriste {n} de 7 territorios.",
+        "Open the Atlas of Wonders with the M key or from the menu. Tap an open place, then “Travel here”. You have opened {n} of 7 lands.",
+        "Abre o Atlas de Maravilhas com a tecla M ou no menu. Toca num lugar aberto e depois «Viajar aqui». Já abriste {n} de 7 territórios.",
+        "Mキーかメニューから不思議の地図を開いてね。開いている場所をタップして「ここへ旅する」。7つの土地のうち{n}つ開いているよ。"),
+        {n:AtlasData.unlockedCount()}));
+    /* 10 · Casa, habitación y objetos */
+    const obj=this.matchObject(q);
+    if(obj) return this.objectAnswer(obj);
+    if(this.has(q,["habitacion","cuarto","room","quarto","部屋","objetos","objects","objetos do quarto",
+        "何がある","decorar","decorate","decorar o quarto","飾る"]))
+      return this.answer("objetos",this.fill(L(
+        "En mi habitación hay {n} objetos para decorar: cama, silla, espejo, caldero y más. Entra por la puerta de mi casa y toca B o el menú para decorar.",
+        "My room has {n} objects to decorate with: bed, chair, mirror, cauldron and more. Enter through my house door and press B or use the menu to decorate.",
+        "No meu quarto há {n} objetos para decorar: cama, cadeira, espelho, caldeirão e mais. Entra pela porta da minha casa e toca B ou o menu para decorar.",
+        "わたしの部屋には飾れるものが{n}個あるよ。ベッド、椅子、鏡、大鍋など。家のドアから入って、Bかメニューで飾ってね。"),
+        {n:CATALOG.length}));
+    if(this.has(q,["casa","house","casa da morwen","家","acostarme","acuesto","lie on","deitar",
+        "deito","寝る","sentarme","sientate","sit down","sentar","座る","dormir","sleep","dormir na cama"]))
+      return this.answer("casa-habitacion",loc(L(
+        "Mi casa está en la plaza: camina hasta su puerta y toca E para entrar. Adentro, junto a la cama toca E para acostarte, y junto a una silla toca E o S para sentarte.",
+        "My house is in the square: walk to its door and press E to enter. Inside, next to the bed press E to lie down, and next to a chair press E or S to sit.",
+        "Minha casa fica na praça: anda até à porta e toca E para entrar. Lá dentro, junto à cama toca E para deitar, e junto a uma cadeira toca E ou S para sentar.",
+        "わたしの家は広場にあるよ。ドアまで歩いてEで入ってね。中ではベッドのそばでEを押すと寝て、椅子のそばでEかSを押すと座るよ。")));
+    /* 11 · Mezclar e ingredientes en general */
+    if(this.has(q,["mezclar","mix","misturar","混ぜ","caldero","cauldron","caldeirao","大鍋",
+        "ingredientes","ingredients","ingredientes do taller","材料","taller","workshop","工房"]))
+      return this.mixAnswer(q);
+    /* 12 · Cómo jugar */
+    if(this.has(q,["como jugar","how to play","how do i play","como jogar","遊び方","como se juega",
+        "caminar","walk","andar","歩く","correr","run","correr rapido","走る","controles","controls",
+        "controlos","操作","pausa","pause","pausa do jogo","止める","interactuar","interact","interagir"]))
+      return this.howToAnswer(q);
+    /* 13 · Hora, progreso y diversión del juego */
+    if(this.has(q,["que hora","what time","que horas","何時","es de noche","is it night","e noite","夜ですか",
+        "es de dia","is it day","e dia","昼ですか"]))
+      return this.answer("hora",this.fill(L(
+        "En Hollowmere son las {hora}, es {fase}. La plaza cambia con la luz: farolas de noche y hojas de mañana.",
+        "In Hollowmere it is {hora}, {fase}. The square changes with the light: lanterns at night and leaves in the morning.",
+        "Em Hollowmere são {hora}, é {fase}. A praça muda com a luz: lampiões à noite e folhas de manhã.",
+        "ホロウミアは{hora}、{fase}だよ。広場は光で変わるよ。夜はランプ、朝は葉っぱ。"),
+        {hora:clockLabel(),fase:phaseLabel(dayPhase()).toLowerCase()}));
+    if(this.has(q,["cuantas maravillas","how many wonders","quantas maravilhas","不思議はいくつ",
+        "mi progreso","my progress","meu progresso","進み具合","cuantos territorios","how many lands",
+        "quantos territorios","土地はいくつ","finales","endings","finais","終わりはいくつ"]))
+      return this.answer("progreso",this.fill(L(
+        "Llevas {terr} de 7 territorios, {wonders} de 20 maravillas del taller y {endings} de 20 finales de cuentos. ¡Vas muy bien, sin prisa!",
+        "You have {terr} of 7 lands, {wonders} of 20 workshop wonders and {endings} of 20 story endings. You are doing great, no hurry!",
+        "Tens {terr} de 7 territórios, {wonders} de 20 maravilhas da oficina e {endings} de 20 finais de histórias. Vais muito bem, sem pressa!",
+        "土地は7つのうち{terr}つ、工房の不思議は20のうち{wonders}個、お話の終わりは20のうち{endings}個だよ。ゆっくりで大丈夫、すごいよ！"),
+        {terr:AtlasData.unlockedCount(),wonders:WorkshopData.count(),endings:StoryData.endingCount()}));
+    if(this.has(q,["chiste","joke","piada","笑い話","adivinanza","riddle","adivinha","なぞなぞ",
+        "contar hasta","count to","contar ate","数えて","canta","sing","canta uma","歌って"]))
+      return this.funAnswer(q);
+    /* 14 · Fuera de tema: redirigir con cariño a explorar */
+    return this.answer("fuera-de-tema",loc(this.pick(this.FALLBACK)));
+  },
+  FALLBACK:[
+    L("Eso no lo sé, porque solo conozco Hollowmere. Pero ¿quieres que exploremos el bosque o leamos un cuento?",
+      "I do not know that, because I only know Hollowmere. But shall we explore the forest or read a story?",
+      "Isso não sei, porque só conheço Hollowmere. Mas queres explorar a floresta ou ler uma história?",
+      "それは知らないな。わたしはホロウミアのことだけ知っているよ。森を探検する？お話を読む？"),
+    L("Mmm, eso vive fuera de mi juego. Aquí sí puedo ayudarte: lugares, amigos, mezclas, cuentos y palabras.",
+      "Hmm, that lives outside my game. Here I can help you: places, friends, mixes, stories and words.",
+      "Mmm, isso vive fora do meu jogo. Aqui sim posso ajudar: lugares, amigos, misturas, histórias e palavras.",
+      "うーん、それはゲームの外のことだね。ここでは場所、友だち、混ぜもの、お話、言葉なら手伝えるよ。"),
+    L("Mi gato tampoco lo sabe, y él sabe mucho. Pregúntame de Hollowmere: ¿dónde estamos, quién vive aquí o qué puedo mezclar?",
+      "My cat does not know either, and he knows a lot. Ask me about Hollowmere: where are we, who lives here or what can I mix?",
+      "Meu gato também não sabe, e ele sabe muito. Pergunta-me de Hollowmere: onde estamos, quem mora aqui ou o que posso misturar?",
+      "ねこも知らないみたい。ねこは物知りなのに。ホロウミアのことを聞いてね。ここはどこ？だれが住んでいる？何を混ぜられる？")],
+  matchEmotion(q){
+    const E={
+     triste:L("Siento que estés triste. Ven, sentémonos junto a la fuente un ratito. Mi gato se queda cerquita y la campana suena bajito.",
+       "I am sorry you feel sad. Come, let us sit by the fountain a little while. My cat stays close and the bell rings softly.",
+       "Lamento que estejas triste. Vem, sentemo-nos junto à fonte um bocadinho. Meu gato fica pertinho e o sino toca baixinho.",
+       "さみしいんだね。おいで、噴水のそばに少し座ろう。ねこが近くにいて、鐘が小さく鳴るよ。"),
+     miedo:L("Está bien sentir miedo; Hollowmere es oscurito pero amable. Enciende una farola con E y quédate cerquita de mí.",
+       "It is okay to feel scared; Hollowmere is a little dark but kind. Light a lantern with E and stay close to me.",
+       "Está bem sentir medo; Hollowmere é escurinho mas gentil. Acende um lampião com E e fica pertinho de mim.",
+       "怖くても大丈夫。ホロウミアは少し暗いけどやさしいよ。Eでランプをつけて、わたしの近くにいてね。"),
+     enojo:L("Respira despacio conmigo: huele la flor, sopla la vela. Cuando quieras, caminamos hasta el bosque y se nos pasa.",
+       "Breathe slowly with me: smell the flower, blow the candle. When you are ready, we walk to the forest and it passes.",
+       "Respira devagar comigo: cheira a flor, sopra a vela. Quando quiseres, andamos até à floresta e passa.",
+       "いっしょにゆっくり息をしよう。花のにおいをかいで、ろうそくを吹いて。準備ができたら森まで歩こう。"),
+     contento:L("¡Qué bueno! Tu alegría hace brillar las farolas. ¿Lo celebramos con un cuento o una mezcla nueva?",
+       "How lovely! Your happiness makes the lanterns shine. Shall we celebrate with a story or a new mix?",
+       "Que bom! A tua alegria faz brilhar os lampiões. Celebramos com uma história ou uma mistura nova?",
+       "うれしいね！あなたの喜びでランプが光るよ。お話か新しい混ぜものでお祝いする？"),
+     cansado:L("Descansemos. En mi habitación puedes acostarte en la cama con E, y mi gato duerme a los pies.",
+       "Let us rest. In my room you can lie on the bed with E, and my cat sleeps at the foot.",
+       "Descansemos. No meu quarto podes deitar na cama com E, e meu gato dorme aos pés.",
+       "休もう。わたしの部屋でEを押すとベッドに寝られるよ。ねこは足もとで寝るよ。"),
+     aburrido:L("Tengo ideas: mezcla dos ingredientes en el taller, busca la maravilla de este lugar o saluda a un amigo de la plaza.",
+       "I have ideas: mix two ingredients in the workshop, look for this place's wonder or say hi to a friend in the square.",
+       "Tenho ideias: mistura dois ingredientes na oficina, procura a maravilha deste lugar ou cumprimenta um amigo da praça.",
+       "いい考えがあるよ。工房で材料を2つ混ぜる、この場所の不思議を探す、広場の友だちにあいさつする。"),
+     solo:L("Aquí no estás solo: estoy yo, mi gato y toda la plaza. Quédate conmigo y exploremos despacito.",
+       "You are not alone here: there is me, my cat and the whole square. Stay with me and let us explore slowly.",
+       "Aqui não estás só: estou eu, meu gato e toda a praça. Fica comigo e exploramos devagarinho.",
+       "ここでは一人じゃないよ。わたしとねこと広場のみんながいるよ。いっしょにゆっくり探検しよう。")};
+    if(this.has(q,["triste","sad","さみしい","悲しい","quiero llorar","want to cry","quero chorar","泣きたい"])) return E.triste;
+    if(this.has(q,["miedo","scared","afraid","medo","怖い","こわい","asustado","assustado"])) return E.miedo;
+    if(this.has(q,["enojado","enojada","angry","zangado","zangada","怒って","molesto","mad"])) return E.enojo;
+    if(this.has(q,["contento","contenta","feliz","happy","contente","うれしい","嬉しい","alegre"])) return E.contento;
+    if(this.has(q,["cansado","cansada","tired","cansado de","疲れた","つかれた","sueno","sleepy","sono","眠い"])) return E.cansado;
+    if(this.has(q,["aburrido","aburrida","bored","entediado","退屈","たいくつ"])) return E.aburrido;
+    if(this.has(q,["me siento solo","me siento sola","feel alone","feel lonely","sinto-me so","一人ぼっち","ひとりぼっち"])) return E.solo;
+    return null;
+  },
+  VOCAB:[
+    {w:L("luna","moon","lua","つき"),d:L("La luna cuida Hollowmere de noche.",
+      "The moon watches over Hollowmere at night.","A lua cuida de Hollowmere à noite.",
+      "月は夜にホロウミアを見守るよ。")},
+    {w:L("gato","cat","gato","ねこ"),d:L("El gato negro me sigue a todas partes.",
+      "The black cat follows me everywhere.","O gato preto segue-me para todo o lado.",
+      "黒ねこはどこへでもついてくるよ。")},
+    {w:L("libro","book","livro","ほん"),d:L("Cada libro es una puerta pequeña.",
+      "Every book is a little door.","Cada livro é uma portinha.","どの本も小さいドアだよ。")},
+    {w:L("bosque","forest","floresta","もり"),d:L("Los árboles guardan sombra y canciones.",
+      "Trees keep shade and songs.","As árvores guardam sombra e canções.","木は影と歌を守るよ。")},
+    {w:L("campana","bell","sino","かね"),d:L("La campana aprende nombres, nota por nota.",
+      "The bell learns names, note by note.","O sino aprende nomes, nota por nota.",
+      "鐘は一音ずつ名前を覚えるよ。")},
+    {w:L("estrella","star","estrela","ほし"),d:L("Una estrella de bolsillo alumbra el camino a casa.",
+      "A pocket star lights the way home.","Uma estrela de bolso ilumina o caminho de casa.",
+      "ポケットの星は家への道を照らすよ。")}],
+  spell(word){
+    const letters=[...word.replace(/\s+/g,"")];
+    const sep=Prefs.lang==="ja"?"・":"-";
+    return letters.map(c=>Prefs.lang==="ja"?c:c.toUpperCase()).join(sep);
+  },
+  readingHelp(q,rawStr){
+    /* palabra pedida: después de lee/read/leia/読んで/deletrea/spell… */
+    const m=rawStr.match(/(?:lee|leer|read|leia|ler|deletrea|spell|soletra|escribe|write|escreve|significa|means|意味は?|読んで|読む)\s+[«"“']?([\p{L}]{2,18})/iu);
+    let word=m?m[1]:null;
+    const generic=["una","un","a","uma","um","palabra","word","palavra","言葉","ことば","esto","this","isto","これ"];
+    if(word&&generic.includes(this.norm(word))) word=null;
+    if(word){
+      const clean=word.replace(/[^\p{L}-]/gu,"");
+      const known=this.VOCAB.find(v=>LANGS.some(l=>this.norm(v.w[l])===this.norm(clean)));
+      const shown=Prefs.lang==="ja"?clean:clean.charAt(0).toUpperCase()+clean.slice(1).toLowerCase();
+      return this.fill(L(
+        "{w}. {s}. {extra} Toca cada palabra para escucharla otra vez.",
+        "{w}. {s}. {extra} Tap each word to hear it again.",
+        "{w}. {s}. {extra} Toca em cada palavra para ouvir outra vez.",
+        "{w}。{s}。{extra} 言葉をタップするともう一度聞こえるよ。"),
+        {w:shown,s:this.spell(clean),
+         extra:known?loc(known.d):loc(L("Léela despacio, letra por letra, conmigo.",
+           "Read it slowly, letter by letter, with me.",
+           "Lê devagar, letra por letra, comigo.","一文字ずつ、ゆっくりいっしょに読もう。"))});
+    }
+    const v=this.pick(this.VOCAB);
+    const w=loc(v.w);
+    return this.fill(L(
+      "Leamos juntas: {w}. {s}. {d} Toca cada palabra para escucharla.",
+      "Let us read together: {w}. {s}. {d} Tap each word to hear it.",
+      "Vamos ler juntas: {w}. {s}. {d} Toca em cada palavra para ouvir.",
+      "いっしょに読もう：{w}。{s}。{d} 言葉をタップすると聞こえるよ。"),
+      {w:Prefs.lang==="ja"?w:w.charAt(0).toUpperCase()+w.slice(1),s:this.spell(w),d:loc(v.d)});
+  },
+  storyAnswer(q){
+    const story=this.matchByName(q,STORIES,s=>this.entityNames(s.title))||
+                this.matchByWord(q,STORIES,s=>this.entityNames(s.title));
+    if(story&&!this.has(q,["cuentos hay","stories are there","historias existem","お話はいくつ",
+        "lista","list","quais","どんなお話"]))
+      return this.answer("cuento",this.fill(L(
+        "«{title}» empieza así: {start} Ábrelo en el Libro Vivo de Cuentos, con la tecla P o el menú, y elige el camino.",
+        "“{title}” begins like this: {start} Open it in the Living Storybook, with the P key or the menu, and choose the path.",
+        "«{title}» começa assim: {start} Abre-o no Livro Vivo de Histórias, com a tecla P ou o menu, e escolhe o caminho.",
+        "「{title}」はこう始まるよ。{start} Pキーかメニューから生きている絵本を開いて、道を選んでね。"),
+        {title:loc(story.title),start:loc(story.nodes.start.text)}));
+    if(this.has(q,["cuentame","cuenta","tell me","conta","conta-me","お話をして","読んで","lee un cuento",
+        "read a story","le uma historia","historia para dormir","bedtime story"])){
+      const here=STORIES.filter(s=>s.territory===currentTerritoryId());
+      const s=here.length?this.pick(here):this.pick(STORIES);
+      return this.answer("cuento",this.fill(L(
+        "Te cuento «{title}»: {start} Si quieres seguir y elegir, ábrelo en el Libro Vivo con la tecla P.",
+        "Here is “{title}”: {start} If you want to go on and choose, open it in the Living Storybook with the P key.",
+        "Conto-te «{title}»: {start} Se quiseres continuar e escolher, abre-o no Livro Vivo com a tecla P.",
+        "「{title}」をお話しするね。{start} つづきを選ぶなら、Pキーで生きている絵本を開いてね。"),
+        {title:loc(s.title),start:loc(s.nodes.start.text)}));
+    }
+    return this.answer("cuentos",this.fill(L(
+      "Hay 10 cuentos en el Libro Vivo, como «{a}», «{b}» y «{c}». Cada uno tiene 2 finales y ya encontraste {n} de 20. Ábrelo con la tecla P.",
+      "There are 10 stories in the Living Storybook, like “{a}”, “{b}” and “{c}”. Each has 2 endings and you found {n} of 20. Open it with the P key.",
+      "Há 10 histórias no Livro Vivo, como «{a}», «{b}» e «{c}». Cada uma tem 2 finais e já encontraste {n} de 20. Abre-o com a tecla P.",
+      "生きている絵本にはお話が10個あるよ。「{a}」「{b}」「{c}」など。終わりは2つずつで、20のうち{n}個見つけたよ。Pキーで開いてね。"),
+      {a:loc(STORIES[0].title),b:loc(STORIES[1].title),c:loc(STORIES[7].title),
+       n:StoryData.endingCount()}));
+  },
+  comboAnswer(q){
+    /* ingredientes mencionados (nombre completo o palabra clave única) */
+    const found=[];
+    INGREDIENTS.forEach(ing=>{
+      const byName=this.entityNames(ing.name).some(n=>q.includes(this.norm(n)));
+      if(byName&&!found.includes(ing)) found.push(ing);
+    });
+    if(found.length<2){
+      const stop=new Set(["de","la","el","of","the","do","da","sin","sem"]);
+      INGREDIENTS.forEach(ing=>{
+        if(found.includes(ing)) return;
+        const hit=this.entityNames(ing.name).some(n=>
+          this.norm(n).split(" ").some(w=>w.length>=5&&!stop.has(w)&&
+            q.split(" ").includes(w)));
+        if(hit) found.push(ing);
+      });
+    }
+    if(found.length>=2){
+      const key=found.slice(0,3).map(i=>i.id).sort().join("+");
+      const recipe=RECIPE_BY_KEY[key]||
+        RECIPES.find(r=>found.every(f=>r.items.includes(f.id)));
+      if(recipe)
+        return this.answer("combinacion",this.fill(L(
+          "¡Sale «{name}»! {desc} Mézclalos en el caldero del Taller, con la tecla T.",
+          "It makes “{name}”! {desc} Mix them in the Workshop cauldron, with the T key.",
+          "Sai «{name}»! {desc} Mistura-os no caldeirão da Oficina, com a tecla T.",
+          "「{name}」ができるよ！{desc} Tキーで工房の大鍋で混ぜてね。"),
+          {name:loc(recipe.name),desc:loc(recipe.desc)}));
+      return this.answer("combinacion",loc(L(
+        "Esos dos hacen burbujas de colores, que también es bonito. Prueba ingredientes de familias distintas: luz, agua, planta, sonido, luna y papel.",
+        "Those two make colored bubbles, which is pretty too. Try ingredients from different families: light, water, plant, sound, moon and paper.",
+        "Esses dois fazem bolhas de cores, que também é bonito. Tenta ingredientes de famílias diferentes: luz, água, planta, som, lua e papel.",
+        "その2つは色の泡ができるよ。それもきれい。違う家族の材料を試してね。光、水、植物、音、月、紙。")));
+    }
+    const recipeFull=this.matchByName(q,RECIPES,r=>this.entityNames(r.name));
+    const recipeHint=this.has(q,["como hago","como se hace","how do i make","how to make",
+      "como faco","como se faz","どう作る","作り方","receta","recipe","receita","レシピ",
+      "quiero","want","quero","ほしい","que sale","what makes","o que sai","何ができる"]);
+    const recipe=recipeFull||(recipeHint?
+      this.matchByWord(q,RECIPES,r=>this.entityNames(r.name)):null);
+    if(recipe&&this.has(q,["como hago","como se hace","how do i make","how to make","como faco",
+        "como se faz","どう作る","作り方","receta","recipe","receita","レシピ","quiero","want","quero","ほしい"]))
+      return this.answer("combinacion",this.fill(L(
+        "Para «{name}» mezcla {items} en el caldero del Taller. {desc}",
+        "For “{name}” mix {items} in the Workshop cauldron. {desc}",
+        "Para «{name}» mistura {items} no caldeirão da Oficina. {desc}",
+        "「{name}」は工房の大鍋で{items}を混ぜてね。{desc}"),
+        {name:loc(recipe.name),
+         items:recipe.items.map(id=>loc(ING_BY_ID[id].name)).join(
+           Prefs.lang==="ja"?"と":Prefs.lang==="en"?" and ":Prefs.lang==="pt"?" e ":" y "),
+         desc:loc(recipe.desc)}));
+    if(found.length===1){
+      const ing=found[0];
+      return this.answer("ingrediente",this.fill(L(
+        "{name}. Se dice {pron}. Es de la familia {fam}. {desc}",
+        "{name}. You say it {pron}. It is from the {fam} family. {desc}",
+        "{name}. Diz-se {pron}. É da família {fam}. {desc}",
+        "{name}。{pron}と読むよ。{fam}の家族。{desc}"),
+        {name:loc(ing.name),pron:loc(ing.pron),fam:loc(FAMILIES[ing.family].name),
+         desc:loc(ing.desc)}));
+    }
+    if(recipe)
+      return this.answer("combinacion",this.fill(L(
+        "«{name}» se hace con {items}. {desc}",
+        "“{name}” is made with {items}. {desc}",
+        "«{name}» faz-se com {items}. {desc}",
+        "「{name}」は{items}でできるよ。{desc}"),
+        {name:loc(recipe.name),
+         items:recipe.items.map(id=>loc(ING_BY_ID[id].name)).join(
+           Prefs.lang==="ja"?"と":Prefs.lang==="en"?" and ":Prefs.lang==="pt"?" e ":" y "),
+         desc:loc(recipe.desc)}));
+    return null;
+  },
+  mixAnswer(q){
+    if(this.has(q,["ingredientes","ingredients","材料","que hay en el taller","what is in the workshop"]))
+      return this.answer("ingredientes",this.fill(L(
+        "Hay 24 ingredientes de mentira en 6 familias: {fams}. Como la chispa dorada, la hoja de menta y el polvo de luna. Ninguno quema ni hace daño.",
+        "There are 24 pretend ingredients in 6 families: {fams}. Like the golden spark, the mint leaf and moon powder. None of them burn or hurt.",
+        "Há 24 ingredientes de mentira em 6 famílias: {fams}. Como a fagulha dourada, a folha de hortelã e o pó de lua. Nenhum queima nem faz mal.",
+        "うその材料が24個、6つの家族があるよ。{fams}。金色の火花、ミントの葉、月の粉など。どれもやけどしないよ。"),
+        {fams:Object.values(FAMILIES).map(f=>loc(f.name)).join(", ")}));
+    const next=RECIPES.find(r=>!WorkshopData.discovered[r.id]);
+    if(!next)
+      return this.answer("mezclar",loc(L(
+        "¡Ya descubriste las 20 maravillas del taller! Mezcla tus favoritas otra vez: nada sale mal, solo salen burbujas.",
+        "You already discovered all 20 workshop wonders! Mix your favorites again: nothing goes wrong, only bubbles come out.",
+        "Já descobriste as 20 maravilhas da oficina! Mistura as tuas favoritas outra vez: nada corre mal, só saem bolhas.",
+        "工房の不思議を20個ぜんぶ見つけたね！お気に入りをまた混ぜてね。失敗はないよ、泡が出るだけ。")));
+    const fams=[...new Set(next.items.map(id=>loc(FAMILIES[ING_BY_ID[id].family].name)))];
+    return this.answer("mezclar",this.fill(L(
+      "Abre el Taller con la tecla T y mezcla 2 o 3 ingredientes. Una pista: prueba familias {fams}. Llevas {n} de 20 maravillas.",
+      "Open the Workshop with the T key and mix 2 or 3 ingredients. A hint: try {fams} families. You have {n} of 20 wonders.",
+      "Abre a Oficina com a tecla T e mistura 2 ou 3 ingredientes. Uma pista: tenta famílias {fams}. Tens {n} de 20 maravilhas.",
+      "Tキーで工房を開いて、材料を2つか3つ混ぜてね。ヒント：{fams}の家族を試して。不思議は20のうち{n}個だよ。"),
+      {fams:fams.join(", "),n:WorkshopData.count()}));
+  },
+  NPC_ALIASES:{
+    "npc-bibliotecario":["エリアス","bibliotecario","librarian","bibliotecario dos sussurros"],
+    "npc-comerciante":["ベラ","comerciante","merchant","comerciante do mercado"],
+    "npc-cuidador":["トマス","cuidador","keeper","cuidador do campanario"],
+    "npc-herbolaria":["アルバ","herbolaria","herbalist","herbolaria da fonte"],
+    "npc-habitante":["ニロ","habitante","resident","morador"],
+    "npc-forest":["ブルーナ","guardiana del bosque","forest keeper","guardia da floresta"],
+    "npc-library":["シビラ","bibliotecaria","librarian of whispers","bibliotecaria dos sussurros"],
+    "npc-castle":["エコ","guardia eco","echo guard","guarda eco"],
+    "npc-market":["ティラ","madame tila","madame tila do mercado"],
+    "npc-lake":["レモ","barquero","boat keeper","barqueiro"],
+    "npc-underground":["ジオード","princesa geoda","princess geode","princesa geoda do reino"]},
+  allNpcs(){
+    const terr=TERR_ORDER.slice(1).map(id=>({npc:TERR_NPCS[id],territory:id,
+      role:TERRITORIES[id].npc.role,greet:TERRITORIES[id].npc.greet}));
+    const plaza=NPCS.map(n=>({npc:n,territory:"hollowmere",role:null,greet:null}));
+    return plaza.concat(terr);
+  },
+  matchNpc(q){
+    let best=null,bestLen=0;
+    this.allNpcs().forEach(entry=>{
+      const names=[entry.npc.name].concat(this.NPC_ALIASES[entry.npc.id]||[]);
+      names.forEach(n=>{
+        const nn=this.norm(n);
+        if(nn.length>=3&&q.includes(nn)&&nn.length>bestLen){ best=entry;bestLen=nn.length; }
+      });
+    });
+    return best;
+  },
+  npcAnswer(entry){
+    const role=entry.role?loc(entry.role):roleLabel(entry.npc);
+    const place=entry.territory==="hollowmere"
+      ? loc(L("la Plaza del Campanario","Bell Tower Square","a Praça do Campanário","鐘楼の広場"))
+      : loc(TERRITORIES[entry.territory].name);
+    const locked=entry.territory!=="hollowmere"&&!AtlasData.isUnlocked(entry.territory);
+    return this.answer("personaje",this.fill(L(
+      "{name} es {role} y vive en {place}. {extra}",
+      "{name} is {role} and lives in {place}. {extra}",
+      "{name} é {role} e mora em {place}. {extra}",
+      "{name}は{role}で、{place}に住んでいるよ。{extra}"),
+      {name:entry.npc.name,role:role.charAt(0).toLowerCase()+role.slice(1),place,
+       extra:locked?loc(L("Ese lugar todavía duerme en la niebla; abre el camino desde el territorio anterior.",
+          "That place still sleeps in the fog; open the path from the land before it.",
+          "Esse lugar ainda dorme na névoa; abre o caminho a partir do território anterior.",
+          "その場所はまだ霧の中で眠っているよ。前の土地から道を開いてね。"))
+        :loc(L("Camina hasta ahí y toca E para hablar; cada charla hace crecer la amistad.",
+          "Walk there and press E to talk; every chat grows the friendship.",
+          "Anda até lá e toca E para falar; cada conversa faz crescer a amizade.",
+          "歩いて行ってEを押すと話せるよ。話すたびに友情が育つよ。"))}));
+  },
+  TERR_ALIASES:{
+    hollowmere:["hollowmere","plaza del campanario","bell tower square","praca do campanario","鐘楼の広場","ホロウミア","la plaza","the square","a praca","広場"],
+    forest:["bosque hueco","hollow forest","floresta oca","ホロウの森","el bosque","the forest","a floresta","森"],
+    library:["biblioteca de los susurros","whispering library","biblioteca dos sussurros","ささやきの図書館","la biblioteca","the library","a biblioteca","図書館"],
+    castle:["castillo olvidado","forgotten castle","castelo esquecido","忘れられたお城","el castillo","the castle","o castelo","お城"],
+    market:["mercado de las brujas","witching market","mercado das bruxas","やさしい魔女の市場","el mercado","the market","o mercado","市場"],
+    lake:["lago de la luna","moonlit lake","lago da lua","月の湖","el lago","the lake","o lago","湖"],
+    underground:["reino subterraneo","underground kingdom","reino subterraneo","地下の王国","el reino","the kingdom","o reino","地下"]},
+  matchTerritory(q){
+    let best=null,bestLen=0;
+    TERR_ORDER.forEach(id=>{
+      const names=this.entityNames(TERRITORIES[id].name).concat(this.TERR_ALIASES[id]||[]);
+      names.forEach(n=>{
+        const nn=this.norm(n);
+        if(nn.length>=2&&q.includes(nn)&&nn.length>bestLen){ best=id;bestLen=nn.length; }
+      });
+    });
+    return best;
+  },
+  territoryAnswer(id){
+    const terr=TERRITORIES[id];
+    if(!AtlasData.isUnlocked(id)){
+      const idx=TERR_ORDER.indexOf(id);
+      const prev=idx>0?loc(TERRITORIES[TERR_ORDER[idx-1]].name):"Hollowmere";
+      return this.answer("territorio",this.fill(L(
+        "{name} todavía duerme en la niebla. Descubre la maravilla de {prev} y el camino se abrirá en el Atlas.",
+        "{name} still sleeps in the fog. Find the wonder in {prev} and the path will open on the Atlas.",
+        "{name} ainda dorme na névoa. Descobre a maravilha de {prev} e o caminho abrir-se-á no Atlas.",
+        "{name}はまだ霧の中で眠っているよ。{prev}の不思議を見つけると、地図に道が開くよ。"),
+        {name:loc(terr.name),prev}));
+    }
+    const npcName=id==="hollowmere"?null:terr.npc.name;
+    const wonder=id==="hollowmere"?null:loc(terr.wonder.name);
+    const found=id!=="hollowmere"&&AtlasData.wonders[id];
+    return this.answer("territorio",this.fill(L(
+      "{name}: {desc} {extra}",
+      "{name}: {desc} {extra}",
+      "{name}: {desc} {extra}",
+      "{name}：{desc} {extra}"),
+      {name:loc(terr.name),desc:loc(terr.desc),
+       extra:id==="hollowmere"
+        ?loc(L("Aquí están mi casa, la campana, la fuente y mis amigos.",
+            "Here are my house, the bell, the fountain and my friends.",
+            "Aqui estão minha casa, o sino, a fonte e meus amigos.",
+            "ここにわたしの家、鐘、噴水、友だちがいるよ。"))
+        :this.fill(found
+          ?L("Ya encontraste su maravilla, {wonder}. Saluda a {npc} cuando vuelvas.",
+             "You already found its wonder, {wonder}. Say hi to {npc} when you return.",
+             "Já encontraste a sua maravilha, {wonder}. Cumprimenta {npc} quando voltares.",
+             "不思議「{wonder}」はもう見つけたね。戻ったら{npc}にあいさつしてね。")
+          :L("Busca su maravilla, {wonder}, y saluda a {npc}.",
+             "Look for its wonder, {wonder}, and say hi to {npc}.",
+             "Procura a sua maravilha, {wonder}, e cumprimenta {npc}.",
+             "不思議「{wonder}」を探して、{npc}にあいさつしてね。"),
+          {wonder,npc:npcName})}));
+  },
+  whereAnswer(){
+    if(state.scene==="room")
+      return this.answer("donde-estamos",loc(L(
+        "Estamos en mi habitación, en Hollowmere. Aquí decoro, me siento en la silla y duermo en mi cama con mi gato.",
+        "We are in my room, in Hollowmere. Here I decorate, sit on the chair and sleep in my bed with my cat.",
+        "Estamos no meu quarto, em Hollowmere. Aqui decoro, sento-me na cadeira e durmo na minha cama com meu gato.",
+        "ホロウミアの、わたしの部屋だよ。ここで飾ったり、椅子に座ったり、ねことベッドで寝たりするよ。")));
+    const id=currentTerritoryId();
+    const terr=TERRITORIES[id];
+    return this.answer("donde-estamos",this.fill(L(
+      "Estamos en {name}. {desc}",
+      "We are in {name}. {desc}",
+      "Estamos em {name}. {desc}",
+      "ここは{name}だよ。{desc}"),
+      {name:loc(terr.name),desc:loc(terr.desc)}));
+  },
+  placesAnswer(){
+    const open=TERR_ORDER.filter(id=>AtlasData.isUnlocked(id)).map(id=>loc(TERRITORIES[id].name));
+    const locked=7-open.length;
+    return this.answer("lugares",this.fill(L(
+      "Hay 7 territorios. Ya abriste: {open}. {extra} Cada uno guarda una maravilla y un amigo.",
+      "There are 7 lands. You already opened: {open}. {extra} Each one keeps a wonder and a friend.",
+      "Há 7 territórios. Já abriste: {open}. {extra} Cada um guarda uma maravilha e um amigo.",
+      "土地は7つあるよ。開いているのは：{open}。{extra} どの土地にも不思議と友だちがいるよ。"),
+      {open:open.join(", "),
+       extra:locked?this.fill(L("Quedan {n} durmiendo en la niebla.",
+          "{n} still sleep in the fog.","Ficam {n} a dormir na névoa.","あと{n}つ霧の中で眠っているよ。"),
+          {n:locked})
+        :loc(L("¡Ya están todos abiertos!","They are all open now!",
+          "Já estão todos abertos!","ぜんぶ開いているよ！"))}));
+  },
+  matchObject(q){
+    const byName=this.matchByName(q,CATALOG,d=>[d.name].concat(
+      LANGS.map(l=>OBJ_I18N[d.type]&&OBJ_I18N[d.type][l]).filter(Boolean)));
+    if(byName) return byName;
+    return this.matchByWord(q,CATALOG,d=>[d.name].concat(
+      LANGS.map(l=>OBJ_I18N[d.type]&&OBJ_I18N[d.type][l]).filter(Boolean)));
+  },
+  objectAnswer(def){
+    const hints={
+      sit:L("Junto a ella toca E o S para sentarte, y otra vez para levantarte.",
+        "Next to it press E or S to sit, and again to stand up.",
+        "Junto a ela toca E ou S para sentar, e outra vez para levantar.",
+        "そばでEかSを押すと座って、もう一度押すと立つよ。"),
+      bed:L("Junto a ella toca E para acostarte y dormir; toca E otra vez para despertar.",
+        "Next to it press E to lie down and sleep; press E again to wake up.",
+        "Junto a ela toca E para deitar e dormir; toca E outra vez para acordar.",
+        "そばでEを押すと寝て、もう一度Eで起きるよ。"),
+      mirror:L("Mírate en él con E: Morwen se peina los rizos.",
+        "Look into it with E: Morwen fixes her curls.",
+        "Olha-te nele com E: a Morwen arranja os cachos.",
+        "Eで見てね。モルウェンがくるくる髪を整えるよ。"),
+      cauldron:L("Es como el caldero del Taller: ahí mezclas ingredientes de mentira.",
+        "It is like the Workshop cauldron: there you mix pretend ingredients.",
+        "É como o caldeirão da Oficina: aí misturas ingredientes de mentira.",
+        "工房の大鍋みたいだよ。うその材料を混ぜる場所。"),
+      telescope:L("Apunta a la luna de Hollowmere. De noche se ven las estrellas.",
+        "It points at the Hollowmere moon. At night you can see the stars.",
+        "Aponta para a lua de Hollowmere. À noite veem-se as estrelas.",
+        "ホロウミアの月を向いているよ。夜は星が見えるよ。"),
+      candle:L("Su luz es chiquita y amable, como una luciérnaga quieta.",
+        "Its light is small and kind, like a still firefly.",
+        "A sua luz é pequenina e gentil, como um vaga-lume quieto.",
+        "光は小さくてやさしいよ。静かな蛍みたい。")};
+    const hint=hints[def.interact]||L("Puedes moverlo y decorar con él en mi habitación, con la tecla B.",
+      "You can move it and decorate with it in my room, with the B key.",
+      "Podes movê-lo e decorar com ele no meu quarto, com a tecla B.",
+      "Bキーでわたしの部屋で動かしたり飾ったりできるよ。");
+    return this.answer("objeto",this.fill(L(
+      "{name} está en mi habitación, en {cat}. {hint}",
+      "{name} is in my room, in {cat}. {hint}",
+      "{name} está no meu quarto, em {cat}. {hint}",
+      "{name}はわたしの部屋の{cat}にあるよ。{hint}"),
+      {name:objName(def),cat:catLabel(def.cat).toLowerCase(),hint:loc(hint)}));
+  },
+  howToAnswer(q){
+    if(this.has(q,["correr","run","走る","rapido","fast","depressa","速く"]))
+      return this.answer("como-jugar",loc(L(
+        "Para correr, camina con A o D y mantén SHIFT. En pantalla táctil, toca el botón » y luego camina.",
+        "To run, walk with A or D and hold SHIFT. On a touch screen, tap the » button and then walk.",
+        "Para correr, anda com A ou D e mantém SHIFT. No ecrã tátil, toca no botão » e depois anda.",
+        "走るにはAかDで歩きながらSHIFTを押してね。タッチ画面では»ボタンをタップしてから歩いてね。")));
+    if(this.has(q,["pausa","pause","止める","menu","メニュー"]))
+      return this.answer("como-jugar",loc(L(
+        "Toca ESC o el menú de arriba para pausar. Ahí también cambias idioma, sonido y pantalla completa.",
+        "Press ESC or the top menu to pause. There you can also change language, sound and full screen.",
+        "Toca ESC ou o menu de cima para pausar. Aí também mudas idioma, som e tela cheia.",
+        "ESCか上のメニューで止まるよ。そこで言葉、音、全画面も変えられるよ。")));
+    if(this.has(q,["interactuar","interact","interagir","tocar las cosas","touch things","さわる"]))
+      return this.answer("como-jugar",loc(L(
+        "Acércate a una farola, puerta o amigo y toca E, o el botón grande E en pantalla. Así enciendes, entras y hablas.",
+        "Walk close to a lantern, door or friend and press E, or the big E button on screen. That is how you light, enter and talk.",
+        "Aproxima-te de um lampião, porta ou amigo e toca E, ou o botão grande E no ecrã. Assim acendes, entras e falas.",
+        "ランプ、ドア、友だちに近づいてEを押してね。画面の大きいEボタンでもいいよ。つけたり、入ったり、話したりできるよ。")));
+    return this.answer("como-jugar",loc(L(
+      "Camina con A y D o las flechas, corre con SHIFT y toca E para interactuar. En pantalla usa las flechas y el botón E. El menú de arriba abre el Atlas, el Taller y los cuentos.",
+      "Walk with A and D or the arrows, run with SHIFT and press E to interact. On screen use the arrows and the E button. The top menu opens the Atlas, the Workshop and the stories.",
+      "Anda com A e D ou as setas, corre com SHIFT e toca E para interagir. No ecrã usa as setas e o botão E. O menu de cima abre o Atlas, a Oficina e as histórias.",
+      "AとDか矢印で歩いて、SHIFTで走って、Eでさわってね。画面では矢印とEボタン。上のメニューから地図、工房、お話が開くよ。")));
+  },
+  funAnswer(q){
+    if(this.has(q,["adivinanza","riddle","adivinha","なぞなぞ"]))
+      return this.answer("diversion",loc(L(
+        "Adivinanza: tengo ojos de luna, sigo a Morwen y digo miau. ¿Quién soy? ¡Su gato negro!",
+        "Riddle: I have moon eyes, I follow Morwen and I say meow. Who am I? Her black cat!",
+        "Adivinha: tenho olhos de lua, sigo a Morwen e digo miau. Quem sou? O gato preto dela!",
+        "なぞなぞ：月の目で、モルウェンについてきて、にゃあと言うよ。だれでしょう？黒ねこだよ！")));
+    if(this.has(q,["contar","count","数えて","numeros","numbers","数字"]))
+      return this.answer("diversion",loc(L(
+        "Contemos farolas: uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, ¡diez! Toca cada palabra para escucharla.",
+        "Let us count lanterns: one, two, three, four, five, six, seven, eight, nine, ten! Tap each word to hear it.",
+        "Vamos contar lampiões: um, dois, três, quatro, cinco, seis, sete, oito, nove, dez! Toca em cada palavra para ouvir.",
+        "ランプを数えよう。いち、に、さん、し、ご、ろく、なな、はち、きゅう、じゅう！言葉をタップすると聞こえるよ。")));
+    if(this.has(q,["canta","sing","歌って","cancion","song","歌"]))
+      return this.answer("diversion",loc(L(
+        "La, la, luna de Hollowmere, la, la, gato de papel… Mi gato canta la segunda nota, muy serio.",
+        "La, la, Hollowmere moon, la, la, paper cat… My cat sings the second note, very seriously.",
+        "Lá, lá, lua de Hollowmere, lá, lá, gato de papel… Meu gato canta a segunda nota, muito sério.",
+        "ら、ら、ホロウミアの月、ら、ら、紙のねこ…ねこが真面目に二つ目の音を歌うよ。")));
+    return this.answer("diversion",loc(this.pick([
+      L("¿Por qué la campana fue a la escuela? ¡Para aprender nombres, nota por nota!",
+        "Why did the bell go to school? To learn names, note by note!",
+        "Porque é que o sino foi à escola? Para aprender nomes, nota por nota!",
+        "鐘はなぜ学校へ行ったの？一音ずつ名前を覚えるためだよ！"),
+      L("¿Qué le dice una farola a otra? Nos vemos esta noche, brillando.",
+        "What does one lantern say to another? See you tonight, shining.",
+        "O que diz um lampião ao outro? Vemo-nos esta noite, a brilhar.",
+        "ランプはもう一つのランプに何て言う？今夜、光って会おうね。")])));
+  }
+};
+
+/* ---------- Panel de conversación: micrófono opcional con adulto ---------- */
+const TalkUI={
+  returnMode:"playing", micEnabled:false, listening:false, rec:null,
+  chipSet:0, confirmArmed:false, confirmTimer:null, greeted:false,
+  raf:0, lastAnswer:"",
+  portrait:{ x:150, vx:0, facing:1, phase:0, moving:false, running:false,
+    interactT:0, blink:0, blinkNext:2, sitT:0, lying:false, lieT:0, poseDY:0,
+    mouthOpen:0, mouthRound:0 },
+  speechCtor(){
+    return (typeof window!=="undefined"&&
+      (window.SpeechRecognition||window.webkitSpeechRecognition))||null;
+  },
+  open(from){
+    this.returnMode=["playing","menu","paused","qa"].includes(from)?from:
+      (state.mode==="menu"?"menu":state.mode==="paused"?"paused":"playing");
+    AudioController.init();
+    UIController.setMode("talk");
+    this.refresh();
+    this.renderChips();
+    this.startPortrait();
+    if(!this.greeted){
+      this.greeted=true;
+      this.showAnswer(talkT("hello"),"saludo");
+    } else if(this.lastAnswer){
+      renderWords($("talkAnswer"),this.lastAnswer,"morwen");
+    }
+    $("talkStatus").textContent=this.micEnabled?talkT("micReady"):"";
+  },
+  close(){
+    this.stopListening();
+    Voice.stop();
+    this.disarmConfirm();
+    cancelAnimationFrame(this.raf); this.raf=0;
+    $("talkHeard").textContent="";
+    $("talkInput").value="";
+    $("talkStatus").textContent="";
+    UIController.setMode(this.returnMode);
+  },
+  refresh(){
+    $("talkPill").textContent=talkT("pill");
+    $("talkTitle").textContent=talkT("title");
+    $("talkSub").textContent=talkT("sub");
+    $("talkInput").placeholder=talkT("writePh");
+    $("btnTalkSend").textContent=talkT("send");
+    $("btnMicOff").textContent=talkT("micOff");
+    $("btnTalkFloat").setAttribute("aria-label",talkT("floatLabel"));
+    $("btnTalkFloat").title=talkT("floatLabel")+" (H)";
+    const pauseBtn=$("btnTalkPause");
+    if(pauseBtn) pauseBtn.textContent=talkT("floatLabel").toUpperCase();
+    const hasSR=!!this.speechCtor();
+    const gate=$("talkGate"), micBtn=$("btnTalkMic");
+    if(!hasSR){
+      gate.hidden=false;
+      $("talkGateText").textContent=talkT("noSR");
+      $("btnMicAdult").hidden=true;
+      $("talkGateNote").textContent=talkT("gateNote");
+      micBtn.disabled=true;
+      $("talkMicLabel").textContent=talkT("micNoSR");
+      $("btnMicOff").hidden=true;
+    } else if(!this.micEnabled){
+      gate.hidden=false;
+      $("talkGateText").textContent=talkT("gateText");
+      const adult=$("btnMicAdult");
+      adult.hidden=false;
+      adult.textContent=this.confirmArmed?talkT("gateConfirm"):talkT("gateBtn");
+      $("talkGateNote").textContent=talkT("gateNote");
+      micBtn.disabled=true;
+      $("talkMicLabel").textContent=talkT("micLocked");
+      $("btnMicOff").hidden=true;
+    } else {
+      gate.hidden=true;
+      micBtn.disabled=false;
+      micBtn.classList.toggle("listening",this.listening);
+      micBtn.setAttribute("aria-pressed",String(this.listening));
+      $("talkMicLabel").textContent=this.listening?talkT("micListening"):talkT("micTalk");
+      $("btnMicOff").hidden=false;
+    }
+    if(state.mode==="talk") this.renderChips();
+  },
+  renderChips(){
+    const wrap=$("talkChips");
+    if(!wrap) return;
+    wrap.innerHTML="";
+    const sets=TALK_CHIPS[Prefs.lang]||TALK_CHIPS.es;
+    const set=sets[this.chipSet%sets.length];
+    set.forEach((q,i)=>{
+      const b=document.createElement("button");
+      b.type="button"; b.className="talk-chip";
+      const dot=document.createElement("span");
+      dot.className="dot"; dot.style.background=TALK_CHIP_COLORS[i%TALK_CHIP_COLORS.length];
+      b.appendChild(dot);
+      b.appendChild(document.createTextNode(q));
+      b.addEventListener("click",()=>{ AudioController.init(); this.ask(q,"chip"); });
+      wrap.appendChild(b);
+    });
+    const more=document.createElement("button");
+    more.type="button"; more.className="talk-chip more";
+    more.textContent=talkT("moreIdeas");
+    more.addEventListener("click",()=>{
+      this.chipSet=(this.chipSet+1)%sets.length;
+      AudioController.click(); this.renderChips();
+    });
+    wrap.appendChild(more);
+  },
+  showAnswer(text,intent){
+    this.lastAnswer=text;
+    renderWords($("talkAnswer"),text,"morwen");
+    this.portrait.interactT=.5;
+    if(intent==="gato"){
+      AudioController.meow();
+      Voice.say("morwen",text,{el:$("talkAnswer"),delay:700});
+    } else {
+      Voice.say("morwen",text,{el:$("talkAnswer")});
+    }
+  },
+  ask(text,source){
+    const clean=String(text||"").trim().slice(0,160);
+    if(!clean) return null;
+    $("talkHeard").textContent=talkT("heard")+clean;
+    $("talkStatus").textContent="";
+    const res=MorwenBrain.ask(clean);
+    const card=$("talk").querySelector(".card");
+    if(card) card.scrollTop=0;
+    this.showAnswer(res.text,res.intent);
+    return res;
+  },
+  disarmConfirm(){
+    this.confirmArmed=false;
+    clearTimeout(this.confirmTimer);
+  },
+  adultTap(){
+    if(this.micEnabled||!this.speechCtor()) return;
+    if(!this.confirmArmed){
+      this.confirmArmed=true;
+      this.refresh();
+      clearTimeout(this.confirmTimer);
+      this.confirmTimer=setTimeout(()=>{ this.confirmArmed=false; this.refresh(); },5000);
+      return;
+    }
+    this.disarmConfirm();
+    this.micEnabled=true;
+    AudioController.chime();
+    this.refresh();
+    $("talkStatus").textContent=talkT("micReady");
+  },
+  micOff(){
+    this.stopListening();
+    this.micEnabled=false;
+    this.disarmConfirm();
+    this.refresh();
+    $("talkStatus").textContent="";
+  },
+  toggleListen(){
+    if(!this.micEnabled) return;
+    if(this.listening){ this.stopListening(); this.refresh(); return; }
+    this.startListening();
+  },
+  startListening(){
+    const Ctor=this.speechCtor();
+    if(!Ctor||!this.micEnabled) return false;
+    Voice.stop();
+    let rec;
+    try{ rec=new Ctor(); }catch(e){ return false; }
+    this.rec=rec;
+    rec.lang=LANG_TAG[Prefs.lang];
+    rec.continuous=false;
+    rec.interimResults=true;
+    rec.maxAlternatives=1;
+    let finalText="";
+    rec.onresult=e=>{
+      let interim="";
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const r=e.results[i];
+        if(r.isFinal) finalText+=r[0].transcript;
+        else interim+=r[0].transcript;
+      }
+      const shown=(finalText||interim).trim();
+      if(shown) $("talkHeard").textContent=talkT("heard")+shown;
+    };
+    rec.onerror=e=>{
+      this.listening=false; this.rec=null;
+      const err=e&&e.error;
+      if(err==="not-allowed"||err==="service-not-allowed"){
+        this.micEnabled=false;
+        $("talkStatus").textContent=talkT("errDenied");
+      } else if(err==="no-speech"||err==="aborted"){
+        if(err==="no-speech") $("talkStatus").textContent=talkT("errNoSpeech");
+      } else {
+        $("talkStatus").textContent=talkT("errGeneric");
+      }
+      this.refresh();
+    };
+    rec.onend=()=>{
+      const wasListening=this.listening;
+      this.listening=false; this.rec=null;
+      this.refresh();
+      const text=finalText.trim();
+      finalText="";
+      if(text&&state.mode==="talk") this.ask(text,"voice");
+      else if(wasListening&&state.mode==="talk"&&!$("talkStatus").textContent)
+        $("talkStatus").textContent=talkT("errNoSpeech");
+    };
+    try{
+      rec.start();
+      this.listening=true;
+      $("talkHeard").textContent="";
+      $("talkStatus").textContent=talkT("statusListen");
+      this.refresh();
+      return true;
+    }catch(e){
+      this.listening=false; this.rec=null;
+      $("talkStatus").textContent=talkT("errGeneric");
+      this.refresh();
+      return false;
+    }
+  },
+  stopListening(){
+    if(this.rec){
+      const rec=this.rec; this.rec=null; this.listening=false;
+      try{ rec.onresult=null; rec.onerror=null; rec.onend=null; rec.abort(); }catch(e){}
+    }
+    this.listening=false;
+  },
+  startPortrait(){
+    cancelAnimationFrame(this.raf);
+    const canvasEl=$("talkCanvas");
+    const c2=canvasEl.getContext("2d");
+    let lastT=performance.now();
+    const frame=now=>{
+      if(state.mode!=="talk"){ this.raf=0; return; }
+      const dt=Math.min(.05,(now-lastT)/1000); lastT=now;
+      const e=this.portrait, t=now/1000;
+      e.blinkNext-=dt;
+      if(e.blinkNext<=0){ e.blink=.16; e.blinkNext=2+Math.random()*2.6; }
+      if(e.blink>0) e.blink=Math.max(0,e.blink-dt);
+      const speaking=Voice.current&&Voice.current.speakerId==="morwen"&&!Voice.paused;
+      e.interactT=speaking?.28+.18*Math.sin(t*3.2):Math.max(0,e.interactT-dt*1.4);
+      e.mouthOpen=state.morwen.mouthOpen||0;
+      e.mouthRound=state.morwen.mouthRound||0;
+      /* fondo: luna y estrellas quietas */
+      c2.clearRect(0,0,300,380);
+      c2.fillStyle="rgba(239,227,200,.85)";
+      for(let i=0;i<26;i++){
+        const sx=(i*67)%290+5, sy=(i*41)%170+8;
+        c2.globalAlpha=.35+.4*Math.abs(Math.sin(t*.8+i));
+        c2.beginPath(); c2.arc(sx,sy,i%5?1.3:2,0,6.29); c2.fill();
+      }
+      c2.globalAlpha=1;
+      c2.fillStyle="#e8d29a";
+      c2.beginPath(); c2.arc(248,52,21,0,6.29); c2.fill();
+      c2.fillStyle="#26304f";
+      c2.beginPath(); c2.arc(258,46,18,0,6.29); c2.fill();
+      c2.fillStyle="rgba(10,8,18,.5)";
+      c2.beginPath(); c2.ellipse(150,378,120,10,0,0,6.29); c2.fill();
+      /* Morwen exacta: mismo renderer del mundo, identidad constante */
+      const saved={ x:state.morwen.x, vx:state.morwen.vx, facing:state.morwen.facing,
+        phase:state.morwen.phase, moving:state.morwen.moving, running:state.morwen.running,
+        interactT:state.morwen.interactT, blink:state.morwen.blink, sitT:state.morwen.sitT,
+        lying:state.morwen.lying, lieT:state.morwen.lieT, poseDY:state.morwen.poseDY,
+        mouthOpen:state.morwen.mouthOpen, mouthRound:state.morwen.mouthRound,
+        ground:WORLD.ground, time:state.time };
+      Object.assign(state.morwen,{ x:e.x, vx:0, facing:1, phase:0, moving:false,
+        running:false, interactT:e.interactT, blink:e.blink, sitT:0, lying:false,
+        lieT:0, poseDY:0, mouthOpen:e.mouthOpen, mouthRound:e.mouthRound });
+      WORLD.ground=372; state.time=t; ctx=c2;
+      c2.save(); c2.translate(-82,-148); c2.scale(1.55,1.55);
+      try{ CharacterRenderer.drawMorwen(); }catch(err){}
+      c2.restore();
+      ctx=mainCtx; WORLD.ground=saved.ground; state.time=saved.time;
+      Object.assign(state.morwen,saved);
+      this.raf=requestAnimationFrame(frame);
+    };
+    this.raf=requestAnimationFrame(frame);
+  },
+  wire(){
+    $("btnTalk").addEventListener("click",()=>this.open("playing"));
+    $("btnTalkFloat").addEventListener("click",()=>{
+      if(state.mode==="playing") this.open("playing");
+    });
+    $("btnTalkPause").addEventListener("click",()=>this.open("paused"));
+    $("btnCloseTalk").addEventListener("click",()=>this.close());
+    $("btnMicAdult").addEventListener("click",()=>this.adultTap());
+    $("btnTalkMic").addEventListener("click",()=>this.toggleListen());
+    $("btnMicOff").addEventListener("click",()=>this.micOff());
+    $("talkForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      const v=$("talkInput").value;
+      $("talkInput").value="";
+      if(v.trim()) this.ask(v,"write");
+    });
+    $("btnTalkRepeat").addEventListener("click",()=>{
+      if(this.lastAnswer) this.showAnswer(this.lastAnswer,"repeat");
+    });
+    $("btnTalkVoicePause").addEventListener("click",()=>Voice.pauseToggle());
+    $("btnTalkLang").addEventListener("click",()=>{
+      this.stopListening();
+      const next=LANGS[(LANGS.indexOf(Prefs.lang)+1)%LANGS.length];
+      setLanguage(next,false);
+      this.refresh();
+      this.showAnswer(talkT("hello"),"saludo");
+    });
+    addEventListener("keydown",e=>{
+      if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+      const k=e.key.toLowerCase();
+      if(k==="escape"&&state.mode==="talk"){ e.stopPropagation(); this.close(); }
+      else if(k==="h"&&["playing","menu","paused"].includes(state.mode))
+        this.open(state.mode);
+    },true);
+    this.refresh();
+  }
+};
+/* Modo talk en la cadena de modos existente */
+const _origSetModeTalk=UIController.setMode.bind(UIController);
+UIController.setMode=function(mode){
+  if(mode!=="talk"&&state.mode==="talk") TalkUI.stopListening();
+  _origSetModeTalk(mode);
+  $("talk").hidden=mode!=="talk";
+  document.body.classList.toggle("talk",mode==="talk");
+  if(mode!=="playing") $("prompt").classList.remove("show");
+};
+/* Idioma: etiquetas y preguntas sin reiniciar */
+const _origApplyLanguageTalk=applyLanguage;
+applyLanguage=function(){
+  _origApplyLanguageTalk();
+  TalkUI.refresh();
+};
+/* Etiqueta del menú HUD en el idioma actual */
+const _origRefreshLabelsTalk=HudMenu.refreshLabels.bind(HudMenu);
+HudMenu.refreshLabels=function(){
+  _origRefreshLabelsTalk();
+  const el=$("btnTalk");
+  if(el){
+    const sp=el.querySelector(".hud-label");
+    if(sp) sp.textContent=talkT("floatLabel");
+    el.setAttribute("aria-label",talkT("floatLabel"));
+    el.title=talkT("floatLabel")+" (H)";
+  }
+};
+TalkUI.wire();
+
+/* ---------------- QA Fase 9 · Morwen te escucha ---------------- */
+const _origRunQATalk=runQA;
+runQA=function(){
+  const R=_origRunQATalk();
+  const R2=[]; const P9="FASE 9 · MORWEN TE ESCUCHA (BUILD 009)";
+  const test=(name,fn)=>{ try{ const d=fn();
+      R2.push({phase:P9,name,pass:d!==false,
+        detail:typeof d==="string"?d:""}); }
+    catch(err){ R2.push({phase:P9,name,pass:false,
+      detail:String(err&&err.message||err)}); } };
+  const savedLang=Prefs.lang, savedMode=state.mode;
+  const savedMic=TalkUI.micEnabled;
+  try{
+    setLanguage("es",false);
+    test("Cerebro cerrado con intenciones solo del juego",()=>{
+      return MorwenBrain.INTENTS.length>=20?MorwenBrain.INTENTS.length+" intenciones":false; });
+    test("Lugares y dónde estamos con datos vivos",()=>{
+      const a=MorwenBrain.ask("¿Dónde estamos?");
+      const b=MorwenBrain.ask("¿Qué lugares hay?");
+      return a.intent==="donde-estamos"&&b.text.includes("7")&&
+        b.text.includes("Hollowmere")?a.text.slice(0,60):false; });
+    test("Territorio concreto y mapa/viajes",()=>{
+      const a=MorwenBrain.ask("Háblame del Bosque Hueco");
+      const b=MorwenBrain.ask("¿Cómo viajo en el mapa?");
+      return a.intent==="territorio"&&b.intent==="mapa-viaje"&&
+        b.text.includes("Atlas")?a.text.slice(0,60):false; });
+    test("Personajes: lista y personaje concreto",()=>{
+      const a=MorwenBrain.ask("¿Quién vive aquí?");
+      const b=MorwenBrain.ask("¿Quién es Bruna?");
+      return a.text.includes("Elías")&&b.text.includes("Bruna")?b.text.slice(0,60):false; });
+    test("Gato, casa y objetos de la habitación",()=>{
+      const a=MorwenBrain.ask("¿Dónde está mi gato?");
+      const b=MorwenBrain.ask("¿Cómo me acuesto en mi cama?");
+      const c=MorwenBrain.ask("¿Qué hay en mi habitación?");
+      return a.intent==="gato"&&b.text.length>20&&c.text.includes(String(CATALOG.length))
+        ?b.text.slice(0,60):false; });
+    test("Cuentos: contar uno y lista con finales",()=>{
+      const a=MorwenBrain.ask("Cuéntame un cuento");
+      const b=MorwenBrain.ask("¿Qué cuentos hay?");
+      return a.intent==="cuento"&&b.text.includes("10")?a.text.slice(0,60):false; });
+    test("Ingrediente concreto con pronunciación y familia",()=>{
+      const a=MorwenBrain.ask("¿Qué es la chispa dorada?");
+      return a.intent==="ingrediente"&&a.text.includes("Chispa")?a.text.slice(0,60):false; });
+    test("Combinación de dos ingredientes y mezcla desconocida amable",()=>{
+      const a=MorwenBrain.ask("¿Qué sale con chispa dorada y polvo de luna?");
+      const b=MorwenBrain.ask("¿Qué sale con hoja de menta y carta sin enviar?");
+      return a.text.includes("Estrella de bolsillo")&&b.text.includes("burbujas")
+        ?a.text.slice(0,60):false; });
+    test("Cómo jugar y ayuda para leer deletreando",()=>{
+      const a=MorwenBrain.ask("¿Cómo se juega?");
+      const b=MorwenBrain.ask("Ayúdame a leer luna");
+      return a.intent==="como-jugar"&&b.text.includes("L-U-N-A")?b.text.slice(0,60):false; });
+    test("Emociones amables sin salir del juego",()=>{
+      const a=MorwenBrain.ask("Estoy triste");
+      const b=MorwenBrain.ask("Tengo miedo");
+      return a.intent==="emocion"&&b.intent==="emocion"?a.text.slice(0,60):false; });
+    test("Fuera de tema redirige con cariño a explorar",()=>{
+      const a=MorwenBrain.ask("¿Quién ganó el partido de fútbol de ayer?");
+      return a.intent==="fuera-de-tema"&&
+        /Hollowmere|bosque|cuento/.test(a.text)?a.text.slice(0,60):false; });
+    test("Datos personales: no los pide ni los repite",()=>{
+      const a=MorwenBrain.ask("Mi teléfono es 555 123 4567");
+      const b=MorwenBrain.ask("Mi nombre es Secreto123");
+      return a.intent==="cuidado"&&b.intent==="cuidado"&&
+        !a.text.includes("555")&&!b.text.includes("Secreto123")
+        ?"sin eco de datos":false; });
+    test("Respuestas en EN, PT y JA sin reiniciar",()=>{
+      const checks={en:["Where are we?","Hollowmere"],
+                    pt:["Onde estamos?","Hollowmere"],
+                    ja:["ここはどこ？","ホロウミア"]};
+      const ok=Object.keys(checks).every(l=>{
+        setLanguage(l,false);
+        const a=MorwenBrain.ask(checks[l][0]);
+        return a.intent==="donde-estamos"&&a.text.includes(checks[l][1]);
+      });
+      setLanguage("es",false);
+      return ok?"EN/PT/JA responden del juego":false; });
+    test("Panel: preguntas tocables, respuesta con palabras y boca",()=>{
+      TalkUI.micEnabled=false; TalkUI.confirmArmed=false;
+      TalkUI.open("qa");
+      const chips=document.querySelectorAll("#talkChips .talk-chip");
+      const micBtn=$("btnTalkMic");
+      const big=micBtn.getBoundingClientRect().height>=64;
+      const gated=micBtn.disabled===true&&!$("talkGate").hidden;
+      chips[0].click();
+      const words=document.querySelectorAll("#talkAnswer .w").length;
+      for(let i=0;i<8;i++) Voice.update(.05);
+      const mouth=(state.morwen.mouthOpen||0)>.01||!!Voice.current;
+      const ok=state.mode==="talk"&&chips.length>=9&&big&&gated&&words>=4&&mouth;
+      Voice.stop();
+      return ok?chips.length+" preguntas · botón "+Math.round(micBtn.getBoundingClientRect().height)+
+        "px · "+words+" palabras tocables":false; });
+    test("Micrófono: adulto confirma dos veces y se puede apagar",()=>{
+      TalkUI.micEnabled=false; TalkUI.confirmArmed=false; TalkUI.refresh();
+      const hasSR=!!TalkUI.speechCtor();
+      if(!hasSR){
+        const fallback=$("talkGateText").textContent.length>10&&$("btnTalkMic").disabled;
+        return fallback?"sin reconocimiento: tocar preguntas o escribir":false;
+      }
+      TalkUI.adultTap();
+      const armed=TalkUI.confirmArmed&&!TalkUI.micEnabled;
+      TalkUI.adultTap();
+      const on=TalkUI.micEnabled&&!$("btnTalkMic").disabled;
+      TalkUI.micOff();
+      const off=!TalkUI.micEnabled&&$("btnTalkMic").disabled;
+      return armed&&on&&off?"confirmación simple de adulto + apagado":false; });
+    test("Sin guardar voz: la partida no lleva micrófono ni texto",()=>{
+      const json=JSON.stringify(SaveController.serialize());
+      return !/micEnabled|transcript|talkHeard|ultimaPregunta/.test(json)
+        ?"partida sin voz ni conversación":false; });
+    test("Logo oficial opción 5 en inicio, pausa y favicon",()=>{
+      const uses=document.querySelectorAll('use[href="#hwLogo"]').length;
+      const fav=document.querySelector('link[rel="icon"]');
+      return !!document.getElementById("hwLogo")&&uses>=2&&
+        fav&&fav.href.startsWith("data:image/svg+xml")
+        ?"árbol + Morwen leyendo + gato + castillo, SVG propio":false; });
+    test("Cerrar el panel limpia y vuelve al modo anterior",()=>{
+      $("talkInput").value="prueba";
+      TalkUI.close();
+      return state.mode==="qa"&&$("talk").hidden&&
+        $("talkHeard").textContent===""&&$("talkInput").value===""&&
+        !TalkUI.listening?"limpio, sin escucha activa":false; });
+  } finally {
+    TalkUI.stopListening();
+    TalkUI.micEnabled=savedMic;
+    TalkUI.confirmArmed=false;
+    Voice.stop();
+    setLanguage(savedLang,false);
+    UIController.setMode(savedMode);
+    TalkUI.refresh();
+  }
+  return R.concat(R2);
+};
+
 HudMenu.wire();
 
 wirePhases();
@@ -9210,6 +10736,7 @@ window.__HW = { state, WORLD, ROOM, InteractionController, SaveController, UICon
   AtlasUI, AtlasData, TravelAnchor, TERRITORIES, TERR_ORDER, TERR_NPCS,
   Workshop, WorkshopData, INGREDIENTS, RECIPES, FAMILIES,
   Storybook, StoryData, STORIES, TerritoryDialogue, tt, loc, HudMenu,
+  MorwenBrain, TalkUI,
   setClock(h){ state.clockMin=h*60; updateTerritory(); },
   teleport(x){ const B=sceneBounds(); state.morwen.x=clamp(x,B.minX,B.maxX); CameraController.snap(); },
   interact(){ InteractionController.trigger(); } };
